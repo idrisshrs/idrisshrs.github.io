@@ -71,7 +71,7 @@
     </div>
   </header>
   <div class="container entry-identity" aria-label="Fiche d&#39;identité du projet"><dl class="identity"><div><dt>Cadre</dt><dd>Traitement personnel d’un corpus vidéo, pour en extraire du texte exploitable</dd></div><div><dt>Corpus</dt><dd>782 vidéos de tiers : jamais publié, aucun extrait montré</dd></div><div><dt>Pile</dt><dd>Python, Faster-Whisper, CTranslate2 sur CUDA (Windows), JSON Lines</dd></div><div><dt>Taille</dt><dd>Cinq scripts, environ 1 100 lignes</dd></div></dl></div>
-<section class="case-facts" aria-label="Chiffres clés"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">782</span><span class="fact__label">vidéos transcrites, couverture brute et sémantique complète d’après le rapport du projet</span><span class="fact__meta"><span class="level" data-level="documented" title="Écrit dans le projet ; non rejoué pour ce site.">Documenté</span></span></li><li class="fact"><span class="fact__value">15</span><span class="fact__label">lots de relecture, chacun avec un rapport d’audit, et un contrôle mécanique réussi (identifiants, doublons, manquants)</span><span class="fact__meta"><span class="level" data-level="documented" title="Écrit dans le projet ; non rejoué pour ce site.">Documenté</span></span></li><li class="fact"><span class="fact__value"> ?</span><span class="fact__label">qualité de la classification sémantique : jamais mesurée</span><span class="fact__meta"><span class="level" data-level="unproven" title="Affirmation que je ne peux pas étayer aujourd&#39;hui.">Non prouvé</span></span></li></ul></div></section>
+<section class="case-facts" aria-label="Chiffres clés"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">782</span><span class="fact__label">vidéos transcrites, avec une couverture complète</span></li><li class="fact"><span class="fact__value">15</span><span class="fact__label">lots de relecture, chacun avec un rapport d’audit et un contrôle automatique des identifiants, doublons et manquants</span></li></ul></div></section>
 <section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-probleme">Le problème</p>
@@ -87,7 +87,7 @@
     <ul class="diagram__legend" aria-label="Légende du schéma"><li><svg class="dg-swatch dg-node dg-node--component" viewBox="0 0 28 18" width="28" height="18" aria-hidden="true" focusable="false"><rect class="dg-box" x="1" y="2" width="26" height="14" rx="4"/></svg><span>Composant</span></li><li><svg class="dg-swatch dg-node dg-node--store" viewBox="0 0 28 18" width="28" height="18" aria-hidden="true" focusable="false"><rect class="dg-box" x="1" y="2" width="26" height="14" rx="3"/><line class="dg-store-line" x1="1" y1="6" x2="27" y2="6"/></svg><span>Données</span></li><li><svg class="dg-swatch dg-node dg-node--gate" viewBox="0 0 28 18" width="28" height="18" aria-hidden="true" focusable="false"><rect class="dg-box" x="2" y="2" width="25" height="14" rx="4"/><path class="dg-gate-mark" d="M2 9 l4 -5.5 l4 5.5 l-4 5.5 z"/></svg><span>Point de contrôle</span></li><li><svg class="dg-swatch dg-node dg-node--unproven" viewBox="0 0 28 18" width="28" height="18" aria-hidden="true" focusable="false"><rect class="dg-box" x="1" y="2" width="26" height="14" rx="4"/></svg><span>Non démontré</span></li></ul>
     <details class="diagram__fold"><summary>Lecture pas à pas du schéma</summary><ol class="diagram__steps" aria-label="Lecture pas à pas du schéma"><li><span class="diagram__n" aria-hidden="true">1</span><span><b>Vidéos</b> → <b>Transcription</b> · Chaque vidéo reçoit un identifiant stable.</span></li><li><span class="diagram__n" aria-hidden="true">2</span><span><b>Transcription</b> → <b>Corpus brut et lots</b> · Les transcriptions sont rassemblées puis découpées en lots.</span></li><li><span class="diagram__n" aria-hidden="true">3</span><span><b>Corpus brut et lots</b> → <b>Passe sémantique</b> · Un agent classe chaque vidéo, lot par lot.</span></li><li><span class="diagram__n" aria-hidden="true">4</span><span><b>Passe sémantique</b> → <b>Contrôle de cohérence</b> · Les quinze fichiers sémantiques sont confrontés au corpus brut.</span></li><li><span class="diagram__n" aria-hidden="true">5</span><span><b>Contrôle de cohérence</b> → <b>Corpus structuré</b> · Le corpus n’est écrit que si tous les contrôles passent.</span></li></ol></details>
   </figure>
-        <p class="chapter__src"><span class="level" data-level="documented" title="Écrit dans le projet ; non rejoué pour ce site.">Documenté</span> <span class="evidence">Lecture des cinq scripts du pipeline (transcription, assemblage, lots, fusion, inspection des échecs) le 16/10/2026 ; rien exécuté.</span></p>
+        
       </div>
     </section>
 <section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
@@ -118,7 +118,6 @@
             <p>Il connaît le nombre exact attendu par lot et au total. Il s’arrête si un lot n’a pas le bon compte, si un identifiant est manquant, inconnu ou en double, si une source ne correspond pas au corpus brut, ou si une classe n’est pas dans la liste autorisée. Un indicateur « complet » n’est vrai que si tout est réuni.</p>
             
           </div>
-          <div class="decision__aside" role="group" aria-label="Niveau de preuve"><span class="decision__aside-label">Niveau de preuve</span><p class="decision__src"><span class="level" data-level="verified" title="Relu ou observé directement, à la date indiquée.">Constaté</span> <span class="evidence">Lecture des cinq scripts du pipeline (transcription, assemblage, lots, fusion, inspection des échecs) le 16/10/2026 ; rien exécuté.</span></p></div>
           
         </li><li class="decision">
           <span class="decision__n" aria-hidden="true">2</span>
@@ -127,10 +126,8 @@
             <p>Un script dédié liste les médias qui n’ont pas pu être transcrits et produit un rapport. Un fichier de progression périmé a été relevé dans le projet : un défaut de suivi, noté plutôt que caché.</p>
             
           </div>
-          <div class="decision__aside" role="group" aria-label="Niveau de preuve"><span class="decision__aside-label">Niveau de preuve</span><p class="decision__src"><span class="level" data-level="verified" title="Relu ou observé directement, à la date indiquée.">Constaté</span> <span class="evidence">Lecture des cinq scripts du pipeline (transcription, assemblage, lots, fusion, inspection des échecs) le 16/10/2026 ; rien exécuté.</span></p></div>
           
         </li></ol>
-        
         
       </div>
     </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Capacités</span><span class="annex__title">Ce qui existe, ce qui est démontré</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">

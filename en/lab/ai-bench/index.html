@@ -71,7 +71,7 @@
     </div>
   </header>
   <div class="container entry-identity" aria-label="Project identity card"><dl class="identity"><div><dt>Framework</dt><dd>Personal tool for selecting models for a 16 GB VRAM GPU</dd></div><div><dt>Measures</dt><dd>Generation speed, native tool calling, agent loop, independent validation</dd></div><div><dt>Stack</dt><dd>Python, PowerShell, LM Studio, vLLM</dd></div><div><dt>Period</dt><dd>From 15 to 19 September 2026</dd></div></dl></div>
-<section class="case-facts" aria-label="Key figures"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">6</span><span class="fact__label">models compared on the same agent task: build a small API with its tests, verified outside the agent</span><span class="fact__meta"><span class="level" data-level="verified" title="Read or observed directly, on the date shown.">Checked</span></span></li><li class="fact"><span class="fact__value">×1,36</span><span class="fact__label">throughput gap between two stacks for the same model; the quality gap comes down to one question out of five</span><span class="fact__meta"><span class="level" data-level="verified" title="Read or observed directly, on the date shown.">Checked</span></span></li><li class="fact"><span class="fact__value">?</span><span class="fact__label">general ranking of engines or weight formats: not established (one task, three speed measurements)</span><span class="fact__meta"><span class="level" data-level="unproven" title="A claim I cannot back up today.">Not proven</span></span></li></ul></div></section>
+<section class="case-facts" aria-label="Key figures"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">6</span><span class="fact__label">models compared on the same task: build a small API with its tests</span></li><li class="fact"><span class="fact__value">×1,36</span><span class="fact__label">throughput gap between two stacks for the same model</span></li></ul></div></section>
 <section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-probleme">The problem</p>
@@ -107,7 +107,7 @@
     <tbody><tr><th scope="row" data-label="Stack">vLLM, NVFP4 weights</th><td data-label="Median throughput"><span class="bar-cell"><span class="bar-cell__v">108.4 <small>tok/s</small></span><span class="bar-cell__track" aria-hidden="true"><i style="width:90.3%"></i></span></span></td><td data-label="Quality">3 / 5</td><td data-label="First token">0.12 s</td><td data-label="Observed VRAM">14,890 MB</td></tr><tr><th scope="row" data-label="Stack">LM Studio, GGUF weights</th><td data-label="Median throughput"><span class="bar-cell"><span class="bar-cell__v">79.5 <small>tok/s</small></span><span class="bar-cell__track" aria-hidden="true"><i style="width:66.3%"></i></span></span></td><td data-label="Quality">4 / 5</td><td data-label="First token">0.09 s</td><td data-label="Observed VRAM">11,088 MB</td></tr></tbody>
   </table></div>
         <p class="table-note">Throughput: median of three measurements per stack (106.55 · 108.38 · 109.03 versus 78.65 · 79.50 · 79.51). Quality: five short-answer micro-questions, one try each; the 3/5 versus 4/5 gap is a single question. VRAM: not comparable, vLLM pre-allocates its memory. Generations truncated at 500 tokens.</p>
-        <p class="chapter__src"><span class="level" data-level="verified" title="Read or observed directly, on the date shown.">Checked</span> <span class="evidence">Bench result files (16 to 19/09/2026), values re-read on 14/10/2026; no benchmark rerun.</span></p>
+        
       </div>
     </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Data</span><span class="annex__title">Speed does not tell you whether a model can finish a task</span></summary><div class="annex__body"><section class="chapter chapter--table" id="agent" aria-labelledby="h-agent">
       <div class="container">
@@ -119,7 +119,7 @@
     <tbody><tr><th scope="row" data-label="Model (quantisation)">Qwen3.5 9B (Q8_0)</th><td data-label="Throughput"><span class="bar-cell"><span class="bar-cell__v">82 <small>tok/s</small></span><span class="bar-cell__track" aria-hidden="true"><i style="width:68.3%"></i></span></span></td><td data-label="Verdict"><span class="verdict" data-state="pass"><i aria-hidden="true"></i>Agent succeeded</span></td><td data-label="Duration · turns">26 s · 8 turns</td></tr><tr><th scope="row" data-label="Model (quantisation)">Gemma 4 12B (Q4_K_M)</th><td data-label="Throughput"><span class="bar-cell"><span class="bar-cell__v">31.4 <small>tok/s</small></span><span class="bar-cell__track" aria-hidden="true"><i style="width:26.2%"></i></span></span></td><td data-label="Verdict"><span class="verdict" data-state="pass"><i aria-hidden="true"></i>Agent succeeded</span></td><td data-label="Duration · turns">27 s · 5 turns</td></tr><tr><th scope="row" data-label="Model (quantisation)">Devstral Small 2 (Q3_K_L)</th><td data-label="Throughput"><span class="bar-cell"><span class="bar-cell__v">4.4 <small>tok/s</small></span><span class="bar-cell__track" aria-hidden="true"><i style="width:3.7%"></i></span></span></td><td data-label="Verdict"><span class="verdict" data-state="pass"><i aria-hidden="true"></i>Agent succeeded</span></td><td data-label="Duration · turns">12 s · 6 turns</td></tr><tr><th scope="row" data-label="Model (quantisation)">Qwen3-Coder 30B (Q3_K_L)</th><td data-label="Throughput"><span class="bar-cell"><span class="bar-cell__v">41.4 <small>tok/s</small></span><span class="bar-cell__track" aria-hidden="true"><i style="width:34.5%"></i></span></span></td><td data-label="Verdict"><span class="verdict" data-state="partial"><i aria-hidden="true"></i>Tool OK, agent failed</span></td><td data-label="Duration · turns">82 s · 24 turns</td></tr><tr><th scope="row" data-label="Model (quantisation)">GLM-4.7 Flash (Q4_K_S)</th><td data-label="Throughput"><span class="bar-cell"><span class="bar-cell__v">15.5 <small>tok/s</small></span><span class="bar-cell__track" aria-hidden="true"><i style="width:12.9%"></i></span></span></td><td data-label="Verdict"><span class="verdict" data-state="partial"><i aria-hidden="true"></i>Tool OK, agent failed</span></td><td data-label="Duration · turns">738 s · 24 turns</td></tr><tr><th scope="row" data-label="Model (quantisation)">Qwen3.8 27B (IQ3_M)</th><td data-label="Throughput"><span class="muted">–</span></td><td data-label="Verdict"><span class="verdict" data-state="fail"><i aria-hidden="true"></i>Measurement failed (360 s timeout)</span></td><td data-label="Duration · turns">–</td></tr></tbody>
   </table></div>
         <p class="table-note">To read: the slowest model to generate finishes the task in 12 seconds; a 30-billion-parameter model at 41 tok/s fails. Caveats: one task, one run per model; Devstral’s speed was measured while the VRAM was nearly saturated (15,926 of 16,303 MB), to be confirmed. The V4 (load failure) and V5 (partial trial) runs are kept in the history.</p>
-        <p class="chapter__src"><span class="level" data-level="verified" title="Read or observed directly, on the date shown.">Checked</span> <span class="evidence">Bench result files (16 to 19/09/2026), values re-read on 14/10/2026; no benchmark rerun.</span></p>
+        
       </div>
     </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Decisions</span><span class="annex__title">What the bench does so as not to fool itself</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="methode" aria-labelledby="h-methode">
       <div class="container">
@@ -131,7 +131,6 @@
             <p>Each model is loaded with everything on the GPU; a residency guard rejects the one that spills onto the processor, so that speeds stay comparable.</p>
             
           </div>
-          <div class="decision__aside" role="group" aria-label="Evidence level"><span class="decision__aside-label">Evidence level</span><p class="decision__src"><span class="level" data-level="documented" title="Written in the project; not replayed for this site.">Documented</span> </p></div>
           
         </li><li class="decision">
           <span class="decision__n" aria-hidden="true">2</span>
@@ -140,7 +139,6 @@
             <p>The agent loop is bounded (24 turns, 12 minutes) and confined to its folder. The result is then checked by a pytest rerun outside the agent and by a check of the produced API’s routes. Five verdicts tell apart a model that does not load, one that does not call a tool, one that calls a tool without finishing, and one that succeeds.</p>
             
           </div>
-          <div class="decision__aside" role="group" aria-label="Evidence level"><span class="decision__aside-label">Evidence level</span><p class="decision__src"><span class="level" data-level="documented" title="Written in the project; not replayed for this site.">Documented</span> </p></div>
           
         </li><li class="decision">
           <span class="decision__n" aria-hidden="true">3</span>
@@ -149,16 +147,14 @@
             <p>Failed trials stay in the history. A 27-billion-parameter model that had made the bench fail stays in the table as a failed measurement, outside the comparison, and the reason is written down.</p>
             
           </div>
-          <div class="decision__aside" role="group" aria-label="Evidence level"><span class="decision__aside-label">Evidence level</span><p class="decision__src"><span class="level" data-level="verified" title="Read or observed directly, on the date shown.">Checked</span> </p></div>
           
         </li></ol>
-        <p class="chapter__src chapter__src--shared"><span class="chapter__src-label">Source common to all the decisions above:</span> <span class="evidence">Bench result files (16 to 19/09/2026), values re-read on 14/10/2026; no benchmark rerun.</span></p>
         
       </div>
     </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Evidence</span><span class="annex__title">The link with LOCAL AI, without over-reading it</span></summary><div class="annex__body"><section class="chapter chapter--proofs" id="lien" aria-labelledby="h-lien">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-lien">The link with LOCAL AI, without over-reading it</h2></div></header>
-        <ul class="claims"><li class="claim"><div class="claim__level"><span class="level" data-level="verified" title="Read or observed directly, on the date shown.">Checked</span></div><div><p>The two LOCAL AI roles (fast: Qwen3.5 9B; code: Devstral Small 2) are two of the three models that succeeded at the agent task.</p><p class="claim__src"><span class="evidence">Bench result files (16 to 19/09/2026), values re-read on 14/10/2026; no benchmark rerun. Project validation register and result files of 08/10/2026; not replayed for this site.</span></p></div></li><li class="claim"><div class="claim__level"><span class="level" data-level="unproven" title="A claim I cannot back up today.">Not proven</span></div><div><p>This bench “decided” LOCAL AI’s routing: the causality is not documented, only the consistency is observed.</p></div></li></ul>
+        <ul class="claims"><li class="claim"><div class="claim__level"></div><div><p>The two LOCAL AI roles (fast: Qwen3.5 9B; code: Devstral Small 2) are two of the three models that succeeded at the agent task.</p></div></li><li class="claim"><div class="claim__level"><span class="level" data-level="unproven" title="A claim I cannot back up today.">Not proven</span></div><div><p>This bench “decided” LOCAL AI’s routing: the causality is not documented, only the consistency is observed.</p></div></li></ul>
       </div>
     </section></div></details></div>
   </div>

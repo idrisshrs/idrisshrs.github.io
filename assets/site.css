@@ -1509,6 +1509,7 @@ h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.06; letter
 /* Téléphone : l'en-tête ne montre que des mots et des signes, sans cases. */
 @media (max-width: 700px) {
   .site-header__bar :is(a, button, summary) { border-color: transparent; background: transparent; box-shadow: none; }
+  .site-header__bar .head-tools .lang-switch, .site-header__bar .head-cv { border-color: transparent; background: transparent; padding-inline: 0.5em; min-width: 0; }
   .wordmark__mark { width: 40px; height: 40px; border-radius: 10px; font-size: 1rem; }
 }
 .site-nav a { position: relative; text-decoration: none; color: var(--text-2); font-weight: 500; }

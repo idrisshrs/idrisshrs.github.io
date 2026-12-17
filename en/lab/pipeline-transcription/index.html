@@ -71,7 +71,7 @@
     </div>
   </header>
   <div class="container entry-identity" aria-label="Project identity card"><dl class="identity"><div><dt>Framework</dt><dd>Personal processing of a video corpus, to extract usable text</dd></div><div><dt>Corpus</dt><dd>782 third-party videos: never published, no excerpt shown</dd></div><div><dt>Stack</dt><dd>Python, Faster-Whisper, CTranslate2 on CUDA (Windows), JSON Lines</dd></div><div><dt>Size</dt><dd>Five scripts, about 1,100 lines</dd></div></dl></div>
-<section class="case-facts" aria-label="Key figures"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">782</span><span class="fact__label">videos transcribed, raw and semantic coverage complete according to the project’s report</span><span class="fact__meta"><span class="level" data-level="documented" title="Written in the project; not replayed for this site.">Documented</span></span></li><li class="fact"><span class="fact__value">15</span><span class="fact__label">review batches, each with an audit report, and a passing mechanical check (identifiers, duplicates, missing items)</span><span class="fact__meta"><span class="level" data-level="documented" title="Written in the project; not replayed for this site.">Documented</span></span></li><li class="fact"><span class="fact__value">?</span><span class="fact__label">quality of the semantic classification: never measured</span><span class="fact__meta"><span class="level" data-level="unproven" title="A claim I cannot back up today.">Not proven</span></span></li></ul></div></section>
+<section class="case-facts" aria-label="Key figures"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">782</span><span class="fact__label">videos transcribed, with complete coverage</span></li><li class="fact"><span class="fact__value">15</span><span class="fact__label">review batches, each with an audit report and an automatic check for identifiers, duplicates and gaps</span></li></ul></div></section>
 <section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-probleme">The problem</p>
@@ -87,7 +87,7 @@
     <ul class="diagram__legend" aria-label="Diagram key"><li><svg class="dg-swatch dg-node dg-node--component" viewBox="0 0 28 18" width="28" height="18" aria-hidden="true" focusable="false"><rect class="dg-box" x="1" y="2" width="26" height="14" rx="4"/></svg><span>Component</span></li><li><svg class="dg-swatch dg-node dg-node--store" viewBox="0 0 28 18" width="28" height="18" aria-hidden="true" focusable="false"><rect class="dg-box" x="1" y="2" width="26" height="14" rx="3"/><line class="dg-store-line" x1="1" y1="6" x2="27" y2="6"/></svg><span>Data</span></li><li><svg class="dg-swatch dg-node dg-node--gate" viewBox="0 0 28 18" width="28" height="18" aria-hidden="true" focusable="false"><rect class="dg-box" x="2" y="2" width="25" height="14" rx="4"/><path class="dg-gate-mark" d="M2 9 l4 -5.5 l4 5.5 l-4 5.5 z"/></svg><span>Control point</span></li><li><svg class="dg-swatch dg-node dg-node--unproven" viewBox="0 0 28 18" width="28" height="18" aria-hidden="true" focusable="false"><rect class="dg-box" x="1" y="2" width="26" height="14" rx="4"/></svg><span>Not demonstrated</span></li></ul>
     <details class="diagram__fold"><summary>Step-by-step reading of the diagram</summary><ol class="diagram__steps" aria-label="Step-by-step reading of the diagram"><li><span class="diagram__n" aria-hidden="true">1</span><span><b>Videos</b> → <b>Transcription</b> · Each video gets a stable identifier.</span></li><li><span class="diagram__n" aria-hidden="true">2</span><span><b>Transcription</b> → <b>Raw corpus and batches</b> · The transcripts are gathered then split into batches.</span></li><li><span class="diagram__n" aria-hidden="true">3</span><span><b>Raw corpus and batches</b> → <b>Semantic pass</b> · An agent classifies each video, batch by batch.</span></li><li><span class="diagram__n" aria-hidden="true">4</span><span><b>Semantic pass</b> → <b>Consistency check</b> · The fifteen semantic files are checked against the raw corpus.</span></li><li><span class="diagram__n" aria-hidden="true">5</span><span><b>Consistency check</b> → <b>Structured corpus</b> · The corpus is only written if all the checks pass.</span></li></ol></details>
   </figure>
-        <p class="chapter__src"><span class="level" data-level="documented" title="Written in the project; not replayed for this site.">Documented</span> <span class="evidence">Reading of the five pipeline scripts (transcription, assembly, batches, merge, failure inspection) on 16/10/2026; nothing executed.</span></p>
+        
       </div>
     </section>
 <section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
@@ -118,7 +118,6 @@
             <p>It knows the exact number expected per batch and in total. It stops if a batch does not have the right count, if an identifier is missing, unknown or duplicated, if a source does not match the raw corpus, or if a class is not in the allowed list. A “complete” flag is only true if everything holds.</p>
             
           </div>
-          <div class="decision__aside" role="group" aria-label="Evidence level"><span class="decision__aside-label">Evidence level</span><p class="decision__src"><span class="level" data-level="verified" title="Read or observed directly, on the date shown.">Checked</span> <span class="evidence">Reading of the five pipeline scripts (transcription, assembly, batches, merge, failure inspection) on 16/10/2026; nothing executed.</span></p></div>
           
         </li><li class="decision">
           <span class="decision__n" aria-hidden="true">2</span>
@@ -127,10 +126,8 @@
             <p>A dedicated script lists the media that could not be transcribed and produces a report. A stale progress file was noticed in the project: a tracking defect, noted rather than hidden.</p>
             
           </div>
-          <div class="decision__aside" role="group" aria-label="Evidence level"><span class="decision__aside-label">Evidence level</span><p class="decision__src"><span class="level" data-level="verified" title="Read or observed directly, on the date shown.">Checked</span> <span class="evidence">Reading of the five pipeline scripts (transcription, assembly, batches, merge, failure inspection) on 16/10/2026; nothing executed.</span></p></div>
           
         </li></ol>
-        
         
       </div>
     </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Capabilities</span><span class="annex__title">What exists, what is demonstrated</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">

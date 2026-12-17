@@ -65,7 +65,7 @@
       </div>
       <p class="page-head__actions">
         
-        <a class="btn btn--ghost" href="#limites">See the limits</a>
+        
         
       </p>
     </div>
@@ -90,19 +90,7 @@
         
       </div>
     </section>
-<section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
-    <div class="container">
-      <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limits</h2></div></header>
-      <div class="limits">
-        <div class="limits__panel limits__panel--un"><ul><li>No configuration is versioned: I cannot show that the services worked together. The technical report describes it, it does not prove it.</li><li>The repository script installs packages; it configures nothing. It was not run for this site.</li></ul></div>
-      </div>
-      <details class="more"><summary>All limits (6)</summary>
-        <div class="more__body limits">
-          <div class="limits__panel limits__panel--un"><ul><li>The repository and the plan describe two different set-ups: ISC DHCP, Bind9 and Apache2 on one side; dnsmasq, SSH bastion, Web server without Internet and FTP on the other. I do not merge them and I do not know which one was presented.</li><li>The plan is a planning document: it does not establish that the virtual machines were installed, configured or tested together. Its example addresses are not reproduced here.</li><li>The 1.03 report relies on a tutorial video to install Debian and admits not having made drag and drop between the host and the virtual machine work.</li><li>The repository covers neither a firewall, nor monitoring, nor high availability.</li></ul></div>
-          <div class="limits__panel limits__panel--no"><h3>What I do not claim</h3><ul><li>A production infrastructure nor advanced networking expertise: the repository’s README says so itself.</li><li>A system administration skill beyond the basics: service by service, in a virtual machine.</li><li>An operational SSH bastion, NAT router or FTP server: the plan describes them, I have not shown them.</li></ul></div>
-        </div></details>
-    </div>
-  </section>
+
 <section class="annexes" id="annexes" aria-labelledby="annexes-title">
   <div class="container">
     <h2 class="annexes__title" id="annexes-title">Details</h2>
@@ -128,58 +116,30 @@
   </figure>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">What exists, what is demonstrated</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Features</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
       <div class="container">
-        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-capacites">What exists, what is demonstrated</h2></div></header>
+        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-capacites">Features</h2></div></header>
         <p class="chapter__lead chapter__lead--wide">Nothing is demonstrated by this site: the 1.03 report is an account, the 2.03 repository contains a script, the plan is a plan.</p>
         <div class="caps-wrap"><table class="caps">
-    <caption class="sr-only">What exists, what is demonstrated</caption>
+    <caption class="sr-only">Features</caption>
     <thead><tr><th scope="col">Capability</th><th scope="col">State</th><th scope="col">Detail</th></tr></thead>
-    <tbody><tr data-state="unverified">
-      <th scope="row">Virtualisation, networking, SSH, FTP and SFTP, cloning (1.03 report)</th>
-      <td><span class="state" data-state="unverified" title="Claimed or plausible: not established so far."><i aria-hidden="true"></i>Not verified</span></td>
-      <td><span class="caps__note">Detailed account, with commands and an admitted failure; no screenshot or log reread.</span><sup class="fn" aria-label="Sources 1">[1]</sup></td>
-    </tr><tr data-state="code">
+    <tbody><tr data-state="code">
       <th scope="row">Install script for Apache2, Bind9 and ISC DHCP Server (root rights checked, update beforehand)</th>
       <td><span class="state" data-state="code" title="The code exists and has been read; this site does not establish that it works."><i aria-hidden="true"></i>Code present</span></td>
-      <td><sup class="fn" aria-label="Sources 2">[2]</sup></td>
-    </tr><tr data-state="unverified">
-      <th scope="row">DHCP configuration, forward and reverse DNS zones, Apache virtual host (2.03 repository)</th>
-      <td><span class="state" data-state="unverified" title="Claimed or plausible: not established so far."><i aria-hidden="true"></i>Not verified</span></td>
-      <td><span class="caps__note">Described in the technical report; the configuration files are not in the repository.</span><sup class="fn" aria-label="Sources 2">[2]</sup></td>
-    </tr><tr data-state="unverified">
-      <th scope="row">Lab with SSH bastion, dnsmasq, Web server without Internet and FTP (2.03 plan)</th>
-      <td><span class="state" data-state="unverified" title="Claimed or plausible: not established so far."><i aria-hidden="true"></i>Not verified</span></td>
-      <td><span class="caps__note">Plan and addressing scheme written down; no screenshot, no log, no configuration file: execution is not established.</span><sup class="fn" aria-label="Sources 3">[3]</sup></td>
-    </tr><tr data-state="unverified">
-      <th scope="row">Demonstration of the lab to the teacher</th>
-      <td><span class="state" data-state="unverified" title="Claimed or plausible: not established so far."><i aria-hidden="true"></i>Not verified</span></td>
-      <td><span class="caps__note">The assignment provides for it; I found no trace of the session.</span></td>
-    </tr><tr data-state="unverified">
-      <th scope="row">SSH hardening planned as an option: two attempts, warning banner, port 2222</th>
-      <td><span class="state" data-state="unverified" title="Claimed or plausible: not established so far."><i aria-hidden="true"></i>Not verified</span></td>
-      <td><span class="caps__note">Written in the plan as an optional improvement; no configuration found.</span><sup class="fn" aria-label="Sources 3">[3]</sup></td>
-    </tr><tr data-state="absent">
-      <th scope="row">Automated configuration of the services</th>
-      <td><span class="state" data-state="absent" title="Does not exist in this project."><i aria-hidden="true"></i>Absent</span></td>
-      <td><span class="caps__note">The repository script prints a “TODO”: this step stays manual.</span></td>
-    </tr><tr data-state="absent">
-      <th scope="row">Firewall, monitoring, centralised logs</th>
-      <td><span class="state" data-state="absent" title="Does not exist in this project."><i aria-hidden="true"></i>Absent</span></td>
-      <td><span class="caps__note">Not covered in the repository nor in the plan.</span></td>
+      <td><sup class="fn" aria-label="Sources 1">[1]</sup></td>
     </tr></tbody>
   </table></div>
-  <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> SAÉ 1.03 report (virtualisation, Ubuntu and Debian, networking, SSH, FTP and SFTP, cloning), written by three; reread on 16/10/2026, not replayed.</li><li><span class="fn-list__n">[2]</span> Public repository (technical report, install script, README, history) reread on 16/10/2026; nothing installed or executed.</li><li><span class="fn-list__n">[3]</span> Configuration plan document for the SAÉ 2.03 lab (steps, addressing plan, diagram); reread on 16/10/2026. A plan, not an execution report: no screenshot, no log.</li></ol>
+  <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> Public repository (technical report, install script, README, history) reread on 16/10/2026; nothing installed or executed.</li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">My part, and what I cannot establish</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">My contribution</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
       <div class="container">
-        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-contribution">My part, and what I cannot establish</h2></div></header>
+        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-contribution">My contribution</h2></div></header>
         <div class="team">
     <p class="team__context">Two course projects done in groups: a report signed by three (1.03) and a pair practical (2.03). The public repository of 2.03 is under my account.</p>
     <div class="team__cols">
       <section class="team__col team__col--yes" aria-labelledby="tm-y-contribution"><h3 id="tm-y-contribution">What I can establish</h3><ul><li>The public repository of 2.03 is under my account; the header of its install script carries my first name.</li><li>The 1.03 report carries three names, including mine.</li></ul></section>
-      <section class="team__col team__col--no" aria-labelledby="tm-n-contribution"><h3 id="tm-n-contribution">What I cannot establish</h3><ul><li>What each person did in 1.03 and 2.03: neither the report nor the repository indicates a split.</li><li>Who wrote the 2.03 planning document: its style (numbered steps, example addresses) suggests an assistant, and nothing shows it was followed.</li><li>That the 2.03 lab was built and shown: no trace of the demonstration session.</li></ul></section>
+      
     </div>
     
     
@@ -208,7 +168,7 @@
     </div>
     <nav aria-label="Footer"><ul class="site-footer__nav">
       <li><a href="../../../en/projects/">Projects</a></li><li><a href="../../../en/about/">Background</a></li><li><a href="../../../en/services/">Services</a></li><li><a href="../../../en/lab/">Lab</a></li><li><a href="../../../en/education/">Education</a></li><li><a href="../../../en/cv/">CV</a></li><li><a href="../../../en/contact/">Contact</a></li>
-      <li><a href="#limites">Read this page&#39;s evidence</a></li>
+      <li><a href="#capacites">Read this page&#39;s evidence</a></li>
     </ul></nav>
   </div>
   <div class="container"></div>

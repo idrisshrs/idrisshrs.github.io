@@ -130,7 +130,6 @@
       <p>Your browser cannot play this video. File: <a href="../../../media/LAI-N-V-desktop.mp4">MP4</a> · <a href="../../../media/LAI-N-V-desktop.webm">WEBM</a></p>
     </video>
     <p class="vid__facts">Duration 61.4 s · no soundtrack · hints in French (subtitle track)</p>
-    <details class="vid__tr"><summary>Read the transcript</summary><ol><li>LOCAL AI: interface open, new conversation, Internet off</li><li>The “Pinned: loaded model” route is chosen for the chat generation</li><li>Request: sort six files into three folders</li><li>Wait sped up six times (1 min 28 s in real time): context, planning, then generation</li><li>Answer generated on the PC by the local model, shown as is</li><li>Result: Documents, Tableurs and Images, matching what was expected</li></ol></details>
   </div>
     <figcaption class="gfig__cap">
       <span class="gfig__text" data-lb-cap>One real trial: six files to sort into three folders, answer from a 9-billion-parameter local model in 12 s. The 1 min 28 s wait is sped up six times, with a notice on screen.</span><details class="proof"><summary>Evidence sheet</summary><dl><div><dt>Nature</dt><dd><b>Real interface · local model</b> That a simple request received, that day, an answer generated locally by this model in the interface, matching the result written before the trial. <span class="proof__no">Does not prove : The quality of the model, a success rate (a single successful trial), the real duration of a wait sped up six times in the video, nor the behaviour of the autonomous missions, which are still replayed with a stand-in model.</span></dd></div><div><dt>Source</dt><dd>End-to-end replay of 23/11/2026 of LOCAL AI’s interface (personal project, unpushed v2.4-agent-os): new conversation, Advisor agent, Internet off, pinned loaded-model route; request to sort six files into three folders; answer generated on the PC by an already loaded local model (Qwen3.5 9B, community variant, Q4_K_M, LM Studio, no key), 12.0 s generation, sorting matches the expected result (Documents: rapport.pdf, notes.txt, agenda.docx; Spreadsheets: budget.xlsx, planning.xlsx; Images: photo.png). Limits: a single successful run (an earlier run failed because of my own wording), a 1 min 28 s wait before the answer (shared GPU) sped up six times in the video, 9B model that is sometimes wrong, simple task, no real use.</dd></div><div><dt>Capture date</dt><dd>23 November 2026</dd></div><div><dt>Source commit</dt><dd><code>a5a2c236</code></dd></div><div><dt>Publication right</dt><dd>Approved</dd></div><div><dt>Note</dt><dd>Recorded on 23/11/2026 in LOCAL AI v2.4-agent-os (local commit a5a2c236, not pushed), new conversation with the Advisor agent, Internet off, “Pinned: loaded model” route. The answer is generated on the PC by an already loaded local model: Qwen3.5 9B, community variant, Q4_K_M quantisation, through LM Studio. Its full technical name is blurred in the image; no answer is added on screen. A single successful trial: a first trial had failed (LOCAL AI’s guard took a word of the prompt for a file-writing request) and is not shown. Request: sort rapport.pdf, budget.xlsx, notes.txt, agenda.docx, photo.png and planning.xlsx into Documents, Tableurs and Images. Expected result, written beforehand: Documents = rapport.pdf, notes.txt, agenda.docx; Tableurs = budget.xlsx, planning.xlsx; Images = photo.png. Observed result: identical; this is the only check made. The wait between sending and the answer (1 min 28 s in real time, shared GPU) is sped up six times with a notice in the image; typing and the answer are in real time. 1600 by 900 recording scaled to 1280 by 720, no sound; short cues in an optional subtitle track, nothing else is overlaid.</dd></div></dl></details>
@@ -174,19 +173,7 @@
         
       </div>
     </section>
-<section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
-    <div class="container">
-      <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limits</h2></div></header>
-      <div class="limits">
-        <div class="limits__panel limits__panel--un"><ul><li>The models are small and stochastic; the repeated success rate is unknown. The ten PASS describe a moment.</li><li>The ten scenarios of 08/10/2026 concern engine V2.4 with real models; the missions view in the captures is an acceptance scenario played by a simulated model. In November 2026, the chat and some missions ran with a real 9-billion-parameter model on the new interface (results above): only the chat was filmed.</li></ul></div>
-      </div>
-      <details class="more"><summary>All limits (12)</summary>
-        <div class="more__body limits">
-          <div class="limits__panel limits__panel--un"><ul><li>Remote phone pairing and the Telegram channel: not enabled, or not tested against the real service.</li><li>Container execution isolation exists but is not the default mode; the safeguards rest on the policy, the approval and the scope floor.</li><li>The vector database is optional: without it, search falls back to keywords, and the interface says so.</li><li>At the 04/10/2026 acceptance (V2.3), 4 tasks out of 14 failed on the first pass because the GPU was busy with another workload; a second pass that evening passed 12 out of 14, the two remaining failures being of a different kind (an external-action check, a timeout). According to the project’s state file, read again on 24/10/2026; I did not replay it. This finding led to planning a persistent queue for missions (V2.4 plan).</li><li>The repository kept evolving after the dates cited (1,504 commits on 23/11/2026): this page describes the state on the dates given, not the current operational state of the project.</li><li>The verifier proves the actions (file hash, return code, log), not the fidelity of the text produced: a real summary once invented component names, according to the project’s progress report.</li><li>Chat with a real model: a single successful trial (a first one had failed and is not shown), on a simple task of sorting six files, with a 9-billion-parameter model. The 1 min 28 s wait is sped up six times in the video (notice on screen). Nothing follows about the quality of the model or a success rate.</li><li>Only one large local model fits on the graphics card: the results measure the engine with that model, not a stronger one. Series of 1 to 5 trials, no statistical repetition.</li><li>No real human approval was logged (those of the trials are automatic), no trial on a physical iPhone, production has not been migrated to the new interface, and the repository is private: a third party can neither recount nor replay.</li><li>The gain from a skill, the RAG, several agents or training is not demonstrated: one measured comparison gives 2 successes out of 6 against 0 out of 6 for a skill, 1 out of 10 against 2 out of 10 for several agents, 0 out of 12 against 0 out of 12 for the RAG.</li></ul></div>
-          <div class="limits__panel limits__panel--no"><h3>What I do not claim</h3><ul><li>That these agents are “reliable in production” or that they beat a hosted model.</li><li>That the rebuilt interface’s missions are reliable with a real model: the November evaluations mostly fail.</li><li>Having written the code myself: it is built with Claude Code and other assistants; my part is the design, the safeguards and the evaluation.</li></ul></div>
-        </div></details>
-    </div>
-  </section>
+
 <section class="annexes" id="annexes" aria-labelledby="annexes-title">
   <div class="container">
     <h2 class="annexes__title" id="annexes-title">Details</h2>
@@ -312,26 +299,6 @@
       <th scope="row">Agent memory: keyword and vector search, fallback without Qdrant</th>
       <td><span class="state" data-state="demonstrated" title="A test, a run or a dated result establishes it, within the limits written next to it."><i aria-hidden="true"></i>Demonstrated</span></td>
       <td><span class="caps__note">Real scenario of 08/10/2026. One paraphrased query out of four misses the top result: the embedding model is English-centric.</span><sup class="fn" aria-label="Sources 2, 3">[2, 3]</sup></td>
-    </tr><tr data-state="unverified">
-      <th scope="row">Relevance and faithfulness of end-to-end answers on the real corpus</th>
-      <td><span class="state" data-state="unverified" title="Claimed or plausible: not established so far."><i aria-hidden="true"></i>Not verified</span></td>
-      <td><span class="caps__note">No evaluation set: I cannot say whether the answers are good.</span></td>
-    </tr><tr data-state="unverified">
-      <th scope="row">Reranking weights (0.84 · 0.10 · 0.03)</th>
-      <td><span class="state" data-state="unverified" title="Claimed or plausible: not established so far."><i aria-hidden="true"></i>Not verified</span></td>
-      <td><span class="caps__note">Hand-set heuristics, not validated by a measurement.</span></td>
-    </tr><tr data-state="unverified">
-      <th scope="row">Advisory agent with a real model on the current interface</th>
-      <td><span class="state" data-state="unverified" title="Claimed or plausible: not established so far."><i aria-hidden="true"></i>Not verified</span></td>
-      <td><span class="caps__note">No dedicated real scenario: the captures on this page use a stand-in model.</span></td>
-    </tr><tr data-state="unverified">
-      <th scope="row">Indexing from the interface with Qdrant</th>
-      <td><span class="state" data-state="unverified" title="Claimed or plausible: not established so far."><i aria-hidden="true"></i>Not verified</span></td>
-      <td><span class="caps__note">Tested without Qdrant (refusal expected); not tested with it.</span></td>
-    </tr><tr data-state="absent">
-      <th scope="row">Model-based reranker, full lexical search (BM25)</th>
-      <td><span class="state" data-state="absent" title="Does not exist in this project."><i aria-hidden="true"></i>Absent</span></td>
-      <td><span class="caps__note">Lexical overlap weighs only 3% of the score.</span></td>
     </tr></tbody>
   </table></div>
   <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> Vector index registry of 20/09/2026: five collections, 35,251 chunks, retrieval smoke test passed per collection; not replayed.</li><li><span class="fn-list__n">[2]</span> Reading of the code of the RAG, the knowledge pipeline, the memory and their tests, on 16/10/2026 (read-only, nothing executed).</li><li><span class="fn-list__n">[3]</span> Project validation register and result files of 08/10/2026; not replayed for this site.</li></ol>

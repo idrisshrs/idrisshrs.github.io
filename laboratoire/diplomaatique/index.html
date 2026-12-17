@@ -144,19 +144,7 @@
         
       </div>
     </section>
-<section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
-    <div class="container">
-      <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limites</h2></div></header>
-      <div class="limits">
-        <div class="limits__panel limits__panel--un"><ul><li>La lecture du 16/10/2026 n’a rien rejoué. Depuis novembre 2026, sur une branche de travail : 11 tests ciblés réussis et 1 échec attendu ; 2 recueils réels de la préfecture de l’Ain extraits en 2 JSON valides, d’abord sans visa, considérant ni article structuré et avec 3 champs faux. Une correction locale, non publiée dans le dépôt d’équipe, structure les visas et les articles du RAA 1 (7 visas, 0 considérant, 6 articles) et corrige ces 3 champs ; l’auteur reste faux.</li><li>Le README du projet dit que le script principal « est une tentative de nettoyer les autres codes mais n’est pas encore complet ».</li></ul></div>
-      </div>
-      <details class="more"><summary>Toutes les limites (4)</summary>
-        <div class="more__body limits">
-          <div class="limits__panel limits__panel--un"><ul><li>La qualité d’extraction (rappel, précision) n’est pas mesurée dans le dépôt.</li><li>Le projet repose sur un outil de collecte tiers pour obtenir les documents.</li></ul></div>
-          <div class="limits__panel limits__panel--no"><h3>Ce que je ne revendique pas</h3><ul><li>La conception d’ensemble ni le travail de mes coéquipiers.</li><li>L’outil de collecte Attrap, qui n’est pas de moi.</li><li>Un outil complet ou déployé : il est documenté comme inachevé.</li></ul></div>
-        </div></details>
-    </div>
-  </section>
+
 <section class="annexes" id="annexes" aria-labelledby="annexes-title">
   <div class="container">
     <h2 class="annexes__title" id="annexes-title">Détails</h2>
@@ -182,12 +170,12 @@
         </li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Ce qui existe, ce qui est démontré</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Fonctionnalités</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
       <div class="container">
-        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-capacites">Ce qui existe, ce qui est démontré</h2></div></header>
+        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-capacites">Fonctionnalités</h2></div></header>
         
         <div class="caps-wrap"><table class="caps">
-    <caption class="sr-only">Ce qui existe, ce qui est démontré</caption>
+    <caption class="sr-only">Fonctionnalités</caption>
     <thead><tr><th scope="col">Capacité</th><th scope="col">État</th><th scope="col">Précision</th></tr></thead>
     <tbody><tr data-state="code">
       <th scope="row">Extraction de l’identification (numéro, auteur, lieu, date, signataire, services)</th>
@@ -209,10 +197,6 @@
       <th scope="row">Exécution réelle sur une branche de travail (novembre 2026) : tests ciblés, 2 recueils réels extraits, puis correction locale</th>
       <td><span class="state" data-state="demonstrated" title="Un test, une exécution ou un résultat daté l&#39;établit, dans les limites écrites à côté."><i aria-hidden="true"></i>Démontré</span></td>
       <td><span class="caps__note">Version initiale : 11 tests réussis et 1 échec attendu sur du texte synthétique ; 2 recueils publics de la préfecture de l’Ain extraits en 2 JSON valides (en-tête, numéro, titre, pages et texte intégral), sans visa, considérant ni article structuré, avec 3 champs faux. Après la correction locale non publiée : 23 tests réussis et 2 échecs attendus ; sur le RAA 1, date, signataire, 7 visas et 6 articles conformes au fichier témoin. Restent faux : l’auteur, ainsi que la date et le signataire de chaque arrêté dans un recueil qui en contient plusieurs (correctif proposé, non appliqué).</span><sup class="fn" aria-label="Sources 2, 3">[2, 3]</sup></td>
-    </tr><tr data-state="unverified">
-      <th scope="row">Fonctionnement sur l’ensemble des préfectures</th>
-      <td><span class="state" data-state="unverified" title="Annoncé ou plausible : pas établi à ce jour."><i aria-hidden="true"></i>Non vérifié</span></td>
-      <td><span class="caps__note">Le script principal est documenté comme tentative de nettoyage « pas encore complète ».</span></td>
     </tr><tr data-state="demonstrated">
       <th scope="row">Tests automatisés</th>
       <td><span class="state" data-state="demonstrated" title="Un test, une exécution ou un résultat daté l&#39;établit, dans les limites écrites à côté."><i aria-hidden="true"></i>Démontré</span></td>
@@ -229,7 +213,7 @@
     <p class="team__context">Projet d’équipe de BUT 2 : 86 commits de huit contributeurs, dont 17 fusions. Deux mesures, qui ne disent pas la même chose.</p>
     <div class="team__cols">
       <section class="team__col team__col--yes" aria-labelledby="tm-y-contribution"><h3 id="tm-y-contribution">Ce que je peux établir</h3><ul><li>31 des 69 commits hors fusion sont à mon nom : le plus grand nombre de commits de l’équipe.</li><li>763 des 3 574 lignes Python ajoutées hors fusions, soit 21 % : troisième en volume, derrière deux coéquipières ou coéquipiers.</li><li>Fichiers où j’ai le plus travaillé : le script principal (15 commits), l’extracteur de la page de titre (6) et celui des éléments hors article (5), que j’ai créé.</li></ul></section>
-      <section class="team__col team__col--no" aria-labelledby="tm-n-contribution"><h3 id="tm-n-contribution">Ce que je ne peux pas établir</h3><ul><li>Un compte de commits ou de lignes n’est pas une mesure de la valeur du travail : un commit peut être minuscule, une ligne ajoutée peut être déplacée.</li><li>Le travail de mes coéquipiers n’est pas décrit ici : je ne le revendique pas.</li></ul></section>
+      
     </div>
     
     

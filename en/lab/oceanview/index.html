@@ -125,7 +125,6 @@
       <p>Your browser cannot play this video. File: <a href="../../../media/OV-P-desktop.mp4">MP4</a> · <a href="../../../media/OV-P-desktop.webm">WEBM</a></p>
     </video>
     <p class="vid__facts">Duration 39.8 s · no soundtrack · hints in French (subtitle track)</p>
-    <details class="vid__tr"><summary>Read the transcript</summary><ol><li>Sea surface temperature, Copernicus Marine measurements</li><li>Weekly evolution of the temperature</li><li>Comparison of two indicators: temperature and chlorophyll</li></ol></details>
   </div>
     <figcaption class="gfig__cap">
       <span class="gfig__text" data-lb-cap>Final application relaunched on a local copy of its database (Copernicus Marine measurements), with a fictitious test account; computation waits cut in editing.</span><details class="proof"><summary>Evidence sheet</summary><dl><div><dt>Nature</dt><dd><b>Real run</b> That this code runs on this data on the given date, and what it produces. <span class="proof__no">Does not prove : An individual share in a team project, behaviour on other data, or a quality measured beyond the figures shown.</span></dd></div><div><dt>Source</dt><dd>OcéanView’s final application (team project, no Git repository) relaunched on a restored local MySQL copy of Copernicus Marine measurements, with a fictitious test account: sea surface temperature map of the Mediterranean, weekly evolution, comparison of temperature and chlorophyll. Computation waits cut in editing.</dd></div><div><dt>Capture date</dt><dd>19 November 2026</dd></div><div><dt>Publication right</dt><dd>Approved</dd></div><div><dt>Note</dt><dd>Walkthrough recorded in the browser at 1920 by 1080, reduced to 1280 by 720 for the web, without sound; short hints as an optional caption track, nothing burned in. Four query and computation waits, about 31 s in total, are cut. The project’s final application, no Git repository. Database: restored local MySQL copy of Copernicus Marine measurements; its exact identity with the defence database is not proven. The map shows a sample of one measurement in 100, a choice of the original code. Fictitious test account, created off camera. Team project: no individual share is established.</dd></div></dl></details>
@@ -146,19 +145,7 @@
         
       </div>
     </section>
-<section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
-    <div class="container">
-      <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limits</h2></div></header>
-      <div class="limits">
-        <div class="limits__panel limits__panel--un"><ul><li>I have not reread the final application’s code: a milestone 3 prototype (two routes) and two data scripts are the only code files read; the rest comes from the reports. Since November 2026, the final application from the defence file (no Git repository) has been relaunched on a local copy of the database; the texts on this page were not rewritten from its code.</li><li>The milestone 3 prototype connects to the database as administrator, without a password, on the local machine: acceptable for a local trial, not to be reproduced elsewhere. The final configuration was not reread.</li></ul></div>
-      </div>
-      <details class="more"><summary>All limits (6)</summary>
-        <div class="more__body limits">
-          <div class="limits__panel limits__panel--un"><ul><li>The reports contradict each other on aggregation: monthly in the design part, weekly in the pipeline part. The script I read computes a weekly mean; I describe the script.</li><li>The orders of magnitude for volume (500 GB, 30 GB) are estimates from the report. The count of 2,144,178 measurements only covers December 2024.</li><li>On the screenshot, the map is largely saturated on the 0 to 30 °C scale: readable as an interface demonstration, much less for comparing values.</li><li>The project’s public repository only contains documentation: it proves nothing about the code.</li></ul></div>
-          <div class="limits__panel limits__panel--no"><h3>What I do not claim</h3><ul><li>A deployed, maintained or used application.</li><li>The design or code of my four teammates.</li><li>Expertise in oceanography or scientific data processing: it is a BUT course project.</li><li>Measured performance gains: those in the working notes were not checked here.</li></ul></div>
-        </div></details>
-    </div>
-  </section>
+
 <section class="annexes" id="annexes" aria-labelledby="annexes-title">
   <div class="container">
     <h2 class="annexes__title" id="annexes-title">Details</h2>
@@ -203,12 +190,12 @@
         </li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">What exists, what is demonstrated</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Features</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
       <div class="container">
-        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-capacites">What exists, what is demonstrated</h2></div></header>
+        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-capacites">Features</h2></div></header>
         <p class="chapter__lead chapter__lead--wide">I read the reports, two scripts and a screenshot; I do not have the final application’s code. “Demonstrated” here means: a dated result in the report establishes it, not that this site replayed it. Since November 2026, the row “Final application relaunched” describes a real run of the final application, not a report result.</p>
         <div class="caps-wrap"><table class="caps">
-    <caption class="sr-only">What exists, what is demonstrated</caption>
+    <caption class="sr-only">Features</caption>
     <thead><tr><th scope="col">Capability</th><th scope="col">State</th><th scope="col">Detail</th></tr></thead>
     <tbody><tr data-state="code">
       <th scope="row">Cleaning chain: surface, Europe zone, weekly mean, CSV export</th>
@@ -222,43 +209,23 @@
       <th scope="row">Web interface: heat map, clustering and filters</th>
       <td><span class="state" data-state="demonstrated" title="A test, a run or a dated result establishes it, within the limits written next to it."><i aria-hidden="true"></i>Demonstrated</span></td>
       <td><span class="caps__note">A screenshot in the milestone 4 report shows the application running locally. Since November 2026, the map and its filters have been seen again when the final application was relaunched on a local copy of the database.</span><sup class="fn" aria-label="Sources 3, 4">[3, 4]</sup></td>
-    </tr><tr data-state="unverified">
-      <th scope="row">Time curves, favourites and user reviews</th>
-      <td><span class="state" data-state="unverified" title="Claimed or plausible: not established so far."><i aria-hidden="true"></i>Not verified</span></td>
-      <td><span class="caps__note">Evolution and comparison charts seen in November 2026 when the final application was relaunched; favourites and reviews, described by the milestone 4 and 5 reports, not demonstrated.</span><sup class="fn" aria-label="Sources 5, 6, 4">[5, 6, 4]</sup></td>
-    </tr><tr data-state="unverified">
-      <th scope="row">Accounts, roles and a history log viewable by an administrator</th>
-      <td><span class="state" data-state="unverified" title="Claimed or plausible: not established so far."><i aria-hidden="true"></i>Not verified</span></td>
-      <td><span class="caps__note">Sign-up and login of a fictitious test account seen in November 2026 when the final application was relaunched; roles and log, described by the reports, not demonstrated. Code not reread: the report does not say how passwords are stored.</span><sup class="fn" aria-label="Sources 2, 5, 4">[2, 5, 4]</sup></td>
-    </tr><tr data-state="unverified">
-      <th scope="row">Query optimisation: computed day column, composite index, in-memory cache</th>
-      <td><span class="state" data-state="unverified" title="Claimed or plausible: not established so far."><i aria-hidden="true"></i>Not verified</span></td>
-      <td><span class="caps__note">Described in the milestone 5 working notes; no measurement or code seen.</span><sup class="fn" aria-label="Sources 6">[6]</sup></td>
-    </tr><tr data-state="unverified">
-      <th scope="row">Automated tests</th>
-      <td><span class="state" data-state="unverified" title="Claimed or plausible: not established so far."><i aria-hidden="true"></i>Not verified</span></td>
-      <td><span class="caps__note">The reports describe functional tests; no automated test is mentioned.</span></td>
     </tr><tr data-state="demonstrated">
       <th scope="row">Final application relaunched on a local copy of the database (November 2026)</th>
       <td><span class="state" data-state="demonstrated" title="A test, a run or a dated result establishes it, within the limits written next to it."><i aria-hidden="true"></i>Demonstrated</span></td>
       <td><span class="caps__note">Application from the defence file (18/04/2026, no Git repository), 17,421,439 Copernicus Marine measurements: sign-up and login of a fictitious test account, sea surface temperature map, JSON API (79 points, as many as the SQL query), Plotly evolution and comparison charts. Identity of the copy with the defence database not proven.</span><sup class="fn" aria-label="Sources 4">[4]</sup></td>
-    </tr><tr data-state="unverified">
-      <th scope="row">The complete application running today</th>
-      <td><span class="state" data-state="unverified" title="Claimed or plausible: not established so far."><i aria-hidden="true"></i>Not verified</span></td>
-      <td><span class="caps__note">Final application relaunched in November 2026 on a local copy of the database (17,421,439 measurements), whose identity with the defence database is not proven; it was not replayed in the team’s environment.</span><sup class="fn" aria-label="Sources 4">[4]</sup></td>
     </tr></tbody>
   </table></div>
-  <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> Reading of two Python scripts of the project: indicator cleaning (NetCDF to CSV) and a test heat-map generator; on 16/10/2026, nothing executed.</li><li><span class="fn-list__n">[2]</span> Milestone 3 report of the SAÉ 3.01 project (data pipeline, relational schema, three validation queries); reread on 16/10/2026, not replayed.</li><li><span class="fn-list__n">[3]</span> Screenshot of the interface published in the milestone 4 report: the heat map and its filters, application running locally.</li><li><span class="fn-list__n">[4]</span> Run of 19/11/2026 of OcéanView’s final application from the defence file (18/04/2026, no Git repository) on a restored local MySQL copy (17,421,439 Copernicus Marine measurements), with a fictitious test account: sea surface temperature map of the Mediterranean, JSON API (79 points, as many as the SQL query), evolution and comparison charts.</li><li><span class="fn-list__n">[5]</span> Milestone 4 report (Flask MVC architecture, routes, interface, planned task split); reread on 16/10/2026, not replayed.</li><li><span class="fn-list__n">[6]</span> Milestone 5 report and working notes (finalisation, favourites, reviews, query optimisation); reread on 16/10/2026, not replayed.</li></ol>
+  <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> Reading of two Python scripts of the project: indicator cleaning (NetCDF to CSV) and a test heat-map generator; on 16/10/2026, nothing executed.</li><li><span class="fn-list__n">[2]</span> Milestone 3 report of the SAÉ 3.01 project (data pipeline, relational schema, three validation queries); reread on 16/10/2026, not replayed.</li><li><span class="fn-list__n">[3]</span> Screenshot of the interface published in the milestone 4 report: the heat map and its filters, application running locally.</li><li><span class="fn-list__n">[4]</span> Run of 19/11/2026 of OcéanView’s final application from the defence file (18/04/2026, no Git repository) on a restored local MySQL copy (17,421,439 Copernicus Marine measurements), with a fictitious test account: sea surface temperature map of the Mediterranean, JSON API (79 points, as many as the SQL query), evolution and comparison charts.</li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">My part, and what I cannot establish</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">My contribution</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
       <div class="container">
-        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-contribution">My part, and what I cannot establish</h2></div></header>
+        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-contribution">My contribution</h2></div></header>
         <div class="team">
     <p class="team__context">A team project of five. The milestone reports carry five names; they do not draw an individual share, except for what follows.</p>
     <div class="team__cols">
       <section class="team__col team__col--yes" aria-labelledby="tm-y-contribution"><h3 id="tm-y-contribution">What I can establish</h3><ul><li>Scrum Master for milestone 3: the report says so in so many words (facilitate the work, keep the Kanban board up to date, lead the weekly check-ins).</li><li>The milestone 4 task table gives me four tasks: initialise the project and its environment, configure the database connector, test parameter limits, check performance. It is a planned split, not a record of what was done.</li><li>The oral-defence preparation notes give me the introduction, the outline, the organisation, the conclusion and the demonstration of the site.</li></ul></section>
-      <section class="team__col team__col--no" aria-labelledby="tm-n-contribution"><h3 id="tm-n-contribution">What I cannot establish</h3><ul><li>Who wrote which module of the final application: I have neither the team’s repository nor its history.</li><li>Each person’s share in the data chain: the milestone 3 report describes it by teams (pipeline, database), without names.</li><li>The milestone 5 notes mix update instructions and explanations that seem to come from exchanges with an assistant: I do not use them to attribute the work.</li></ul></section>
+      
     </div>
     
     

@@ -956,11 +956,14 @@ html[data-motion="on"] .flow-line li::before { animation: node 4.5s var(--ease-i
 @media (max-width: 640px) { .pager__grid { grid-template-columns: 1fr 1fr; } .pager__all { grid-column: 1 / -1; grid-row: 2; text-align: center; } }
 
 /* CV */
-.cv-files { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
-.cv-files li { padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
-.cv-files h3 { font-size: var(--step-2); }
-.cv-files p { margin-top: var(--space-2); color: var(--text-2); font-size: var(--step--1); }
-.cv-files__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--space-4) !important; }
+/* Versions PDF : des lignes sobres, alignées sur la largeur de lecture du CV, plutôt que de grandes cartes. */
+.cv-files { max-width: 800px; border-top: 1px solid var(--line); }
+.cv-files li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
+.cv-files li > div, .cv-files li > h3 { min-width: 0; }
+.cv-files h3 { font-size: var(--step-0); }
+.cv-files p { margin-top: 2px; color: var(--text-2); font-size: var(--step--1); }
+.cv-files__actions { display: flex; gap: 8px; margin: 0 !important; }
+.cv-files .btn { padding-inline: 1rem; font-size: 0.85rem; }
 .cv-sheet > * { max-width: 800px; }
 .cv-sheet h2 { font-size: var(--step-2); margin-bottom: var(--space-3); }
 .cv-sheet h3 { font-size: var(--step-1); margin-top: var(--space-6); padding-bottom: var(--space-2); border-bottom: 1px solid var(--line); margin-bottom: var(--space-3); }

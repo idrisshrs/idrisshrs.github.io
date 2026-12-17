@@ -1,20 +1,16 @@
 (function(){'use strict';
 /* motion.js */
-/* Préférence de mouvement : système (prefers-reduced-motion) + interrupteur du site, mémorisé si possible. */
+/* Mouvement : suit le réglage du système (prefers-reduced-motion). Pas d'interrupteur sur le site ; la clé ih-motion ne sert qu'aux outils de test. */
 var root = document.documentElement;
 var reduceQuery = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 
 function readPref(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
 function writePref(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* stockage indisponible : le choix vaut pour la page */ } }
+
 function motionOn() { return root.getAttribute('data-motion') === 'on'; }
 
 function applyMotion(on) {
   root.setAttribute('data-motion', on ? 'on' : 'off');
-  document.querySelectorAll('[data-motion-toggle]').forEach(function (b) {
-    b.setAttribute('aria-pressed', String(on));
-    var label = b.querySelector('[data-motion-label]');
-    if (label) label.textContent = b.getAttribute(on ? 'data-l-on' : 'data-l-off');
-  });
   document.dispatchEvent(new CustomEvent('ih:motion', { detail: { on: on } }));
 }
 function preferredMotion() {
@@ -22,12 +18,6 @@ function preferredMotion() {
   return !(stored === 'off' || (stored === 'auto' && reduceQuery.matches));
 }
 
-document.addEventListener('click', function (e) {
-  if (!e.target.closest || !e.target.closest('[data-motion-toggle]')) return;
-  var next = !motionOn();
-  writePref('ih-motion', next ? 'on' : 'off');
-  applyMotion(next);
-});
 if (reduceQuery.addEventListener) reduceQuery.addEventListener('change', function () { applyMotion(preferredMotion()); });
 applyMotion(preferredMotion());
 window.ihReady = true;

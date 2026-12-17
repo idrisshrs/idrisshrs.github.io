@@ -202,7 +202,7 @@ html[data-motion="on"] .pulse::after { animation: pulse 2.6s var(--ease-out) inf
 .head-cv:hover, .head-cv[aria-current="page"] { border-color: var(--accent); color: var(--accent); }
 .theme-toggle .icon--moon, [data-theme="light"] .theme-toggle .icon--sun { display: none; }
 [data-theme="light"] .theme-toggle .icon--moon { display: block; }
-.no-js .theme-toggle, .no-js .chip-toggle { display: none; }
+.no-js .theme-toggle { display: none; }
 
 .menu { position: relative; }
 .menu summary { list-style: none; }
@@ -222,9 +222,6 @@ html[data-motion="on"] .pulse::after { animation: pulse 2.6s var(--ease-out) inf
   .head-tools { gap: 6px; }
 }
 
-.chip-toggle { display: inline-flex; align-items: center; gap: 0.6em; min-height: 44px; padding: 0 0.9em; border: 1px solid var(--line); border-radius: var(--radius); background: transparent; font-size: var(--step--1); cursor: pointer; }
-.chip-toggle__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-3); }
-.chip-toggle[aria-pressed="true"] .chip-toggle__dot { background: var(--ok); }
 
 /* Pied de page */
 .site-footer { margin-top: var(--space-section); padding-block: var(--space-6) var(--space-5); border-top: 1px solid var(--line); background: var(--bg-2); font-size: var(--step--1); }
@@ -1497,7 +1494,8 @@ h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.06; letter
 .wordmark__mark::after { right: -4px; bottom: -4px; width: var(--node); height: var(--node); border-radius: 2px; background: var(--accent); }
 /* Téléphone : l'en-tête ne montre que des mots et des signes, sans cases. */
 @media (max-width: 700px) {
-  .site-header__bar :is(a, button, summary), .site-header__bar .wordmark__mark { border-color: transparent; background: transparent; box-shadow: none; }
+  .site-header__bar :is(a, button, summary) { border-color: transparent; background: transparent; box-shadow: none; }
+  .wordmark__mark { width: 40px; height: 40px; border-radius: 10px; font-size: 1rem; }
 }
 .site-nav a { position: relative; text-decoration: none; color: var(--text-2); font-weight: 500; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--text); }

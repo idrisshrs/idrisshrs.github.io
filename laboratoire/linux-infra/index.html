@@ -92,11 +92,11 @@
     </section>
 <section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
     <div class="container">
-      <header class="chapter__head"><span class="chapter__n" aria-hidden="true">!</span><div><h2 class="chapter__title" id="h-limites">Ce qui n’est pas prouvé</h2></div></header>
+      <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limites</h2></div></header>
       <div class="limits">
         <div class="limits__panel limits__panel--un"><ul><li>Aucune configuration n’est versionnée : je ne peux pas montrer que les services fonctionnaient ensemble. Le rapport technique le décrit, il ne le prouve pas.</li><li>Le script du dépôt installe des paquets ; il ne configure rien. Il n’a pas été exécuté pour ce site.</li></ul></div>
       </div>
-      <details class="more"><summary>Toutes les limites (6) et ce que je ne revendique pas</summary>
+      <details class="more"><summary>Toutes les limites (6)</summary>
         <div class="more__body limits">
           <div class="limits__panel limits__panel--un"><ul><li>Le dépôt et le plan décrivent deux montages différents : DHCP ISC, Bind9 et Apache2 d’un côté ; dnsmasq, bastion SSH, serveur Web sans Internet et FTP de l’autre. Je ne les fusionne pas et je ne sais pas lequel a été présenté.</li><li>Le plan est un document de planification : il n’établit pas que les machines virtuelles ont été installées, configurées ou testées ensemble. Ses adresses d’exemple ne sont pas reprises ici.</li><li>Le rapport de la SAÉ 1.03 s’appuie sur une vidéo de tutoriel pour installer Debian et reconnaît ne pas avoir réussi le glisser-déposer entre l’hôte et la machine virtuelle.</li><li>Le dépôt n’aborde ni pare-feu, ni supervision, ni haute disponibilité.</li></ul></div>
           <div class="limits__panel limits__panel--no"><h3>Ce que je ne revendique pas</h3><ul><li>Une infrastructure de production ni une expertise réseau avancée : le README du dépôt le dit lui-même.</li><li>Une compétence d’administration système au-delà des bases : service par service, en machine virtuelle.</li><li>Un bastion SSH, un routeur NAT ou un serveur FTP opérationnels : le plan les décrit, je ne les ai pas montrés.</li></ul></div>
@@ -105,10 +105,8 @@
   </section>
 <section class="annexes" id="annexes" aria-labelledby="annexes-title">
   <div class="container">
-    <p class="eyebrow">Annexes</p>
-    <h2 class="annexes__title" id="annexes-title">Pour aller plus loin.</h2>
-    <p class="annexes__lead">Décisions, preuves, schémas détaillés et essais : chaque annexe se déplie, rien n’est retiré.</p>
-    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__kind">Schéma</span><span class="annex__title">SAÉ 2.03 : le petit réseau décrit par le dépôt</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="architecture" aria-labelledby="h-architecture">
+    <h2 class="annexes__title" id="annexes-title">Détails</h2>
+    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__title">SAÉ 2.03 : le petit réseau décrit par le dépôt</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="architecture" aria-labelledby="h-architecture">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-architecture">SAÉ 2.03 : le petit réseau décrit par le dépôt</h2></div></header>
         <p class="chapter__lead"><span class="stamp stamp--flat" data-kind="diagram" title="Explication dessinée à partir de la lecture du code et de la documentation du projet. Ce n&#39;est pas une capture."><span class="stamp__mark" aria-hidden="true"></span>Schéma</span> Schéma tracé d’après le rapport technique du dépôt public : un serveur à adresse fixe fournit trois services à des clients du réseau local.</p>
@@ -119,7 +117,7 @@
   </figure>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Schéma</span><span class="annex__title">SAÉ 2.03 : le plan de la maquette avec bastion</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="plan" aria-labelledby="h-plan">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">SAÉ 2.03 : le plan de la maquette avec bastion</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="plan" aria-labelledby="h-plan">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-plan">SAÉ 2.03 : le plan de la maquette avec bastion</h2></div></header>
         <p class="chapter__lead"><span class="stamp stamp--flat" data-kind="plan" title="Schéma tracé d&#39;après un document de plan : ce qui était prévu pour la maquette."><span class="stamp__mark" aria-hidden="true"></span>Plan écrit</span> Schéma tracé d’après le document de plan, qui reprend l’énoncé : ce qui était prévu. Rien dans les fichiers retrouvés n’indique que cette maquette a été montée : c’est un plan, pas une exécution.</p>
@@ -130,7 +128,7 @@
   </figure>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Capacités</span><span class="annex__title">Ce qui existe, ce qui est démontré</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Ce qui existe, ce qui est démontré</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-capacites">Ce qui existe, ce qui est démontré</h2></div></header>
         <p class="chapter__lead chapter__lead--wide">Rien n’est démontré par ce site : le rapport de la SAÉ 1.03 est un récit, le dépôt de la SAÉ 2.03 contient un script, le plan est un plan.</p>
@@ -174,7 +172,7 @@
   <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> Rapport de la SAÉ 1.03 (virtualisation, Ubuntu et Debian, réseau, SSH, FTP et SFTP, clonage), rédigé à trois ; relu le 16/10/2026, non rejoué.</li><li><span class="fn-list__n">[2]</span> Dépôt public (rapport technique, script d’installation, README, historique) relu le 16/10/2026 ; rien installé ni exécuté.</li><li><span class="fn-list__n">[3]</span> Document de plan de configuration de la maquette de la SAÉ 2.03 (étapes, plan d’adressage, schéma) ; relu le 16/10/2026. Un plan, pas un compte rendu d’exécution : aucune capture, aucun journal.</li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Équipe</span><span class="annex__title">Ma part, et ce que je ne peux pas établir</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Ma part, et ce que je ne peux pas établir</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-contribution">Ma part, et ce que je ne peux pas établir</h2></div></header>
         <div class="team">

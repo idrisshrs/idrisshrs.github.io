@@ -81,13 +81,13 @@
   
   
   <div class="container case2__proof">
-    <details class="learned__proof" id="sources"><summary>Evidence, limits and sources</summary>
+    <details class="learned__proof" id="sources"><summary>Evidence and sources</summary>
       
       <p class="learned__sources">Engine repository, static count of 08/12/2026 · cron reading of 13/12/2026 · November captures on invented data, on the project page</p>
       <p class="case2__method">Method: development assisted by AI tools, with framing, context and verification on my side. <a href="../../../en/about/#methode">Read the method</a></p>
     </details>
   </div>
-  <div class="container"><details class="annex-wrap" data-annex><summary>Technical appendix and evidence</summary><section class="case-facts" aria-label="Key figures"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">49/50</span><span class="fact__label">scheduled runs succeeded out of the last 50 runs</span></li><li class="fact"><span class="fact__value">3</span><span class="fact__label">locks before any application submission; otherwise it refuses</span></li><li class="fact"><span class="fact__value">5 084</span><span class="fact__label">test functions in the engine repository</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
+  <div class="container"><details class="annex-wrap" data-annex><summary>Technical details</summary><section class="case-facts" aria-label="Key figures"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">49/50</span><span class="fact__label">scheduled runs succeeded out of the last 50 runs</span></li><li class="fact"><span class="fact__value">3</span><span class="fact__label">locks before any application submission; otherwise it refuses</span></li><li class="fact"><span class="fact__value">5 084</span><span class="fact__label">test functions in the engine repository</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-probleme">The problem</p>
         <p class="statement">Looking for a work-study placement or an internship means dozens of listings, follow-ups and forms. The first version of my setup relied on scheduled ChatGPT agents as the orchestrator: hard to verify, and unable to say what had actually been produced. Its telemetry wrote 230 lines of execution, mostly with no output at all.</p>
@@ -146,11 +146,11 @@
     </section>
 <section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
     <div class="container">
-      <header class="chapter__head"><span class="chapter__n" aria-hidden="true">!</span><div><h2 class="chapter__title" id="h-limites">What is not proven</h2></div></header>
+      <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limits</h2></div></header>
       <div class="limits">
         <div class="limits__panel limits__panel--un"><ul><li>The engine repository has no remote repository: no third-party review is possible. The private copy on GitHub lags behind it, and the repositories are private: a third party can only recount these lines with access.</li><li>The cron is a scheduled snapshot job: it proves that an automation runs reliably, not the quality of the applications produced nor the results obtained.</li></ul></div>
       </div>
-      <details class="more"><summary>All limits (4) and what I do not claim</summary>
+      <details class="more"><summary>All limits (4)</summary>
         <div class="more__body limits">
           <div class="limits__panel limits__panel--un"><ul><li>The package’s internal numbering (9.2.0, 11.0) does not follow the project’s milestones. This page describes the milestones up to V12.2 (22/10/2026), then the December batches; the current deployment state is not established.</li><li>What the sends produced (replies, interviews) is not established. ATS adapter certification remains incomplete, pre-filling is not announced as reliable without an observed, cross-audited end-to-end test, and multi-day autonomy is not proven (trial under way on 22/10/2026).</li></ul></div>
           <div class="limits__panel limits__panel--no"><h3>What I do not claim</h3><ul><li>That the system gets interviews or “finds a job”.</li><li>That the system decides for me: turning sending and submission on is a human, revocable decision, and the code refuses by default.</li><li>Having written the code by hand: it is built with Claude Code and other assistants; my part is the framing, the security rules, the trade-offs and the cross-audits.</li></ul></div>
@@ -159,10 +159,8 @@
   </section>
 <section class="annexes" id="annexes" aria-labelledby="annexes-title">
   <div class="container">
-    <p class="eyebrow">Appendices</p>
-    <h2 class="annexes__title" id="annexes-title">Going further.</h2>
-    <p class="annexes__lead">Decisions, evidence, detailed diagrams and trials: each appendix unfolds, nothing is removed.</p>
-    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__kind">Decisions</span><span class="annex__title">Six decisions</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
+    <h2 class="annexes__title" id="annexes-title">Details</h2>
+    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__title">Six decisions</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-decisions">Six decisions</h2></div></header>
         <ol class="decisions"><li class="decision">
@@ -216,12 +214,12 @@
         </li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Evidence</span><span class="annex__title">The evidence, at what level</span></summary><div class="annex__body"><section class="chapter chapter--proofs" id="preuves" aria-labelledby="h-preuves">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">The evidence, at what level</span></summary><div class="annex__body"><section class="chapter chapter--proofs" id="preuves" aria-labelledby="h-preuves">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-preuves">The evidence, at what level</h2></div></header>
         <ul class="claims"><li class="claim"><div class="claim__level"></div><div><p>Daily scheduled run (05:30 UTC): out of the last 50 scheduled runs of the automation repository (23/10 to 12/12/2026), 49 succeeded and one failed on 30/11/2026; GitHub API reading of 13/12/2026, not replayed. Previous series: 46 out of 46 from 28/08 to 13/10/2026.</p></div></li><li class="claim"><div class="claim__level"></div><div><p>Continuous integration of the main repository: on 11/10, a first push fails, the next one (about ten minutes later) succeeds on Python 3.11 and 3.12. The failure stays visible; the workflow uses no secret and tests against doubles.</p></div></li><li class="claim"><div class="claim__level"></div><div><p>5,084 test functions across 446 test files (static count of 08/12/2026, not rerun for this site), against 1,558 across 152 files at milestone V12.2 of 22/10/2026. Some test files are parametrised, so the number of executions is higher; no recent execution result is established.</p></div></li><li class="claim"><div class="claim__level"></div><div><p>Real e-mail sends have taken place within the scope I approved: automatic ones from 17/10/2026 until my decision of 21/11/2026, then, since 07/12/2026, drafts approved in a grouped review. One automatic ATS submission was attempted with no confirmed outcome. These facts come from the project’s reports; they are not replayed and a third party cannot verify them.</p></div></li><li class="claim"><div class="claim__level"><span class="level" data-level="unproven" title="A claim I cannot back up today.">Not proven</span></div><div><p>The system gets interviews or replies.</p></div></li></ul>
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Provenance</span><span class="annex__title">Real, fictional: the difference</span></summary><div class="annex__body"><section class="chapter chapter--prov" id="provenance" aria-labelledby="h-provenance">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Real, fictional: the difference</span></summary><div class="annex__body"><section class="chapter chapter--prov" id="provenance" aria-labelledby="h-provenance">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-provenance">Real, fictional: the difference</h2></div></header>
         <ul class="prov"><li class="prov__row">
@@ -239,7 +237,7 @@
         </li></ul>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Contribution</span><span class="annex__title">My contribution</span></summary><div class="annex__body"><section class="chapter chapter--contribution" id="contribution" aria-labelledby="h-contribution">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">My contribution</span></summary><div class="annex__body"><section class="chapter chapter--contribution" id="contribution" aria-labelledby="h-contribution">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-contribution">My contribution</p>
         <div class="statement statement--sm"><p>Designed and directed by me, validated by tests and cross-audits. My documented work: framing the product, the send policy (drafts only, exception of 07/12/2026), the security rules, the trade-offs between architectures and the verification. The first prototypes under n8n were replaced.</p></div>

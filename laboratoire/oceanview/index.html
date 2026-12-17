@@ -89,13 +89,13 @@
     <figure class="film" id="demo" data-reveal><video controls playsinline preload="none" poster="../../studio-media/ocean-map.webp"><source src="../../studio-media/ocean-demo.mp4" type="video/mp4"></video><figcaption>Mesures historiques de Copernicus Marine : carte, évolution et comparaison.</figcaption></figure>
   </div></section>
   <div class="container case2__proof">
-    <details class="learned__proof" id="sources"><summary>Preuves, limites et sources</summary>
+    <details class="learned__proof" id="sources"><summary>Preuves et sources</summary>
       <p>Le rôle de Scrum Master est celui indiqué dans le rapport de jalon. Le rejeu du 22 novembre a réutilisé une copie de la base historique et comparé des résultats de l’API aux requêtes SQL.</p>
       <p class="learned__sources">TRACE · EV-OV-010, EV-OV-019, EV-OV-020 · mesures historiques</p>
       
     </details>
   </div>
-  <div class="container"><details class="annex-wrap" data-annex><summary>Annexe technique et traçabilité</summary><section class="case-facts" aria-label="Chiffres clés"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">2 144 178</span><span class="fact__label">mesures comptées dans la base pour le seul mois de décembre 2024</span></li><li class="fact"><span class="fact__value">5</span><span class="fact__label">tables relationnelles : mesure, localisation, variable, utilisateur, historique</span></li><li class="fact"><span class="fact__value">3</span><span class="fact__label">indicateurs de surface suivis : température, salinité, chlorophylle-a</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
+  <div class="container"><details class="annex-wrap" data-annex><summary>Détails techniques</summary><section class="case-facts" aria-label="Chiffres clés"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">2 144 178</span><span class="fact__label">mesures comptées dans la base pour le seul mois de décembre 2024</span></li><li class="fact"><span class="fact__value">5</span><span class="fact__label">tables relationnelles : mesure, localisation, variable, utilisateur, historique</span></li><li class="fact"><span class="fact__value">3</span><span class="fact__label">indicateurs de surface suivis : température, salinité, chlorophylle-a</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-probleme">Le problème</p>
         <p class="statement">Les observations de l’océan arrivent en fichiers NetCDF volumineux, lisibles par des outils scientifiques mais pas par un navigateur. La SAÉ demandait d’en faire une application web : choisir et réduire les données, les stocker, puis les montrer en cartes et en courbes que l’on peut filtrer.</p>
@@ -148,11 +148,11 @@
     </section>
 <section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
     <div class="container">
-      <header class="chapter__head"><span class="chapter__n" aria-hidden="true">!</span><div><h2 class="chapter__title" id="h-limites">Ce qui n’est pas prouvé</h2></div></header>
+      <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limites</h2></div></header>
       <div class="limits">
         <div class="limits__panel limits__panel--un"><ul><li>Je n’ai pas relu le code de l’application finale : un prototype du jalon 3 (deux routes) et deux scripts de données sont les seuls fichiers de code lus ; le reste vient des rapports. Depuis novembre 2026, l’application finale du dossier de soutenance (sans dépôt Git) a été relancée sur une copie locale de la base ; les textes de cette page n’ont pas été réécrits d’après son code.</li><li>Le prototype du jalon 3 se connecte à la base en administrateur, sans mot de passe, sur la machine locale : acceptable pour un essai local, à ne pas reproduire ailleurs. La configuration finale n’a pas été relue.</li></ul></div>
       </div>
-      <details class="more"><summary>Toutes les limites (6) et ce que je ne revendique pas</summary>
+      <details class="more"><summary>Toutes les limites (6)</summary>
         <div class="more__body limits">
           <div class="limits__panel limits__panel--un"><ul><li>Les rapports se contredisent sur l’agrégation : mensuelle dans la partie conception, hebdomadaire dans la partie pipeline. Le script lu calcule une moyenne hebdomadaire ; je décris le script.</li><li>Les ordres de grandeur de volume (500 Go, 30 Go) sont des estimations du rapport. Le comptage de 2 144 178 mesures ne concerne que décembre 2024.</li><li>Sur la capture, la carte est largement saturée sur l’échelle de 0 à 30 °C : lisible comme démonstration d’interface, peu pour comparer des valeurs.</li><li>Le dépôt public du projet ne contient que de la documentation : il ne prouve rien du code.</li></ul></div>
           <div class="limits__panel limits__panel--no"><h3>Ce que je ne revendique pas</h3><ul><li>Une application déployée, maintenue ou utilisée.</li><li>La conception ou le code de mes quatre coéquipiers.</li><li>Une expertise en océanographie ou en traitement de données scientifiques : c’est une SAÉ de BUT.</li><li>Des gains de performance mesurés : ceux des notes de travail n’ont pas été vérifiés ici.</li></ul></div>
@@ -161,10 +161,8 @@
   </section>
 <section class="annexes" id="annexes" aria-labelledby="annexes-title">
   <div class="container">
-    <p class="eyebrow">Annexes</p>
-    <h2 class="annexes__title" id="annexes-title">Pour aller plus loin.</h2>
-    <p class="annexes__lead">Décisions, preuves, schémas détaillés et essais : chaque annexe se déplie, rien n’est retiré.</p>
-    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__kind">Schéma</span><span class="annex__title">Ce qui se passe quand on bouge un filtre</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="requete" aria-labelledby="h-requete">
+    <h2 class="annexes__title" id="annexes-title">Détails</h2>
+    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__title">Ce qui se passe quand on bouge un filtre</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="requete" aria-labelledby="h-requete">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-requete">Ce qui se passe quand on bouge un filtre</h2></div></header>
         <p class="chapter__lead"><span class="stamp stamp--flat" data-kind="diagram" title="Explication dessinée à partir d&#39;un rapport ou d&#39;une fiche d&#39;exécution du projet, sans que le code ait été relu. Ce n&#39;est pas une capture."><span class="stamp__mark" aria-hidden="true"></span>Schéma d’après un rapport</span> Schéma tracé d’après le rapport du jalon 4 : chaque changement de filtre déclenche un appel ciblé, après vérification de la session.</p>
@@ -175,7 +173,7 @@
   </figure>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Décisions</span><span class="annex__title">Trois choix venus des contraintes</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Trois choix venus des contraintes</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-decisions">Trois choix venus des contraintes</h2></div></header>
         <ol class="decisions"><li class="decision">
@@ -205,7 +203,7 @@
         </li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Capacités</span><span class="annex__title">Ce qui existe, ce qui est démontré</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Ce qui existe, ce qui est démontré</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-capacites">Ce qui existe, ce qui est démontré</h2></div></header>
         <p class="chapter__lead chapter__lead--wide">J’ai lu les rapports, deux scripts et une capture ; je n’ai pas relu le code de l’application finale. « Démontré » signifie ici : un résultat daté du rapport l’établit, pas que ce site l’a rejoué. Depuis novembre 2026, la ligne « Application finale relancée » décrit une exécution réelle de l’application finale, pas un résultat de rapport.</p>
@@ -253,7 +251,7 @@
   <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> Lecture de deux scripts Python du projet : nettoyage des indicateurs (NetCDF vers CSV) et génération d’une carte de chaleur de test ; le 16/10/2026, rien exécuté.</li><li><span class="fn-list__n">[2]</span> Rapport du jalon 3 de la SAÉ 3.01 (pipeline de données, schéma relationnel, trois requêtes de validation) ; relu le 16/10/2026, non rejoué.</li><li><span class="fn-list__n">[3]</span> Capture d’écran de l’interface publiée dans le rapport du jalon 4 : la carte de chaleur et ses filtres, application lancée en local.</li><li><span class="fn-list__n">[4]</span> Exécution du 19/11/2026 de l’application finale du dossier de soutenance d’OcéanView (18/04/2026, sans dépôt Git) sur une copie MySQL locale restaurée (17 421 439 mesures Copernicus Marine), avec un compte de test fictif : carte de la température de surface en Méditerranée, API JSON (79 points, autant que la requête SQL), graphiques d’évolution et de comparaison.</li><li><span class="fn-list__n">[5]</span> Rapport du jalon 4 (architecture Flask MVC, routes, interface, répartition des tâches prévue) ; relu le 16/10/2026, non rejoué.</li><li><span class="fn-list__n">[6]</span> Rapport et notes de travail du jalon 5 (finalisation, favoris, avis, optimisation des requêtes) ; relus le 16/10/2026, non rejoués.</li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Équipe</span><span class="annex__title">Ma part, et ce que je ne peux pas établir</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Ma part, et ce que je ne peux pas établir</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-contribution">Ma part, et ce que je ne peux pas établir</h2></div></header>
         <div class="team">

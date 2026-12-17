@@ -89,13 +89,13 @@
     <figure class="film" id="demo" data-reveal><video controls playsinline preload="none" poster="../../../studio-media/velo-tree.webp"><source src="../../../studio-media/velo-demo.mp4" type="video/mp4"></video><figcaption>Replay of the mapping exercise</figcaption></figure>
   </div></section>
   <div class="container case2__proof">
-    <details class="learned__proof" id="sources"><summary>Evidence, limits and sources</summary>
+    <details class="learned__proof" id="sources"><summary>Evidence and sources</summary>
       <p>The archive still has to be completed to attribute the graph class and the maps.</p>
       <p class="learned__sources">Archived exercise and replay on open data.</p>
       
     </details>
   </div>
-  <div class="container"><details class="annex-wrap" data-annex><summary>Technical appendix and evidence</summary><section class="case-facts" aria-label="Key figures"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">1 471</span><span class="fact__label">stations in the repository’s dataset, converted into the vertices of a graph</span></li><li class="fact"><span class="fact__value">1</span><span class="fact__label">spanning-tree algorithm coded: Jarník–Prim. The README announces Kruskal, which is not in the code</span></li><li class="fact"><span class="fact__value">8</span><span class="fact__label">unit tests passing on a working branch, with the spanning tree on the 1,471 stations</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
+  <div class="container"><details class="annex-wrap" data-annex><summary>Technical details</summary><section class="case-facts" aria-label="Key figures"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">1 471</span><span class="fact__label">stations in the repository’s dataset, converted into the vertices of a graph</span></li><li class="fact"><span class="fact__value">1</span><span class="fact__label">spanning-tree algorithm coded: Jarník–Prim. The README announces Kruskal, which is not in the code</span></li><li class="fact"><span class="fact__value">8</span><span class="fact__label">unit tests passing on a working branch, with the spanning tree on the 1,471 stations</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-probleme">The problem</p>
         <p class="statement">How do you describe a network of several hundred stations so you can reason about it? The course project asks to model the stations as a graph, then study a connection that minimises the total distance while keeping the network connected.</p>
@@ -148,11 +148,11 @@
     </section>
 <section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
     <div class="container">
-      <header class="chapter__head"><span class="chapter__n" aria-hidden="true">!</span><div><h2 class="chapter__title" id="h-limites">What is not proven</h2></div></header>
+      <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limits</h2></div></header>
       <div class="limits">
         <div class="limits__panel limits__panel--un"><ul><li>The README announces Kruskal’s algorithm; the code implements Jarník–Prim. In the public repository, the map script does not use it: the “minimal connection” of the assignment is not computed on the stations there. Since November 2026, a demonstration script added on a working branch applies it to the 1,471 stations (1,470 edges, 482.682 km); the public repository remains as described here.</li><li>The distribution index is a heuristic formula, where only the degree counts in the submitted version; it is not validated.</li></ul></div>
       </div>
-      <details class="more"><summary>All limits (5) and what I do not claim</summary>
+      <details class="more"><summary>All limits (5)</summary>
         <div class="more__body limits">
           <div class="limits__panel limits__panel--un"><ul><li>The performance of the implementation on 1,471 vertices was not measured.</li><li>The script reads the dataset through a hard-coded local path: it cannot be replayed as is.</li><li>The data is frozen at a date the repository does not state.</li></ul></div>
           <div class="limits__panel limits__panel--no"><h3>What I do not claim</h3><ul><li>A system operated by Vélib&#39; or the City of Paris, nor a real optimisation of a network.</li><li>An implementation of Kruskal.</li><li>A skill in operations research: it is a BUT 1 data-structures exercise.</li></ul></div>
@@ -161,10 +161,8 @@
   </section>
 <section class="annexes" id="annexes" aria-labelledby="annexes-title">
   <div class="container">
-    <p class="eyebrow">Appendices</p>
-    <h2 class="annexes__title" id="annexes-title">Going further.</h2>
-    <p class="annexes__lead">Decisions, evidence, detailed diagrams and trials: each appendix unfolds, nothing is removed.</p>
-    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__kind">Decisions</span><span class="annex__title">What the code shows</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
+    <h2 class="annexes__title" id="annexes-title">Details</h2>
+    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__title">What the code shows</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-decisions">What the code shows</h2></div></header>
         <ol class="decisions"><li class="decision">
@@ -186,7 +184,7 @@
         </li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Capabilities</span><span class="annex__title">What exists, what is demonstrated</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">What exists, what is demonstrated</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-capacites">What exists, what is demonstrated</h2></div></header>
         
@@ -226,7 +224,7 @@
   <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> Public repository (code, README, dataset of 1,471 stations, history) reread on 16/10/2026; nothing executed.</li><li><span class="fn-list__n">[2]</span> Run of 19/11/2026 of the Vélib&#39; project on a local working branch (mission/consolidation-2026-11-17, commit de092fa) where tests and a demonstration script were added on 17 and 18/11/2026: 8 tests passed, Jarník–Prim on the 1,471 stations of the repository’s dataset (1,470 edges, 482.682 km), gap to SciPy of 1.71e-13 km, maps of the tree and of the triangulation.</li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Team</span><span class="annex__title">My part, and what I cannot establish</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">My part, and what I cannot establish</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-contribution">My part, and what I cannot establish</h2></div></header>
         <div class="team">

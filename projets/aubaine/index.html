@@ -97,13 +97,13 @@
     
   </div></section>
   <div class="container case2__proof">
-    <details class="learned__proof" id="sources"><summary>Preuves, limites et sources</summary>
+    <details class="learned__proof" id="sources"><summary>Preuves et sources</summary>
       <p>Les écrans sont historiques. Le rejeu isolé du 23 novembre ouvre et parcourt la version de développement, avec un fournisseur d’estimation indisponible.</p>
       <p class="learned__sources">Captures d’appareil archivées · rejeu AUB-V12 du 23/11/2026 · intégration continue du 25/11/2026</p>
       <p class="case2__method">Méthode : développement assisté par des outils d’IA, avec cadrage, contexte et vérification de ma part. <a href="../../a-propos/#methode">Lire la méthode</a></p>
     </details>
   </div>
-  <div class="container"><details class="annex-wrap" data-annex><summary>Annexe technique et traçabilité</summary><section class="case-facts" aria-label="Chiffres clés"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">9</span><span class="fact__label">captures de l’application sur un téléphone Android</span></li><li class="fact"><span class="fact__value">6/6</span><span class="fact__label">jobs d’intégration continue verts</span></li><li class="fact"><span class="fact__value">0</span><span class="fact__label">faux résultat exact sur 8 requêtes de contrôle</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
+  <div class="container"><details class="annex-wrap" data-annex><summary>Détails techniques</summary><section class="case-facts" aria-label="Chiffres clés"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">9</span><span class="fact__label">captures de l’application sur un téléphone Android</span></li><li class="fact"><span class="fact__value">6/6</span><span class="fact__label">jobs d’intégration continue verts</span></li><li class="fact"><span class="fact__value">0</span><span class="fact__label">faux résultat exact sur 8 requêtes de contrôle</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-probleme">Le problème</p>
         <p class="statement">Avant d’acheter un objet pour le revendre, la question est simple : combien vaut-il vraiment, frais compris ? Aubaine y répond par une fourchette issue d’annonces comparables, un niveau de confiance, et une marge nette des commissions de la plateforme.</p>
@@ -228,11 +228,11 @@
     </section>
 <section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
     <div class="container">
-      <header class="chapter__head"><span class="chapter__n" aria-hidden="true">!</span><div><h2 class="chapter__title" id="h-limites">Ce qui n’est pas prouvé</h2></div></header>
+      <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limites</h2></div></header>
       <div class="limits">
-        <div class="limits__panel limits__panel--un"><ul><li>Aucune validation par de vrais utilisateurs : pas de cohorte, activation et rétention non mesurées, disposition à payer non prouvée.</li><li>Les captures datent d’août 2026 et la dernière modification de l’application du 25 août ; les commits suivants (novembre) touchent aux dépendances, à la mesure de latence et à la configuration du dépôt. Aucun service n’a été appelé pour ce site.</li></ul></div>
+        <div class="limits__panel limits__panel--un"><ul><li>Aucune validation par de vrais utilisateurs : pas de cohorte, activation et rétention non mesurées, disposition à payer non prouvée.</li><li>Les captures datent d’août 2026 ; les modifications depuis touchent aux dépendances, à la mesure de latence et à la configuration. Rien n’a été relancé pour ce site.</li></ul></div>
       </div>
-      <details class="more"><summary>Toutes les limites (5) et ce que je ne revendique pas</summary>
+      <details class="more"><summary>Toutes les limites (5)</summary>
         <div class="more__body limits">
           <div class="limits__panel limits__panel--un"><ul><li>Distribution : aucune publication publique n’est prouvée. Une version interne 1.0.0 figure dans la Play Console au 31/07/2026 (capture non publiée ici) et son numéro de version interne n’est pas établi ; un test fermé était en préparation (brouillon Play sans testeur, non lancé) et la production non lancée, d’après le dernier état documenté (25/08/2026). Au 13/12/2026, le document Play du dépôt indique toujours une piste de test interne seulement et aucun AAB courant produit. Le build rejoué le 23/11/2026 est un APK de débogage x86_64 qui exige un serveur Metro : il n’est pas distribuable, et aucun build Android arm64 pour un téléphone réel n’a été construit.</li><li>Qualité des candidats pour certains appareils ambigus (une console de jeu, par exemple) : point de vigilance connu.</li><li>Les 15/11/2026 et 23/11/2026, le code actuel a été exécuté sur un émulateur avec un backend local sans fournisseur de prix : l’estimation par nom et par code-barres a échoué (503, « recherche temporairement indisponible »). Le scan par la caméra, la photo, l’annonce, le paiement et la connexion Google n’ont pas été testés. La preuve d’une estimation réussie reste celle des captures d’août 2026 ; aucune estimation réussie n’a été produite avec la version actuelle.</li></ul></div>
           <div class="limits__panel limits__panel--no"><h3>Ce que je ne revendique pas</h3><ul><li>Que l’application soit « lancée », « adoptée », « rentable » ou « testée par des utilisateurs ».</li><li>Que l’estimation soit exacte : c’est une fourchette accompagnée d’un niveau de confiance.</li><li>Avoir écrit le code à la main : le développement est mené avec Claude Code et d’autres assistants ; ma part est le cadrage, la spécification et la validation.</li></ul></div>
@@ -241,10 +241,8 @@
   </section>
 <section class="annexes" id="annexes" aria-labelledby="annexes-title">
   <div class="container">
-    <p class="eyebrow">Annexes</p>
-    <h2 class="annexes__title" id="annexes-title">Pour aller plus loin.</h2>
-    <p class="annexes__lead">Décisions, preuves, schémas détaillés et essais : chaque annexe se déplie, rien n’est retiré.</p>
-    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__kind">Décisions</span><span class="annex__title">Trois décisions de produit et d’ingénierie</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
+    <h2 class="annexes__title" id="annexes-title">Détails</h2>
+    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__title">Trois décisions de produit et d’ingénierie</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-decisions">Trois décisions de produit et d’ingénierie</h2></div></header>
         <ol class="decisions"><li class="decision">
@@ -274,13 +272,13 @@
         </li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Contribution</span><span class="annex__title">Ma contribution</span></summary><div class="annex__body"><section class="chapter chapter--contribution" id="contribution" aria-labelledby="h-contribution">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Ma contribution</span></summary><div class="annex__body"><section class="chapter chapter--contribution" id="contribution" aria-labelledby="h-contribution">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-contribution">Ma contribution</p>
         <div class="statement statement--sm"><p>Projet personnel conçu, spécifié et validé par moi. Ce que je peux documenter : le cadrage du produit, les règles qui encadrent les assistants (un fichier de règles à la racine du dépôt), les arbitrages et la vérification (intégration continue, tests, rapports de contrôle). La part écrite à la main n’est pas mesurée.</p></div>
         <div class="chapter__aside"><ul class="facts"><li class="fact"><span class="fact__value">343</span><span class="fact__label">commits sur la branche principale, tous de mon compte</span></li><li class="fact"><span class="fact__value">248</span><span class="fact__label">fichiers de tests</span></li></ul></div>
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Schéma</span><span class="annex__title">Du commit au service</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="deploiement" aria-labelledby="h-deploiement">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Du commit au service</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="deploiement" aria-labelledby="h-deploiement">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-deploiement">Du commit au service</h2></div></header>
         <p class="chapter__lead"><span class="stamp stamp--flat" data-kind="diagram" title="Explication dessinée à partir de la lecture du code et de la documentation du projet. Ce n&#39;est pas une capture."><span class="stamp__mark" aria-hidden="true"></span>Schéma</span> Ce que l’on peut établir de la chaîne de livraison : un contrôle automatique à six jobs, une API sur une plateforme managée, une base PostgreSQL managée. Je ne revendique ni Kubernetes ni infrastructure as code : ce sont des plateformes managées.</p>
@@ -291,7 +289,7 @@
   </figure>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Preuves</span><span class="annex__title">Les preuves, à quel niveau</span></summary><div class="annex__body"><section class="chapter chapter--proofs" id="preuves" aria-labelledby="h-preuves">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Les preuves, à quel niveau</span></summary><div class="annex__body"><section class="chapter chapter--proofs" id="preuves" aria-labelledby="h-preuves">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-preuves">Les preuves, à quel niveau</h2></div></header>
         <ul class="claims"><li class="claim"><div class="claim__level"></div><div><p>Intégration continue : 6 jobs sur 6 verts le 25/08/2026 sur le dernier commit de la branche principale d’alors, puis à nouveau le 25/11/2026 sur le dernier commit de la branche principale (backend, corpus de prix, PostgreSQL, interface, garde de signature, portes qualité). Un run avait échoué le 21/08 avant quatre runs verts consécutifs ; trois runs du 25/11 avaient échoué avant correction (cause non relue).</p></div></li><li class="claim"><div class="claim__level"></div><div><p>2 257 tests backend réussis (39 ignorés) au 25/08, 1 417 tests d’interface au 23/08 et 205 tests PostgreSQL sur base jetable au 23/08, d’après le document de statut du dépôt ; non rejoués.</p></div></li><li class="claim"><div class="claim__level"></div><div><p>Catalogue de 12 782 entrées actives dans mon environnement de production personnel (non public, sans utilisateurs), chemin rapide validé.</p></div></li><li class="claim"><div class="claim__level"></div><div><p>Neuf captures d’un téléphone Android, prises les 1er, 3 et 9 août 2026, affichées dans la galerie.</p></div></li><li class="claim"><div class="claim__level"></div><div><p>Quinze captures d’un téléphone Android des 3, 8 et 9 août 2026, retrouvées le 15/11/2026 dans le dossier de preuves du dépôt, dont des estimations abouties avec fourchette, comparables, verdict et marge. Elles peuvent recouper en partie les neuf captures de la galerie.</p></div></li><li class="claim"><div class="claim__level"></div><div><p>Le 15/11/2026, le code actuel a été exécuté sur un émulateur Android : l’application démarre et se parcourt, mais l’estimation de prix échoue faute de fournisseur de prix (503). Aucune estimation réussie n’a été produite avec la version actuelle.</p></div></li><li class="claim"><div class="claim__level"></div><div><p>Le 23/11/2026, l’APK de débogage de la version 12 (commit b09858f, ancien 33622bc : même arbre, historique réécrit avant le 25/11/2026) a été installé et exécuté dans un émulateur Android avec une API locale sans fournisseur : démarrage, inscription, navigation et écrans non destructifs réussis ; l’estimation par nom et par code-barres échoue (503). Suite de tests de l’API rejouée avec une garde réseau : 2266 réussis, 1 échec dû à cette garde, 39 ignorés.</p></div></li></ul>

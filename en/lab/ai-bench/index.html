@@ -81,11 +81,11 @@
     </section>
 <section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
     <div class="container">
-      <header class="chapter__head"><span class="chapter__n" aria-hidden="true">!</span><div><h2 class="chapter__title" id="h-limites">What is not proven</h2></div></header>
+      <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limits</h2></div></header>
       <div class="limits">
         <div class="limits__panel limits__panel--un"><ul><li>Three speed measurements, one session, one prompt: the variability from one session to another is unknown.</li><li>“Quality” is five short-answer micro-questions, with no reasoning; arithmetic is missed by both stacks, with different answers. No statistical conclusion.</li></ul></div>
       </div>
-      <details class="more"><summary>All limits (5) and what I do not claim</summary>
+      <details class="more"><summary>All limits (5)</summary>
         <div class="more__body limits">
           <div class="limits__panel limits__panel--un"><ul><li>Complete stacks are compared (weight format and server): the speed gap cannot be attributed to just one. The quantisation of the GGUF format compared is not recorded.</li><li>A single machine: nothing generalises to another GPU or to other workloads.</li><li>No benchmark was rerun for this site: the values were re-read in the original result files.</li></ul></div>
           <div class="limits__panel limits__panel--no"><h3>What I do not claim</h3><ul><li>That an engine or a weight format is superior in general.</li><li>That five questions or one task measure a model’s intelligence.</li><li>That the bench is a packaged product: it is a working tool, whose AI-assisted share is not measured.</li></ul></div>
@@ -94,10 +94,8 @@
   </section>
 <section class="annexes" id="annexes" aria-labelledby="annexes-title">
   <div class="container">
-    <p class="eyebrow">Appendices</p>
-    <h2 class="annexes__title" id="annexes-title">Going further.</h2>
-    <p class="annexes__lead">Decisions, evidence, detailed diagrams and trials: each appendix unfolds, nothing is removed.</p>
-    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__kind">Data</span><span class="annex__title">Speed and quality: two stacks, one model</span></summary><div class="annex__body"><section class="chapter chapter--table" id="vitesse" aria-labelledby="h-vitesse">
+    <h2 class="annexes__title" id="annexes-title">Details</h2>
+    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__title">Speed and quality: two stacks, one model</span></summary><div class="annex__body"><section class="chapter chapter--table" id="vitesse" aria-labelledby="h-vitesse">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-vitesse">Speed and quality: two stacks, one model</h2></div></header>
         <p class="chapter__lead"><span class="stamp stamp--flat" data-kind="data" title="A visualisation of measurements or results that already exist in result files."><span class="stamp__mark" aria-hidden="true"></span>Real results</span> Same evening (16/09/2026), same machine, same base model, same settings. What is compared is two complete stacks: a weight format and a server, not an isolated engine.</p>
@@ -109,7 +107,7 @@
         <p class="table-note">Throughput: median of three measurements per stack (106.55 · 108.38 · 109.03 versus 78.65 · 79.50 · 79.51). Quality: five short-answer micro-questions, one try each; the 3/5 versus 4/5 gap is a single question. VRAM: not comparable, vLLM pre-allocates its memory. Generations truncated at 500 tokens.</p>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Data</span><span class="annex__title">Speed does not tell you whether a model can finish a task</span></summary><div class="annex__body"><section class="chapter chapter--table" id="agent" aria-labelledby="h-agent">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Speed does not tell you whether a model can finish a task</span></summary><div class="annex__body"><section class="chapter chapter--table" id="agent" aria-labelledby="h-agent">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-agent">Speed does not tell you whether a model can finish a task</h2></div></header>
         <p class="chapter__lead"><span class="stamp stamp--flat" data-kind="data" title="A visualisation of measurements or results that already exist in result files."><span class="stamp__mark" aria-hidden="true"></span>Real results</span> Six models, one single realistic task: build a small FastAPI API with its tests and make them pass. Verification outside the agent: the tests are rerun separately and the routes checked. Context fixed at 8,192 tokens, everything on the GPU, 24 turns at most.</p>
@@ -121,7 +119,7 @@
         <p class="table-note">To read: the slowest model to generate finishes the task in 12 seconds; a 30-billion-parameter model at 41 tok/s fails. Caveats: one task, one run per model; Devstral’s speed was measured while the VRAM was nearly saturated (15,926 of 16,303 MB), to be confirmed. The V4 (load failure) and V5 (partial trial) runs are kept in the history.</p>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Decisions</span><span class="annex__title">What the bench does so as not to fool itself</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="methode" aria-labelledby="h-methode">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">What the bench does so as not to fool itself</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="methode" aria-labelledby="h-methode">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-methode">What the bench does so as not to fool itself</h2></div></header>
         <ol class="decisions"><li class="decision">
@@ -151,7 +149,7 @@
         </li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Evidence</span><span class="annex__title">The link with LOCAL AI, without over-reading it</span></summary><div class="annex__body"><section class="chapter chapter--proofs" id="lien" aria-labelledby="h-lien">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">The link with LOCAL AI, without over-reading it</span></summary><div class="annex__body"><section class="chapter chapter--proofs" id="lien" aria-labelledby="h-lien">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-lien">The link with LOCAL AI, without over-reading it</h2></div></header>
         <ul class="claims"><li class="claim"><div class="claim__level"></div><div><p>The two LOCAL AI roles (fast: Qwen3.5 9B; code: Devstral Small 2) are two of the three models that succeeded at the agent task.</p></div></li><li class="claim"><div class="claim__level"><span class="level" data-level="unproven" title="A claim I cannot back up today.">Not proven</span></div><div><p>This bench “decided” LOCAL AI’s routing: the causality is not documented, only the consistency is observed.</p></div></li></ul>

@@ -81,13 +81,13 @@
   
   
   <div class="container case2__proof">
-    <details class="learned__proof" id="sources"><summary>Preuves, limites et sources</summary>
+    <details class="learned__proof" id="sources"><summary>Preuves et sources</summary>
       
       <p class="learned__sources">Dépôt du moteur, comptage statique du 08/12/2026 · cron du 13/12/2026 · captures de novembre sur données inventées, sur la fiche</p>
       <p class="case2__method">Méthode : développement assisté par des outils d’IA, avec cadrage, contexte et vérification de ma part. <a href="../../a-propos/#methode">Lire la méthode</a></p>
     </details>
   </div>
-  <div class="container"><details class="annex-wrap" data-annex><summary>Annexe technique et traçabilité</summary><section class="case-facts" aria-label="Chiffres clés"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">49/50</span><span class="fact__label">exécutions planifiées réussies sur les 50 dernières exécutions</span></li><li class="fact"><span class="fact__value">3</span><span class="fact__label">verrous avant toute soumission de candidature ; à défaut, refus</span></li><li class="fact"><span class="fact__value">5 084</span><span class="fact__label">fonctions de test dans le dépôt du moteur</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
+  <div class="container"><details class="annex-wrap" data-annex><summary>Détails techniques</summary><section class="case-facts" aria-label="Chiffres clés"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">49/50</span><span class="fact__label">exécutions planifiées réussies sur les 50 dernières exécutions</span></li><li class="fact"><span class="fact__value">3</span><span class="fact__label">verrous avant toute soumission de candidature ; à défaut, refus</span></li><li class="fact"><span class="fact__value">5 084</span><span class="fact__label">fonctions de test dans le dépôt du moteur</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-probleme">Le problème</p>
         <p class="statement">Une recherche d’alternance ou de stage, c’est des dizaines d’offres, de relances et de formulaires. La première version de mon dispositif reposait sur des agents ChatGPT planifiés comme orchestrateur : difficile à vérifier, et incapable de dire ce qui avait réellement été produit. Sa télémétrie a écrit 230 lignes d’exécution, en grande partie sans aucune production.</p>
@@ -146,11 +146,11 @@
     </section>
 <section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
     <div class="container">
-      <header class="chapter__head"><span class="chapter__n" aria-hidden="true">!</span><div><h2 class="chapter__title" id="h-limites">Ce qui n’est pas prouvé</h2></div></header>
+      <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limites</h2></div></header>
       <div class="limits">
         <div class="limits__panel limits__panel--un"><ul><li>Le dépôt du moteur n’a aucun dépôt distant : aucune relecture tierce possible. La copie privée sur GitHub est en retard sur lui, et les dépôts sont privés : un tiers ne peut recompter ces lignes qu’avec un accès.</li><li>Le cron est un traitement de snapshot planifié : il prouve qu’une automatisation tourne de façon fiable, pas la qualité des candidatures produites ni les résultats obtenus.</li></ul></div>
       </div>
-      <details class="more"><summary>Toutes les limites (4) et ce que je ne revendique pas</summary>
+      <details class="more"><summary>Toutes les limites (4)</summary>
         <div class="more__body limits">
           <div class="limits__panel limits__panel--un"><ul><li>La numérotation interne du paquet (9.2.0, 11.0) ne suit pas les jalons du projet. Cette fiche décrit les jalons jusqu’à V12.2 (22/10/2026), puis les lots de décembre ; l’état de déploiement actuel n’est pas établi.</li><li>Ce que les envois ont produit (réponses, entretiens) n’est pas établi. La certification des adaptateurs ATS reste incomplète, le préremplissage n’est pas annoncé comme fiable sans test de bout en bout observé et contre-audité, et l’autonomie sur plusieurs jours n’est pas prouvée (essai en cours au 22/10/2026).</li></ul></div>
           <div class="limits__panel limits__panel--no"><h3>Ce que je ne revendique pas</h3><ul><li>Que le système obtienne des entretiens ou « trouve un emploi ».</li><li>Que le système décide à ma place : activer les envois et les soumissions est une décision humaine, révocable, et le code refuse par défaut.</li><li>Avoir écrit le code à la main : il est développé avec Claude Code et d’autres assistants ; ma part est le cadrage, les règles de sécurité, l’arbitrage et les contre-audits.</li></ul></div>
@@ -159,10 +159,8 @@
   </section>
 <section class="annexes" id="annexes" aria-labelledby="annexes-title">
   <div class="container">
-    <p class="eyebrow">Annexes</p>
-    <h2 class="annexes__title" id="annexes-title">Pour aller plus loin.</h2>
-    <p class="annexes__lead">Décisions, preuves, schémas détaillés et essais : chaque annexe se déplie, rien n’est retiré.</p>
-    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__kind">Décisions</span><span class="annex__title">Six décisions</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
+    <h2 class="annexes__title" id="annexes-title">Détails</h2>
+    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__title">Six décisions</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-decisions">Six décisions</h2></div></header>
         <ol class="decisions"><li class="decision">
@@ -216,12 +214,12 @@
         </li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Preuves</span><span class="annex__title">Les preuves, à quel niveau</span></summary><div class="annex__body"><section class="chapter chapter--proofs" id="preuves" aria-labelledby="h-preuves">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Les preuves, à quel niveau</span></summary><div class="annex__body"><section class="chapter chapter--proofs" id="preuves" aria-labelledby="h-preuves">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-preuves">Les preuves, à quel niveau</h2></div></header>
         <ul class="claims"><li class="claim"><div class="claim__level"></div><div><p>Exécution planifiée quotidienne (05:30 UTC) : sur les 50 dernières exécutions planifiées du dépôt d’automatisation (23/10 au 12/12/2026), 49 réussies et une en échec le 30/11/2026 ; relevé de l’API GitHub du 13/12/2026, non rejoué. Série précédente : 46 sur 46 du 28/08 au 13/10/2026.</p></div></li><li class="claim"><div class="claim__level"></div><div><p>Intégration continue du dépôt principal : le 11/10, un premier push échoue, le suivant (environ dix minutes plus tard) réussit sur Python 3.11 et 3.12. L’échec reste visible ; le workflow n’utilise aucun secret et teste contre des doublures.</p></div></li><li class="claim"><div class="claim__level"></div><div><p>5 084 fonctions de test dans 446 fichiers de test (comptage statique du 08/12/2026, non relancées pour ce site), contre 1 558 dans 152 fichiers au jalon V12.2 du 22/10/2026. Certains fichiers de test sont paramétrés, donc le nombre d’exécutions est plus élevé ; aucun résultat d’exécution récent n’est établi.</p></div></li><li class="claim"><div class="claim__level"></div><div><p>Des envois d’e-mail réels ont eu lieu dans le périmètre que j’ai approuvé : automatiques à partir du 17/10/2026 jusqu’à ma décision du 21/11/2026, puis, depuis le 07/12/2026, des brouillons approuvés un par un. Une soumission ATS automatique a été tentée sans issue confirmée. Ces faits viennent des comptes rendus du projet ; ils ne sont pas rejoués et un tiers ne peut pas les vérifier.</p></div></li><li class="claim"><div class="claim__level"><span class="level" data-level="unproven" title="Affirmation que je ne peux pas étayer aujourd&#39;hui.">Non prouvé</span></div><div><p>Le système obtient des entretiens ou des réponses.</p></div></li></ul>
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Provenance</span><span class="annex__title">Réel, fictif : la différence</span></summary><div class="annex__body"><section class="chapter chapter--prov" id="provenance" aria-labelledby="h-provenance">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Réel, fictif : la différence</span></summary><div class="annex__body"><section class="chapter chapter--prov" id="provenance" aria-labelledby="h-provenance">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-provenance">Réel, fictif : la différence</h2></div></header>
         <ul class="prov"><li class="prov__row">
@@ -239,7 +237,7 @@
         </li></ul>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Contribution</span><span class="annex__title">Ma contribution</span></summary><div class="annex__body"><section class="chapter chapter--contribution" id="contribution" aria-labelledby="h-contribution">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Ma contribution</span></summary><div class="annex__body"><section class="chapter chapter--contribution" id="contribution" aria-labelledby="h-contribution">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-contribution">Ma contribution</p>
         <div class="statement statement--sm"><p>Conçu et dirigé par moi, validé par des tests et des contre-audits. Mon travail documenté : le cadrage du produit, la politique d’envoi (brouillons seulement, exception du 07/12/2026), les règles de sécurité, les arbitrages entre architectures et la vérification. Les premiers prototypes sous n8n ont été remplacés.</p></div>

@@ -89,13 +89,13 @@
     <figure class="film" id="demo" data-reveal><video controls playsinline preload="none" poster="../../studio-media/velo-tree.webp"><source src="../../studio-media/velo-demo.mp4" type="video/mp4"></video><figcaption>Arbre calculé par Jarník-Prim et visualisations cartographiques.</figcaption></figure>
   </div></section>
   <div class="container case2__proof">
-    <details class="learned__proof" id="sources"><summary>Preuves, limites et sources</summary>
+    <details class="learned__proof" id="sources"><summary>Preuves et sources</summary>
       <p>Projet universitaire, classe de graphe et cartes.</p>
       <p class="learned__sources">TRACE · EV-VL-005, EV-VL-006, EV-VL-007</p>
       
     </details>
   </div>
-  <div class="container"><details class="annex-wrap" data-annex><summary>Annexe technique et traçabilité</summary><section class="case-facts" aria-label="Chiffres clés"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">1 471</span><span class="fact__label">stations dans le jeu de données du dépôt, converties en sommets d’un graphe</span></li><li class="fact"><span class="fact__value">1</span><span class="fact__label">algorithme d’arbre couvrant codé : Jarník–Prim. Le README annonce Kruskal, qui n’est pas dans le code</span></li><li class="fact"><span class="fact__value">8</span><span class="fact__label">tests unitaires réussis sur une branche de travail, avec l’arbre couvrant sur les 1 471 stations</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
+  <div class="container"><details class="annex-wrap" data-annex><summary>Détails techniques</summary><section class="case-facts" aria-label="Chiffres clés"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">1 471</span><span class="fact__label">stations dans le jeu de données du dépôt, converties en sommets d’un graphe</span></li><li class="fact"><span class="fact__value">1</span><span class="fact__label">algorithme d’arbre couvrant codé : Jarník–Prim. Le README annonce Kruskal, qui n’est pas dans le code</span></li><li class="fact"><span class="fact__value">8</span><span class="fact__label">tests unitaires réussis sur une branche de travail, avec l’arbre couvrant sur les 1 471 stations</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-probleme">Le problème</p>
         <p class="statement">Comment décrire un réseau de plusieurs centaines de stations pour pouvoir raisonner dessus ? La SAÉ demande de modéliser les stations sous forme de graphe, puis d’étudier un raccordement qui minimise la distance totale en gardant le réseau connecté.</p>
@@ -148,11 +148,11 @@
     </section>
 <section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
     <div class="container">
-      <header class="chapter__head"><span class="chapter__n" aria-hidden="true">!</span><div><h2 class="chapter__title" id="h-limites">Ce qui n’est pas prouvé</h2></div></header>
+      <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limites</h2></div></header>
       <div class="limits">
         <div class="limits__panel limits__panel--un"><ul><li>Le README annonce l’algorithme de Kruskal ; le code implémente Jarník–Prim. Dans le dépôt public, le script de la carte ne l’utilise pas : le « raccordement minimal » du sujet n’y est pas calculé sur les stations. Depuis novembre 2026, un script de démonstration ajouté sur une branche de travail l’applique aux 1 471 stations (1 470 arêtes, 482,682 km) ; le dépôt public reste tel que décrit ici.</li><li>L’indice de répartition est une formule heuristique, où seul le degré compte dans la version rendue ; elle n’est pas validée.</li></ul></div>
       </div>
-      <details class="more"><summary>Toutes les limites (5) et ce que je ne revendique pas</summary>
+      <details class="more"><summary>Toutes les limites (5)</summary>
         <div class="more__body limits">
           <div class="limits__panel limits__panel--un"><ul><li>Les performances de l’implémentation sur 1 471 sommets n’ont pas été mesurées.</li><li>Le script lit le jeu de données par un chemin local codé en dur : il n’est pas rejouable tel quel.</li><li>Données figées à une date que le dépôt n’indique pas.</li></ul></div>
           <div class="limits__panel limits__panel--no"><h3>Ce que je ne revendique pas</h3><ul><li>Un système exploité par Vélib&#39; ou la Ville de Paris, ni une optimisation réelle d’un réseau.</li><li>Une implémentation de Kruskal.</li><li>Une compétence en recherche opérationnelle : c’est un exercice de structures de données de BUT 1.</li></ul></div>
@@ -161,10 +161,8 @@
   </section>
 <section class="annexes" id="annexes" aria-labelledby="annexes-title">
   <div class="container">
-    <p class="eyebrow">Annexes</p>
-    <h2 class="annexes__title" id="annexes-title">Pour aller plus loin.</h2>
-    <p class="annexes__lead">Décisions, preuves, schémas détaillés et essais : chaque annexe se déplie, rien n’est retiré.</p>
-    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__kind">Décisions</span><span class="annex__title">Ce que le code montre</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
+    <h2 class="annexes__title" id="annexes-title">Détails</h2>
+    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__title">Ce que le code montre</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-decisions">Ce que le code montre</h2></div></header>
         <ol class="decisions"><li class="decision">
@@ -186,7 +184,7 @@
         </li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Capacités</span><span class="annex__title">Ce qui existe, ce qui est démontré</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Ce qui existe, ce qui est démontré</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-capacites">Ce qui existe, ce qui est démontré</h2></div></header>
         
@@ -226,7 +224,7 @@
   <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> Dépôt public (code, README, jeu de données de 1 471 stations, historique) relu le 16/10/2026 ; rien exécuté.</li><li><span class="fn-list__n">[2]</span> Exécution du 19/11/2026 du projet Vélib&#39; sur une branche de travail locale (mission/consolidation-2026-11-17, commit de092fa) où des tests et un script de démonstration ont été ajoutés les 17 et 18/11/2026 : 8 tests réussis, Jarník–Prim sur les 1 471 stations du jeu de données du dépôt (1 470 arêtes, 482,682 km), écart à SciPy de 1,71e-13 km, cartes de l’arbre et de la triangulation.</li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Équipe</span><span class="annex__title">Ma part, et ce que je ne peux pas établir</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Ma part, et ce que je ne peux pas établir</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-contribution">Ma part, et ce que je ne peux pas établir</h2></div></header>
         <div class="team">

@@ -89,13 +89,13 @@
     
   </div></section>
   <div class="container case2__proof">
-    <details class="learned__proof" id="sources"><summary>Preuves, limites et sources</summary>
+    <details class="learned__proof" id="sources"><summary>Preuves et sources</summary>
       <p>Démonstration archivée.</p>
       <p class="learned__sources">TRACE · EV-HE-002, EV-HE-003, EV-HE-009</p>
       
     </details>
   </div>
-  <div class="container"><details class="annex-wrap" data-annex><summary>Annexe technique et traçabilité</summary><section class="case-facts" aria-label="Chiffres clés"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">1 143</span><span class="fact__label">lignes de Python : contrôleur, modèles, graphiques et chatbot</span></li><li class="fact"><span class="fact__value">13</span><span class="fact__label">routes Flask : tableaux de bord, jeux de données, pages d’information et chat</span></li><li class="fact"><span class="fact__value">1</span><span class="fact__label">défaut connu, non corrigé : le filtre croisé des chroniques renvoie les lignes qui vérifient l’un des critères, pas tous</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
+  <div class="container"><details class="annex-wrap" data-annex><summary>Détails techniques</summary><section class="case-facts" aria-label="Chiffres clés"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">1 143</span><span class="fact__label">lignes de Python : contrôleur, modèles, graphiques et chatbot</span></li><li class="fact"><span class="fact__value">13</span><span class="fact__label">routes Flask : tableaux de bord, jeux de données, pages d’information et chat</span></li><li class="fact"><span class="fact__value">1</span><span class="fact__label">défaut connu, non corrigé : le filtre croisé des chroniques renvoie les lignes qui vérifient l’un des critères, pas tous</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-probleme">Le problème</p>
         <p class="statement">Les données de prélèvements d’eau sont publiques, volumineuses et inégales : des ouvrages et des points qui changent peu, des chroniques de volumes qui s’allongent. Les télécharger à chaque clic serait lent ; tout stocker serait inutile.</p>
@@ -134,11 +134,11 @@
     </section>
 <section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
     <div class="container">
-      <header class="chapter__head"><span class="chapter__n" aria-hidden="true">!</span><div><h2 class="chapter__title" id="h-limites">Ce qui n’est pas prouvé</h2></div></header>
+      <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limites</h2></div></header>
       <div class="limits">
         <div class="limits__panel limits__panel--un"><ul><li>Le dépôt s’appelle « Water Quality Platform » et son README parle de qualité de l’eau ; le code lit les prélèvements d’eau (volumes). Je décris ce que fait le code.</li><li>La fonction de filtre croisé des chroniques applique un OU là où un ET est attendu : un jeu de filtres renvoie trop de lignes. Elle n’a pas de test.</li></ul></div>
       </div>
-      <details class="more"><summary>Toutes les limites (4) et ce que je ne revendique pas</summary>
+      <details class="more"><summary>Toutes les limites (4)</summary>
         <div class="more__body limits">
           <div class="limits__panel limits__panel--un"><ul><li>Depuis novembre 2026, l’application a été relancée sur données synthétiques, la base historique étant introuvable : 7 pages parcourues après des corrections de démarrage sur une branche de travail ; aucune valeur réelle n’est affichée. La lecture du 16/10/2026 n’avait rien exécuté : la base, le cache et les clés d’API n’étaient pas disponibles.</li><li>Le projet dépend d’une API publique tierce dont la disponibilité et le format peuvent changer.</li></ul></div>
           <div class="limits__panel limits__panel--no"><h3>Ce que je ne revendique pas</h3><ul><li>Un produit déployé, maintenu ou utilisé.</li><li>Un chatbot RAG opérationnel : l’expérimentation n’est pas démontrée.</li><li>La conception ou le code de mes coéquipiers.</li></ul></div>
@@ -147,10 +147,8 @@
   </section>
 <section class="annexes" id="annexes" aria-labelledby="annexes-title">
   <div class="container">
-    <p class="eyebrow">Annexes</p>
-    <h2 class="annexes__title" id="annexes-title">Pour aller plus loin.</h2>
-    <p class="annexes__lead">Décisions, preuves, schémas détaillés et essais : chaque annexe se déplie, rien n’est retiré.</p>
-    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__kind">Schéma</span><span class="annex__title">L’expérimentation RAG restée dans le dépôt</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="rag" aria-labelledby="h-rag">
+    <h2 class="annexes__title" id="annexes-title">Détails</h2>
+    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__title">L’expérimentation RAG restée dans le dépôt</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="rag" aria-labelledby="h-rag">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-rag">L’expérimentation RAG restée dans le dépôt</h2></div></header>
         <p class="chapter__lead"><span class="stamp stamp--flat" data-kind="diagram" title="Explication dessinée à partir de la lecture du code et de la documentation du projet. Ce n&#39;est pas une capture."><span class="stamp__mark" aria-hidden="true"></span>Schéma</span> Le dossier du chatbot décrit un assistant qui ne répond qu’avec le contenu des pages du site. Le code existe ; l’index n’est pas livré et la réponse dépend d’un fournisseur distant.</p>
@@ -161,7 +159,7 @@
   </figure>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Capacités</span><span class="annex__title">Ce qui existe, ce qui est démontré</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Ce qui existe, ce qui est démontré</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-capacites">Ce qui existe, ce qui est démontré</h2></div></header>
         
@@ -205,7 +203,7 @@
   <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> Dépôt (code, README, historique) relu le 16/10/2026, alors qu’il était public (il est privé depuis le 21/11/2026) ; rien exécuté.</li><li><span class="fn-list__n">[2]</span> Exécution du 19/11/2026 de l’application d’équipe Hub’Eau (variante restaurée, branche mission/demo-synthetique-2026-11-18, commit 45e948a) sur données synthétiques générées avec une graine fixe, bandeau visible : 7 pages servies, tables de 620 chroniques et 30 ouvrages. Base historique introuvable, API publique indisponible le 18/11/2026.</li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Équipe</span><span class="annex__title">Ma part, et ce que je ne peux pas établir</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Ma part, et ce que je ne peux pas établir</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-contribution">Ma part, et ce que je ne peux pas établir</h2></div></header>
         <div class="team">

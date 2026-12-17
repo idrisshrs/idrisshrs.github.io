@@ -89,13 +89,13 @@
     <figure class="film" id="demo" data-reveal><video controls playsinline preload="none" poster="../../../studio-media/ocean-map.webp"><source src="../../../studio-media/ocean-demo.mp4" type="video/mp4"></video><figcaption>Replay of the delivered application using historical marine data.</figcaption></figure>
   </div></section>
   <div class="container case2__proof">
-    <details class="learned__proof" id="sources"><summary>Evidence, limits and sources</summary>
+    <details class="learned__proof" id="sources"><summary>Evidence and sources</summary>
       <p>The Scrum Master role is the one recorded in the milestone report. The replay of 22 November reused a copy of the historical database and compared API results with SQL queries.</p>
       <p class="learned__sources">Milestone reports and replay of the delivered application.</p>
       
     </details>
   </div>
-  <div class="container"><details class="annex-wrap" data-annex><summary>Technical appendix and evidence</summary><section class="case-facts" aria-label="Key figures"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">2 144 178</span><span class="fact__label">measurements counted in the database for December 2024 alone</span></li><li class="fact"><span class="fact__value">5</span><span class="fact__label">relational tables: measurement, location, variable, user, history</span></li><li class="fact"><span class="fact__value">3</span><span class="fact__label">surface indicators tracked: temperature, salinity, chlorophyll-a</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
+  <div class="container"><details class="annex-wrap" data-annex><summary>Technical details</summary><section class="case-facts" aria-label="Key figures"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">2 144 178</span><span class="fact__label">measurements counted in the database for December 2024 alone</span></li><li class="fact"><span class="fact__value">5</span><span class="fact__label">relational tables: measurement, location, variable, user, history</span></li><li class="fact"><span class="fact__value">3</span><span class="fact__label">surface indicators tracked: temperature, salinity, chlorophyll-a</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-probleme">The problem</p>
         <p class="statement">Ocean observations arrive as large NetCDF files, readable by scientific tools but not by a browser. The course project asked for a web application: choose and reduce the data, store it, then show it as maps and curves that can be filtered.</p>
@@ -148,11 +148,11 @@
     </section>
 <section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
     <div class="container">
-      <header class="chapter__head"><span class="chapter__n" aria-hidden="true">!</span><div><h2 class="chapter__title" id="h-limites">What is not proven</h2></div></header>
+      <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limits</h2></div></header>
       <div class="limits">
         <div class="limits__panel limits__panel--un"><ul><li>I have not reread the final application’s code: a milestone 3 prototype (two routes) and two data scripts are the only code files read; the rest comes from the reports. Since November 2026, the final application from the defence file (no Git repository) has been relaunched on a local copy of the database; the texts on this page were not rewritten from its code.</li><li>The milestone 3 prototype connects to the database as administrator, without a password, on the local machine: acceptable for a local trial, not to be reproduced elsewhere. The final configuration was not reread.</li></ul></div>
       </div>
-      <details class="more"><summary>All limits (6) and what I do not claim</summary>
+      <details class="more"><summary>All limits (6)</summary>
         <div class="more__body limits">
           <div class="limits__panel limits__panel--un"><ul><li>The reports contradict each other on aggregation: monthly in the design part, weekly in the pipeline part. The script I read computes a weekly mean; I describe the script.</li><li>The orders of magnitude for volume (500 GB, 30 GB) are estimates from the report. The count of 2,144,178 measurements only covers December 2024.</li><li>On the screenshot, the map is largely saturated on the 0 to 30 °C scale: readable as an interface demonstration, much less for comparing values.</li><li>The project’s public repository only contains documentation: it proves nothing about the code.</li></ul></div>
           <div class="limits__panel limits__panel--no"><h3>What I do not claim</h3><ul><li>A deployed, maintained or used application.</li><li>The design or code of my four teammates.</li><li>Expertise in oceanography or scientific data processing: it is a BUT course project.</li><li>Measured performance gains: those in the working notes were not checked here.</li></ul></div>
@@ -161,10 +161,8 @@
   </section>
 <section class="annexes" id="annexes" aria-labelledby="annexes-title">
   <div class="container">
-    <p class="eyebrow">Appendices</p>
-    <h2 class="annexes__title" id="annexes-title">Going further.</h2>
-    <p class="annexes__lead">Decisions, evidence, detailed diagrams and trials: each appendix unfolds, nothing is removed.</p>
-    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__kind">Diagram</span><span class="annex__title">What happens when you move a filter</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="requete" aria-labelledby="h-requete">
+    <h2 class="annexes__title" id="annexes-title">Details</h2>
+    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__title">What happens when you move a filter</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="requete" aria-labelledby="h-requete">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-requete">What happens when you move a filter</h2></div></header>
         <p class="chapter__lead"><span class="stamp stamp--flat" data-kind="diagram" title="An explanation drawn from a project report or run sheet, without the code having been reread. It is not a screenshot."><span class="stamp__mark" aria-hidden="true"></span>Diagram from a report</span> Diagram drawn from the milestone 4 report: every filter change triggers a targeted call, after the session is checked.</p>
@@ -175,7 +173,7 @@
   </figure>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Decisions</span><span class="annex__title">Three choices that came from constraints</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Three choices that came from constraints</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-decisions">Three choices that came from constraints</h2></div></header>
         <ol class="decisions"><li class="decision">
@@ -205,7 +203,7 @@
         </li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Capabilities</span><span class="annex__title">What exists, what is demonstrated</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">What exists, what is demonstrated</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-capacites">What exists, what is demonstrated</h2></div></header>
         <p class="chapter__lead chapter__lead--wide">I read the reports, two scripts and a screenshot; I do not have the final application’s code. “Demonstrated” here means: a dated result in the report establishes it, not that this site replayed it. Since November 2026, the row “Final application relaunched” describes a real run of the final application, not a report result.</p>
@@ -253,7 +251,7 @@
   <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> Reading of two Python scripts of the project: indicator cleaning (NetCDF to CSV) and a test heat-map generator; on 16/10/2026, nothing executed.</li><li><span class="fn-list__n">[2]</span> Milestone 3 report of the SAÉ 3.01 project (data pipeline, relational schema, three validation queries); reread on 16/10/2026, not replayed.</li><li><span class="fn-list__n">[3]</span> Screenshot of the interface published in the milestone 4 report: the heat map and its filters, application running locally.</li><li><span class="fn-list__n">[4]</span> Run of 19/11/2026 of OcéanView’s final application from the defence file (18/04/2026, no Git repository) on a restored local MySQL copy (17,421,439 Copernicus Marine measurements), with a fictitious test account: sea surface temperature map of the Mediterranean, JSON API (79 points, as many as the SQL query), evolution and comparison charts.</li><li><span class="fn-list__n">[5]</span> Milestone 4 report (Flask MVC architecture, routes, interface, planned task split); reread on 16/10/2026, not replayed.</li><li><span class="fn-list__n">[6]</span> Milestone 5 report and working notes (finalisation, favourites, reviews, query optimisation); reread on 16/10/2026, not replayed.</li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Team</span><span class="annex__title">My part, and what I cannot establish</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">My part, and what I cannot establish</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-contribution">My part, and what I cannot establish</h2></div></header>
         <div class="team">

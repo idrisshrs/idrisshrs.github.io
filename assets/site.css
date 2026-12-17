@@ -410,7 +410,7 @@ html[data-motion="off"] .step { transition: none; }
 .limits__panel ul { display: grid; gap: 1.1rem; }
 .limits__panel li { position: relative; padding-left: 1.5rem; }
 .limits__panel li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.7rem; height: 2px; background: currentColor; }
-.limits__panel--un { border: 1.5px solid var(--fail); background: repeating-linear-gradient(135deg, rgba(184, 64, 46, 0.07) 0 8px, transparent 8px 16px); }
+.limits__panel--un { border: 1px solid var(--line-strong); border-left: 3px solid var(--fail); background: transparent; }
 .limits__panel--un h2 { color: var(--fail); }
 .limits__panel--no { border: 1.5px solid var(--line-strong); background: color-mix(in srgb, var(--text) 4%, transparent); }
 .next { padding: clamp(56px, 7vw, 96px) 0; background: var(--paper-2); border-top: 1px solid var(--line); }

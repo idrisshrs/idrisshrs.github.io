@@ -89,13 +89,13 @@
     
   </div></section>
   <div class="container case2__proof">
-    <details class="learned__proof" id="sources"><summary>Evidence, limits and sources</summary>
+    <details class="learned__proof" id="sources"><summary>Evidence and sources</summary>
       <p>Archived demonstration.</p>
       <p class="learned__sources">Repository history and replay of the delivered application.</p>
       
     </details>
   </div>
-  <div class="container"><details class="annex-wrap" data-annex><summary>Technical appendix and evidence</summary><section class="case-facts" aria-label="Key figures"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">1 143</span><span class="fact__label">lines of Python: controller, models, charts and chatbot</span></li><li class="fact"><span class="fact__value">13</span><span class="fact__label">Flask routes: dashboards, datasets, information pages and chat</span></li><li class="fact"><span class="fact__value">1</span><span class="fact__label">known defect, not fixed: the cross filter on the time series returns the rows that match any one criterion, not all of them</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
+  <div class="container"><details class="annex-wrap" data-annex><summary>Technical details</summary><section class="case-facts" aria-label="Key figures"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">1 143</span><span class="fact__label">lines of Python: controller, models, charts and chatbot</span></li><li class="fact"><span class="fact__value">13</span><span class="fact__label">Flask routes: dashboards, datasets, information pages and chat</span></li><li class="fact"><span class="fact__value">1</span><span class="fact__label">known defect, not fixed: the cross filter on the time series returns the rows that match any one criterion, not all of them</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-probleme">The problem</p>
         <p class="statement">Water withdrawal data is public, voluminous and uneven: structures and points that rarely change, volume series that keep growing. Downloading them on every click would be slow; storing everything would be pointless.</p>
@@ -134,11 +134,11 @@
     </section>
 <section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
     <div class="container">
-      <header class="chapter__head"><span class="chapter__n" aria-hidden="true">!</span><div><h2 class="chapter__title" id="h-limites">What is not proven</h2></div></header>
+      <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limits</h2></div></header>
       <div class="limits">
         <div class="limits__panel limits__panel--un"><ul><li>The repository is called “Water Quality Platform” and its README talks about water quality; the code reads water withdrawals (volumes). I describe what the code does.</li><li>The cross-filter function on the series applies an OR where an AND is expected: a set of filters returns too many rows. It has no test.</li></ul></div>
       </div>
-      <details class="more"><summary>All limits (4) and what I do not claim</summary>
+      <details class="more"><summary>All limits (4)</summary>
         <div class="more__body limits">
           <div class="limits__panel limits__panel--un"><ul><li>Since November 2026, the application has been relaunched on synthetic data, the historical database being missing: 7 pages browsed after start-up fixes on a working branch; no real value is displayed. The reading of 16/10/2026 ran nothing: the database, the cache and the API keys were not available.</li><li>The project depends on a third-party public API whose availability and format may change.</li></ul></div>
           <div class="limits__panel limits__panel--no"><h3>What I do not claim</h3><ul><li>A deployed, maintained or used product.</li><li>A working RAG chatbot: the experiment is not demonstrated.</li><li>The design or the code of my teammates.</li></ul></div>
@@ -147,10 +147,8 @@
   </section>
 <section class="annexes" id="annexes" aria-labelledby="annexes-title">
   <div class="container">
-    <p class="eyebrow">Appendices</p>
-    <h2 class="annexes__title" id="annexes-title">Going further.</h2>
-    <p class="annexes__lead">Decisions, evidence, detailed diagrams and trials: each appendix unfolds, nothing is removed.</p>
-    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__kind">Diagram</span><span class="annex__title">The RAG experiment left in the repository</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="rag" aria-labelledby="h-rag">
+    <h2 class="annexes__title" id="annexes-title">Details</h2>
+    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__title">The RAG experiment left in the repository</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="rag" aria-labelledby="h-rag">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-rag">The RAG experiment left in the repository</h2></div></header>
         <p class="chapter__lead"><span class="stamp stamp--flat" data-kind="diagram" title="An explanation drawn from reading the code and the project documentation. It is not a screenshot."><span class="stamp__mark" aria-hidden="true"></span>Diagram</span> The chatbot folder describes an assistant that only answers from the content of the site’s pages. The code exists; the index is not delivered and the answer depends on a remote provider.</p>
@@ -161,7 +159,7 @@
   </figure>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Capabilities</span><span class="annex__title">What exists, what is demonstrated</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">What exists, what is demonstrated</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-capacites">What exists, what is demonstrated</h2></div></header>
         
@@ -205,7 +203,7 @@
   <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> Repository (code, README, history) reread on 16/10/2026, when it was public (it has been private since 21/11/2026); nothing executed.</li><li><span class="fn-list__n">[2]</span> Run of 19/11/2026 of the Hub’Eau team application (restored variant, branch mission/demo-synthetique-2026-11-18, commit 45e948a) on synthetic data generated from a fixed seed, banner visible: 7 pages served, tables of 620 time series and 30 structures. Historical database missing, public API unavailable on 18/11/2026.</li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Team</span><span class="annex__title">My part, and what I cannot establish</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">My part, and what I cannot establish</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-contribution">My part, and what I cannot establish</h2></div></header>
         <div class="team">

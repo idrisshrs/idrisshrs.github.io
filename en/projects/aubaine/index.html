@@ -97,13 +97,13 @@
     
   </div></section>
   <div class="container case2__proof">
-    <details class="learned__proof" id="sources"><summary>Evidence, limits and sources</summary>
+    <details class="learned__proof" id="sources"><summary>Evidence and sources</summary>
       <p>These are archived screens. The isolated replay of 23 November opens and walks through the debug build, with the estimation provider unavailable.</p>
       <p class="learned__sources">Archived device captures, AUB-V12 replay of 23 November 2026, continuous integration of 25 November 2026.</p>
       <p class="case2__method">Method: development assisted by AI tools, with framing, context and verification on my side. <a href="../../../en/about/#methode">Read the method</a></p>
     </details>
   </div>
-  <div class="container"><details class="annex-wrap" data-annex><summary>Technical appendix and evidence</summary><section class="case-facts" aria-label="Key figures"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">9</span><span class="fact__label">screenshots of the app on an Android phone</span></li><li class="fact"><span class="fact__value">6/6</span><span class="fact__label">green continuous-integration jobs</span></li><li class="fact"><span class="fact__value">0</span><span class="fact__label">no wrong result presented as exact across 8 control queries</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
+  <div class="container"><details class="annex-wrap" data-annex><summary>Technical details</summary><section class="case-facts" aria-label="Key figures"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">9</span><span class="fact__label">screenshots of the app on an Android phone</span></li><li class="fact"><span class="fact__value">6/6</span><span class="fact__label">green continuous-integration jobs</span></li><li class="fact"><span class="fact__value">0</span><span class="fact__label">no wrong result presented as exact across 8 control queries</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-probleme">The problem</p>
         <p class="statement">Before buying an item to resell it, the question is simple: what is it really worth, fees included? Aubaine answers with a range drawn from comparable listings, a confidence level, and a margin net of the platform’s commissions.</p>
@@ -228,11 +228,11 @@
     </section>
 <section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
     <div class="container">
-      <header class="chapter__head"><span class="chapter__n" aria-hidden="true">!</span><div><h2 class="chapter__title" id="h-limites">What is not proven</h2></div></header>
+      <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limits</h2></div></header>
       <div class="limits">
-        <div class="limits__panel limits__panel--un"><ul><li>No validation by real users: no cohort, activation and retention not measured, willingness to pay not proven. The project’s own status document concludes “keep at low intensity”.</li><li>The captures date from August 2026 and the last change to the app from 25 August; the later commits (November) touch dependencies, latency measurement and repository configuration. No service was called for this site.</li></ul></div>
+        <div class="limits__panel limits__panel--un"><ul><li>No validation by real users: no cohort, activation and retention not measured, willingness to pay not proven. The project’s own status document concludes “keep at low intensity”.</li><li>The captures date from August 2026; later changes touch dependencies, latency measurement and configuration. Nothing was rerun for this site.</li></ul></div>
       </div>
-      <details class="more"><summary>All limits (5) and what I do not claim</summary>
+      <details class="more"><summary>All limits (5)</summary>
         <div class="more__body limits">
           <div class="limits__panel limits__panel--un"><ul><li>Distribution: no public release is proven. An internal version 1.0.0 appears in the Play Console on 31/07/2026 (capture not published here) and its internal version number is not established; closed testing was in preparation (Play draft with no tester, not launched) and production not launched, according to the latest documented state (25/08/2026). On 13/12/2026, the repository’s Play document still shows an internal test track only and no current AAB produced. The build replayed on 23/11/2026 is an x86_64 debug APK that needs a Metro server: it is not distributable, and no Android arm64 build for a real phone has been built.</li><li>Quality of candidates for some ambiguous devices (a game console, for example): a known point of vigilance.</li><li>On 15/11/2026 and 23/11/2026, the current code was run on an emulator with a local backend with no price provider: the estimate by name and by barcode failed (503, “search temporarily unavailable”). Camera scan, photo, listing, payment and Google sign-in were not tested. The proof of a successful estimate remains the August 2026 captures; no successful estimate was produced with the current version.</li></ul></div>
           <div class="limits__panel limits__panel--no"><h3>What I do not claim</h3><ul><li>That the app is “launched”, “adopted”, “profitable” or “tested by users”.</li><li>That the estimate is exact: it is a range with a confidence level.</li><li>Having written the code by hand: development is done with Claude Code and other assistants; my part is the framing, the specification and the validation.</li></ul></div>
@@ -241,10 +241,8 @@
   </section>
 <section class="annexes" id="annexes" aria-labelledby="annexes-title">
   <div class="container">
-    <p class="eyebrow">Appendices</p>
-    <h2 class="annexes__title" id="annexes-title">Going further.</h2>
-    <p class="annexes__lead">Decisions, evidence, detailed diagrams and trials: each appendix unfolds, nothing is removed.</p>
-    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__kind">Decisions</span><span class="annex__title">Three product and engineering decisions</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
+    <h2 class="annexes__title" id="annexes-title">Details</h2>
+    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__title">Three product and engineering decisions</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-decisions">Three product and engineering decisions</h2></div></header>
         <ol class="decisions"><li class="decision">
@@ -274,13 +272,13 @@
         </li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Contribution</span><span class="annex__title">My contribution</span></summary><div class="annex__body"><section class="chapter chapter--contribution" id="contribution" aria-labelledby="h-contribution">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">My contribution</span></summary><div class="annex__body"><section class="chapter chapter--contribution" id="contribution" aria-labelledby="h-contribution">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-contribution">My contribution</p>
         <div class="statement statement--sm"><p>A personal project designed, specified and validated by me. What I can document: framing the product, the rules that govern the assistants (a rules file at the root of the repository), the trade-offs and the verification (continuous integration, tests, control reports). The share written by hand is not measured.</p></div>
         <div class="chapter__aside"><ul class="facts"><li class="fact"><span class="fact__value">343</span><span class="fact__label">commits on the main branch, all from my account</span></li><li class="fact"><span class="fact__value">248</span><span class="fact__label">test files</span></li></ul></div>
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Diagram</span><span class="annex__title">From commit to service</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="deploiement" aria-labelledby="h-deploiement">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">From commit to service</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="deploiement" aria-labelledby="h-deploiement">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-deploiement">From commit to service</h2></div></header>
         <p class="chapter__lead"><span class="stamp stamp--flat" data-kind="diagram" title="An explanation drawn from reading the code and the project documentation. It is not a screenshot."><span class="stamp__mark" aria-hidden="true"></span>Diagram</span> What can be established about the delivery chain: an automatic check with six jobs, an API on a managed platform, a managed PostgreSQL database. I claim neither Kubernetes nor infrastructure as code: these are managed platforms.</p>
@@ -291,7 +289,7 @@
   </figure>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Evidence</span><span class="annex__title">The evidence, at what level</span></summary><div class="annex__body"><section class="chapter chapter--proofs" id="preuves" aria-labelledby="h-preuves">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">The evidence, at what level</span></summary><div class="annex__body"><section class="chapter chapter--proofs" id="preuves" aria-labelledby="h-preuves">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-preuves">The evidence, at what level</h2></div></header>
         <ul class="claims"><li class="claim"><div class="claim__level"></div><div><p>Continuous integration: 6 jobs out of 6 green on 25/08/2026 on the last commit of the main branch of the time, then again on 25/11/2026 on the last commit of the main branch (backend, price corpus, PostgreSQL, interface, signing guard, quality gates). One run had failed on 21/08 before four consecutive green runs; three runs of 25/11 had failed before a fix (cause not read).</p></div></li><li class="claim"><div class="claim__level"></div><div><p>2,257 backend tests passed (39 skipped) on 25/08, 1,417 interface tests on 23/08 and 205 PostgreSQL tests on a throwaway database on 23/08, according to the repository’s status document; not replayed.</p></div></li><li class="claim"><div class="claim__level"></div><div><p>Catalogue of 12,782 active entries in my personal production environment (not public, no users), fast path validated.</p></div></li><li class="claim"><div class="claim__level"></div><div><p>Nine captures from an Android phone, taken on 1, 3 and 9 August 2026, shown in the gallery.</p></div></li><li class="claim"><div class="claim__level"></div><div><p>Fifteen screenshots of an Android phone from 3, 8 and 9 August 2026, found on 15/11/2026 in the repository’s evidence folder, including successful estimates with range, comparables, verdict and margin. They may partly overlap the nine captures of the gallery.</p></div></li><li class="claim"><div class="claim__level"></div><div><p>On 15/11/2026, the current code was run on an Android emulator: the application starts and can be browsed, but the price estimate fails for lack of a price provider (503). No successful estimate was produced with the current version.</p></div></li><li class="claim"><div class="claim__level"></div><div><p>On 23/11/2026, the debug APK of version 12 (commit b09858f, formerly 33622bc: same tree, history rewritten before 25/11/2026) was installed and run in an Android emulator with a local API with no provider: start-up, sign-up, navigation and non-destructive screens passed; the estimate by name and by barcode fails (503). API test suite replayed with a network guard: 2266 passed, 1 failure caused by that guard, 39 skipped.</p></div></li></ul>

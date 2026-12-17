@@ -89,13 +89,13 @@
     
   </div></section>
   <div class="container case2__proof">
-    <details class="learned__proof" id="sources"><summary>Preuves, limites et sources</summary>
+    <details class="learned__proof" id="sources"><summary>Preuves et sources</summary>
       <p>La capture montre le rapport de tests du projet. Le dossier de preuves détaille l’attribution des modules.</p>
       <p class="learned__sources">TRACE · EV-DP-001, EV-DP-005, EV-DP-008, EV-DP-009</p>
       
     </details>
   </div>
-  <div class="container"><details class="annex-wrap" data-annex><summary>Annexe technique et traçabilité</summary><section class="case-facts" aria-label="Chiffres clés"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">86</span><span class="fact__label">commits au total, dont 31 de mon compte hors fusions</span></li><li class="fact"><span class="fact__value">21 %</span><span class="fact__label">des lignes Python ajoutées hors fusions (763 sur 3 574)</span></li><li class="fact"><span class="fact__value">11</span><span class="fact__label">extracteurs spécialisés : page de titre, visas et articles, métadonnées, annexe, segmentation…</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
+  <div class="container"><details class="annex-wrap" data-annex><summary>Détails techniques</summary><section class="case-facts" aria-label="Chiffres clés"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">86</span><span class="fact__label">commits au total, dont 31 de mon compte hors fusions</span></li><li class="fact"><span class="fact__value">21 %</span><span class="fact__label">des lignes Python ajoutées hors fusions (763 sur 3 574)</span></li><li class="fact"><span class="fact__value">11</span><span class="fact__label">extracteurs spécialisés : page de titre, visas et articles, métadonnées, annexe, segmentation…</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-probleme">Le problème</p>
         <p class="statement">Les arrêtés de préfecture sont publics, mais ce sont des documents : un numéro, un en-tête, des visas, des articles collés les uns aux autres, des annexes. Pour les analyser ou les comparer, il faut d’abord les transformer en données.</p>
@@ -146,11 +146,11 @@
     </section>
 <section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
     <div class="container">
-      <header class="chapter__head"><span class="chapter__n" aria-hidden="true">!</span><div><h2 class="chapter__title" id="h-limites">Ce qui n’est pas prouvé</h2></div></header>
+      <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limites</h2></div></header>
       <div class="limits">
         <div class="limits__panel limits__panel--un"><ul><li>La lecture du 16/10/2026 n’a rien rejoué. Depuis novembre 2026, sur une branche de travail : 11 tests ciblés réussis et 1 échec attendu ; 2 recueils réels de la préfecture de l’Ain extraits en 2 JSON valides, d’abord sans visa, considérant ni article structuré et avec 3 champs faux. Une correction locale, non publiée dans le dépôt d’équipe, structure les visas et les articles du RAA 1 (7 visas, 0 considérant, 6 articles) et corrige ces 3 champs ; l’auteur reste faux.</li><li>Le README du projet dit que le script principal « est une tentative de nettoyer les autres codes mais n’est pas encore complet ».</li></ul></div>
       </div>
-      <details class="more"><summary>Toutes les limites (4) et ce que je ne revendique pas</summary>
+      <details class="more"><summary>Toutes les limites (4)</summary>
         <div class="more__body limits">
           <div class="limits__panel limits__panel--un"><ul><li>La qualité d’extraction (rappel, précision) n’est pas mesurée dans le dépôt.</li><li>Le projet repose sur un outil de collecte tiers pour obtenir les documents.</li></ul></div>
           <div class="limits__panel limits__panel--no"><h3>Ce que je ne revendique pas</h3><ul><li>La conception d’ensemble ni le travail de mes coéquipiers.</li><li>L’outil de collecte Attrap, qui n’est pas de moi.</li><li>Un outil complet ou déployé : il est documenté comme inachevé.</li></ul></div>
@@ -159,10 +159,8 @@
   </section>
 <section class="annexes" id="annexes" aria-labelledby="annexes-title">
   <div class="container">
-    <p class="eyebrow">Annexes</p>
-    <h2 class="annexes__title" id="annexes-title">Pour aller plus loin.</h2>
-    <p class="annexes__lead">Décisions, preuves, schémas détaillés et essais : chaque annexe se déplie, rien n’est retiré.</p>
-    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__kind">Décisions</span><span class="annex__title">Ce que mes commits montrent</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
+    <h2 class="annexes__title" id="annexes-title">Détails</h2>
+    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__title">Ce que mes commits montrent</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-decisions">Ce que mes commits montrent</h2></div></header>
         <ol class="decisions"><li class="decision">
@@ -184,7 +182,7 @@
         </li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Capacités</span><span class="annex__title">Ce qui existe, ce qui est démontré</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Ce qui existe, ce qui est démontré</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-capacites">Ce qui existe, ce qui est démontré</h2></div></header>
         
@@ -224,7 +222,7 @@
   <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> Historique Git du dépôt d’équipe : comptage des commits et des lignes Python ajoutées hors fusions, 16/10/2026.</li><li><span class="fn-list__n">[2]</span> Exécution réelle du dépôt d’équipe Diplomaatique restauré, avec une modification non commitée du script principal : 11 tests ciblés réussis et 1 échec attendu, extraction de 2 recueils publics de la préfecture de l’Ain vers JSON ; visas, considérants et articles vides, signataire, date et numéro mal extraits.</li><li><span class="fn-list__n">[3]</span> Correction locale du dépôt d’équipe Diplomaatique restauré (branche de travail, novembre 2026, non publiée) : découpage en double supprimé, date et signataire lus après « Fait à », numéro d’acte non classé comme téléphone ; 23 tests réussis et 2 échecs attendus ; sur le RAA 1, 7 visas, 0 considérant et 6 articles, date et signataire conformes au fichier témoin de l’équipe ; auteur non corrigé.</li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Équipe</span><span class="annex__title">Ma part, mesurée avec ses limites</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Ma part, mesurée avec ses limites</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-contribution">Ma part, mesurée avec ses limites</h2></div></header>
         <div class="team">

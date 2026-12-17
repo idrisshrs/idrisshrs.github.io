@@ -99,13 +99,13 @@
     <figure class="film" id="demo" data-reveal><video controls playsinline preload="none" poster="../../../studio-media/local-result.webp"><source src="../../../studio-media/local-demo.mp4" type="video/mp4"></video><figcaption>Separate chat with a real local model on 23 November. The original recording shortened the wait.</figcaption></figure>
   </div></section>
   <div class="container case2__proof">
-    <details class="learned__proof" id="sources"><summary>Evidence, limits and sources</summary>
+    <details class="learned__proof" id="sources"><summary>Evidence and sources</summary>
       
       <p class="learned__sources">Accepted task on 23 November 2026, v4b evaluation, held-out set 2 out of 3. Separate chat recording, EV-LAI-VIDEO-NOV.</p>
       <p class="case2__method">Method: development assisted by AI tools, with framing, context and verification on my side. <a href="../../../en/about/#methode">Read the method</a></p>
     </details>
   </div>
-  <div class="container"><details class="annex-wrap" data-annex><summary>Technical appendix and evidence</summary><section class="case-facts" aria-label="Key figures"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">1 504</span><span class="fact__label">commits on the m6/int working branch, from 04/10 to 23/11/2026</span></li><li class="fact"><span class="fact__value">6 479</span><span class="fact__label">tests passing across 464 modules in the November 2026 full regression run: 0 failures, 105 skipped</span></li><li class="fact"><span class="fact__value">2 / 3</span><span class="fact__label">research questions accepted on a held-out set, with a 9-billion-parameter model</span></li><li class="fact"><span class="fact__value">10</span><span class="fact__label">scenarios run with real local models (October 2026)</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
+  <div class="container"><details class="annex-wrap" data-annex><summary>Technical details</summary><section class="case-facts" aria-label="Key figures"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">1 504</span><span class="fact__label">commits on the m6/int working branch, from 04/10 to 23/11/2026</span></li><li class="fact"><span class="fact__value">6 479</span><span class="fact__label">tests passing across 464 modules in the November 2026 full regression run: 0 failures, 105 skipped</span></li><li class="fact"><span class="fact__value">2 / 3</span><span class="fact__label">research questions accepted on a held-out set, with a 9-billion-parameter model</span></li><li class="fact"><span class="fact__value">10</span><span class="fact__label">scenarios run with real local models (October 2026)</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-probleme">The problem</p>
         <p class="statement">A small local model is fast, free and private, but it is also stochastic and overconfident. It can announce “I fixed the bug” without having run a single test.</p>
@@ -176,11 +176,11 @@
     </section>
 <section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
     <div class="container">
-      <header class="chapter__head"><span class="chapter__n" aria-hidden="true">!</span><div><h2 class="chapter__title" id="h-limites">What is not proven</h2></div></header>
+      <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limits</h2></div></header>
       <div class="limits">
         <div class="limits__panel limits__panel--un"><ul><li>The models are small and stochastic; the repeated success rate is unknown. The ten PASS describe a moment.</li><li>The ten scenarios of 08/10/2026 concern engine V2.4 with real models; the missions view in the captures is an acceptance scenario played by a simulated model. In November 2026, the chat and some missions ran with a real 9-billion-parameter model on the new interface (results above): only the chat was filmed.</li></ul></div>
       </div>
-      <details class="more"><summary>All limits (12) and what I do not claim</summary>
+      <details class="more"><summary>All limits (12)</summary>
         <div class="more__body limits">
           <div class="limits__panel limits__panel--un"><ul><li>Remote phone pairing and the Telegram channel: not enabled, or not tested against the real service.</li><li>Container execution isolation exists but is not the default mode; the safeguards rest on the policy, the approval and the scope floor.</li><li>The vector database is optional: without it, search falls back to keywords, and the interface says so.</li><li>At the 04/10/2026 acceptance (V2.3), 4 tasks out of 14 failed on the first pass because the GPU was busy with another workload; a second pass that evening passed 12 out of 14, the two remaining failures being of a different kind (an external-action check, a timeout). According to the project’s state file, read again on 24/10/2026; I did not replay it. This finding led to planning a persistent queue for missions (V2.4 plan).</li><li>The repository kept evolving after the dates cited (1,504 commits on 23/11/2026): this page describes the state on the dates given, not the current operational state of the project.</li><li>The verifier proves the actions (file hash, return code, log), not the fidelity of the text produced: a real summary once invented component names, according to the project’s progress report.</li><li>Chat with a real model: a single successful trial (a first one had failed and is not shown), on a simple task of sorting six files, with a 9-billion-parameter model. The 1 min 28 s wait is sped up six times in the video (notice on screen). Nothing follows about the quality of the model or a success rate.</li><li>Only one large local model fits on the graphics card: the results measure the engine with that model, not a stronger one. Series of 1 to 5 trials, no statistical repetition.</li><li>No real human approval was logged (those of the trials are automatic), no trial on a physical iPhone, production has not been migrated to the new interface, and the repository is private: a third party can neither recount nor replay.</li><li>The gain from a skill, the RAG, several agents or training is not demonstrated: one measured comparison gives 2 successes out of 6 against 0 out of 6 for a skill, 1 out of 10 against 2 out of 10 for several agents, 0 out of 12 against 0 out of 12 for the RAG.</li></ul></div>
           <div class="limits__panel limits__panel--no"><h3>What I do not claim</h3><ul><li>That these agents are “reliable in production” or that they beat a hosted model.</li><li>That the rebuilt interface’s missions are reliable with a real model: the November evaluations mostly fail.</li><li>Having written the code myself: it is built with Claude Code and other assistants; my part is the design, the safeguards and the evaluation.</li></ul></div>
@@ -189,10 +189,8 @@
   </section>
 <section class="annexes" id="annexes" aria-labelledby="annexes-title">
   <div class="container">
-    <p class="eyebrow">Appendices</p>
-    <h2 class="annexes__title" id="annexes-title">Going further.</h2>
-    <p class="annexes__lead">Decisions, evidence, detailed diagrams and trials: each appendix unfolds, nothing is removed.</p>
-    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__kind">Decisions</span><span class="annex__title">Five design decisions</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
+    <h2 class="annexes__title" id="annexes-title">Details</h2>
+    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__title">Five design decisions</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-decisions">Five design decisions</h2></div></header>
         <ol class="decisions"><li class="decision decision--text">
@@ -238,18 +236,18 @@
         </li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Context</span><span class="annex__title">The RAG, component by component</span></summary><div class="annex__body"><section class="chapter chapter--problem" id="rag" aria-labelledby="h-rag">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">The RAG, component by component</span></summary><div class="annex__body"><section class="chapter chapter--problem" id="rag" aria-labelledby="h-rag">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-rag">The RAG, component by component</p>
         <p class="statement">The LOCAL AI RAG is not a demo: it is a document search engine plugged into the advisory agents, with rules to use it only when it brings something.</p>
         <div class="chapter__aside"><p>This chapter separates what is in the code, what has been demonstrated and what has not. The corpus is made of third-party sources: its content is not shown.</p></div>
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Figures</span><span class="annex__title">The RAG in numbers</span></summary><div class="annex__body"><section class="chapter chapter--facts" id="rag-chiffres" aria-labelledby="h-rag-chiffres">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">The RAG in numbers</span></summary><div class="annex__body"><section class="chapter chapter--facts" id="rag-chiffres" aria-labelledby="h-rag-chiffres">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-rag-chiffres">The RAG in numbers</h2></div></header>
         <div class="facts-grid"><ul class="facts"><li class="fact"><span class="fact__value">35 251</span><span class="fact__label">chunks indexed across five collections, with no indexing failure</span></li><li class="fact"><span class="fact__value">768</span><span class="fact__label">embedding dimensions (nomic-embed-text v1.5 run locally), cosine distance</span></li><li class="fact"><span class="fact__value">40 → 8</span><span class="fact__label">candidates per domain, then chunks kept after reranking and de-duplication</span></li><li class="fact"><span class="fact__value">30</span><span class="fact__label">tests for the knowledge pipeline (19) and the agent’s memory (11)</span></li></ul></div>
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Diagram</span><span class="annex__title">Indexing: from document to vector</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="rag-indexation" aria-labelledby="h-rag-indexation">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Indexing: from document to vector</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="rag-indexation" aria-labelledby="h-rag-indexation">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-rag-indexation">Indexing: from document to vector</h2></div></header>
         <p class="chapter__lead"><span class="stamp stamp--flat" data-kind="diagram" title="An explanation drawn from reading the code and the project documentation. It is not a screenshot."><span class="stamp__mark" aria-hidden="true"></span>Diagram</span> Diagram drawn from the indexing code and the index registry.</p>
@@ -260,7 +258,7 @@
   </figure>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Diagram</span><span class="annex__title">Querying: from question to cited answer</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="rag-interrogation" aria-labelledby="h-rag-interrogation">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Querying: from question to cited answer</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="rag-interrogation" aria-labelledby="h-rag-interrogation">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-rag-interrogation">Querying: from question to cited answer</h2></div></header>
         <p class="chapter__lead"><span class="stamp stamp--flat" data-kind="diagram" title="An explanation drawn from reading the code and the project documentation. It is not a screenshot."><span class="stamp__mark" aria-hidden="true"></span>Diagram</span> Diagram drawn from the retrieval module the engine calls for the advisory agents.</p>
@@ -271,7 +269,7 @@
   </figure>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Capabilities</span><span class="annex__title">What is in the code, demonstrated, or not verified</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="rag-etat" aria-labelledby="h-rag-etat">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">What is in the code, demonstrated, or not verified</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="rag-etat" aria-labelledby="h-rag-etat">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-rag-etat">What is in the code, demonstrated, or not verified</h2></div></header>
         <p class="chapter__lead chapter__lead--wide">A passing retrieval smoke test does not measure answer relevance: the difference is written line by line.</p>
@@ -339,7 +337,7 @@
   <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> Vector index registry of 20/09/2026: five collections, 35,251 chunks, retrieval smoke test passed per collection; not replayed.</li><li><span class="fn-list__n">[2]</span> Reading of the code of the RAG, the knowledge pipeline, the memory and their tests, on 16/10/2026 (read-only, nothing executed).</li><li><span class="fn-list__n">[3]</span> Project validation register and result files of 08/10/2026; not replayed for this site.</li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Decisions</span><span class="annex__title">Three rules so the RAG does not lie</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="rag-regles" aria-labelledby="h-rag-regles">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Three rules so the RAG does not lie</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="rag-regles" aria-labelledby="h-rag-regles">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-rag-regles">Three rules so the RAG does not lie</h2></div></header>
         <ol class="decisions"><li class="decision">
@@ -369,7 +367,7 @@
         </li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Live trials</span><span class="annex__title">What the real trials taught me</span></summary><div class="annex__body"><section class="chapter chapter--trials" id="essais-reels" aria-labelledby="h-essais-reels">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">What the real trials taught me</span></summary><div class="annex__body"><section class="chapter chapter--trials" id="essais-reels" aria-labelledby="h-essais-reels">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-essais-reels">What the real trials taught me</h2></div></header>
         <p class="chapter__lead chapter__lead--wide">On 08/10/2026, I ran ten scenarios with real local models (fast: Qwen3.5 9B; code: Devstral Small 2) on test projects, and checked the results outside the agent: replay in a clean copy, independent rescan, citation check. All ended in PASS on the frozen build, but that figure alone would be misleading.</p>
@@ -381,12 +379,12 @@
         <div class="lessons"><h3>What it taught me</h3><ul><li>The first “10/10” was a lucky pass: when I re-ran the bench after a change that only touched the evaluation script, the automation agent scored 0 successes out of 4 and the multi-step agent 1 out of 3. The failures were diagnosed from the recorded steps (not re-run until green), fixed, and then the ten scenarios were measured again.</li><li>All trials are kept, failures included.</li><li>Three defects found by these trials, each with a regression test: the model had bent a script to write a misspelled output file in order to “satisfy” a typo; an agent looped on a repeated validation; the final synthesis downgraded a PASS to PARTIAL because the critic listed “no missing evidence” as an open issue.</li></ul></div>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Figures</span><span class="annex__title">What the November evaluations showed, failures included</span></summary><div class="annex__body"><section class="chapter chapter--facts" id="evaluations-nov" aria-labelledby="h-evaluations-nov">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">What the November evaluations showed, failures included</span></summary><div class="annex__body"><section class="chapter chapter--facts" id="evaluations-nov" aria-labelledby="h-evaluations-nov">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-evaluations-nov">What the November evaluations showed, failures included</h2></div></header>
         <div class="facts-grid"><ul class="facts"><li class="fact"><span class="fact__value">2 / 3</span><span class="fact__label">research on a held-out set, 23/11/2026: two questions accepted, Destatis among them, one rejected. The verifier checks that the citation appears word for word on the page, not that the claim is true.</span></li><li class="fact"><span class="fact__value">0/5 · 1/5 · 0/5</span><span class="fact__label">security audit (fixing a flaw on a lab copy), three held-out sets. The engine once announced PASS wrongly: no audit of this kind can be PASS any more.</span></li><li class="fact"><span class="fact__value">3/18 · 1/5 · 0/5</span><span class="fact__label">generation of small projects: the “at least 3 out of 5” criterion is not met</span></li><li class="fact"><span class="fact__value">0 / 13</span><span class="fact__label">creating a code project, 13 attempts with 3 models, all rejected (best result: 4 checks out of 6)</span></li><li class="fact"><span class="fact__value">0 / 6</span><span class="fact__label">file-tidying operations, three measurement rounds</span></li><li class="fact"><span class="fact__value">0.894 vs 0.994</span><span class="fact__label">first QLoRA training actually run, on 22/11/2026, and rejected: the F1 score goes from 0.091 to 0.894 on 240 held-out items, but a simple rule-based scanner scores 0.994. The format is learned, not a new skill.</span></li><li class="fact"><span class="fact__value">not operational</span><span class="fact__label">the agent using a computer: one real run in an isolated container, 7 criteria out of 8, status “not operational”</span></li></ul></div>
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Media</span><span class="annex__title">A technical trace: 53 tests replayed</span></summary><div class="annex__body"><section class="chapter chapter--gallery" id="traces" aria-labelledby="h-traces">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">A technical trace: 53 tests replayed</span></summary><div class="annex__body"><section class="chapter chapter--gallery" id="traces" aria-labelledby="h-traces">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-traces">A technical trace: 53 tests replayed</h2></div></header>
         <p class="chapter__lead chapter__lead--wide" data-gallery-intro="full">The engine’s 53 execution-policy, evidence and guard tests were replayed on 12/11/2026 on a clean copy of commit a5a2c236 (same tree and same message as the former 0a57a11, before the history rewrite of 25/11/2026). The trace below establishes that these tests pass on this commit; it measures neither the quality of a model nor the coverage of the rest of the project.</p>
@@ -400,7 +398,7 @@ OK</pre>
   </figure></div>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Provenance</span><span class="annex__title">Real, simulated: the difference</span></summary><div class="annex__body"><section class="chapter chapter--prov" id="provenance" aria-labelledby="h-provenance">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Real, simulated: the difference</span></summary><div class="annex__body"><section class="chapter chapter--prov" id="provenance" aria-labelledby="h-provenance">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-provenance">Real, simulated: the difference</h2></div></header>
         <ul class="prov"><li class="prov__row">
@@ -430,7 +428,7 @@ OK</pre>
         </li></ul>
         <p class="chapter__src">Local paths and the detail of the runtime configuration are masked by visible, logged bars.</p>
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Contribution</span><span class="annex__title">My contribution</span></summary><div class="annex__body"><section class="chapter chapter--contribution" id="contribution" aria-labelledby="h-contribution">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">My contribution</span></summary><div class="annex__body"><section class="chapter chapter--contribution" id="contribution" aria-labelledby="h-contribution">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-contribution">My contribution</p>
         <div class="statement statement--sm"><p>Designed and directed by me. My documented work: the product design and safeguards, the evidence policy, the evaluation framework (test sets frozen before any measurement), the explicit decisions (authorising Docker and launching the first training run on 22/11/2026) and the written briefs given to the assistants.</p><p>The history holds 1,504 commits between 04/10 and 23/11/2026. Before the history rewrite of 25/11/2026, 1,347 of them carried an assistant co-author signature; removing that automatic signature was my decision.</p></div>

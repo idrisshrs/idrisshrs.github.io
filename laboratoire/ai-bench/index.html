@@ -81,11 +81,11 @@
     </section>
 <section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
     <div class="container">
-      <header class="chapter__head"><span class="chapter__n" aria-hidden="true">!</span><div><h2 class="chapter__title" id="h-limites">Ce qui n’est pas prouvé</h2></div></header>
+      <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limites</h2></div></header>
       <div class="limits">
         <div class="limits__panel limits__panel--un"><ul><li>Trois mesures de vitesse, une session, une invite : la variabilité d’une session à l’autre est inconnue.</li><li>La « qualité » est cinq micro-questions à réponse courte, sans raisonnement ; l’arithmétique est ratée par les deux piles, avec des réponses différentes. Aucune conclusion statistique.</li></ul></div>
       </div>
-      <details class="more"><summary>Toutes les limites (5) et ce que je ne revendique pas</summary>
+      <details class="more"><summary>Toutes les limites (5)</summary>
         <div class="more__body limits">
           <div class="limits__panel limits__panel--un"><ul><li>On compare des piles complètes (format de poids et serveur) : l’écart de vitesse ne peut pas être attribué à l’un seul. La quantification du format GGUF comparé n’est pas consignée.</li><li>Matériel unique : rien n’est généralisable à un autre GPU ou à d’autres charges.</li><li>Aucun benchmark n’a été relancé pour ce site : les valeurs ont été relues dans les fichiers de résultats d’origine.</li></ul></div>
           <div class="limits__panel limits__panel--no"><h3>Ce que je ne revendique pas</h3><ul><li>Qu’un moteur ou un format de poids soit supérieur en général.</li><li>Que cinq questions ou une tâche mesurent l’intelligence d’un modèle.</li><li>Que le banc soit un produit packagé : c’est un outil de travail, dont la part assistée par IA n’est pas mesurée.</li></ul></div>
@@ -94,10 +94,8 @@
   </section>
 <section class="annexes" id="annexes" aria-labelledby="annexes-title">
   <div class="container">
-    <p class="eyebrow">Annexes</p>
-    <h2 class="annexes__title" id="annexes-title">Pour aller plus loin.</h2>
-    <p class="annexes__lead">Décisions, preuves, schémas détaillés et essais : chaque annexe se déplie, rien n’est retiré.</p>
-    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__kind">Données</span><span class="annex__title">Vitesse et qualité : deux piles, un modèle</span></summary><div class="annex__body"><section class="chapter chapter--table" id="vitesse" aria-labelledby="h-vitesse">
+    <h2 class="annexes__title" id="annexes-title">Détails</h2>
+    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__title">Vitesse et qualité : deux piles, un modèle</span></summary><div class="annex__body"><section class="chapter chapter--table" id="vitesse" aria-labelledby="h-vitesse">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-vitesse">Vitesse et qualité : deux piles, un modèle</h2></div></header>
         <p class="chapter__lead"><span class="stamp stamp--flat" data-kind="data" title="Visualisation de mesures ou de résultats qui existent déjà dans des fichiers de résultats."><span class="stamp__mark" aria-hidden="true"></span>Résultats réels</span> Même soirée (16/09/2026), même machine, même modèle de base, mêmes réglages. Ce que l’on compare, ce sont deux piles complètes : un format de poids et un serveur, pas un moteur isolé.</p>
@@ -109,7 +107,7 @@
         <p class="table-note">Débit : médiane de trois mesures par pile (106,55 · 108,38 · 109,03 contre 78,65 · 79,50 · 79,51). Qualité : cinq micro-questions à réponse courte, un essai chacune ; l’écart 3/5 contre 4/5 est une seule question. VRAM : non comparable, vLLM préalloue sa mémoire. Générations tronquées à 500 jetons.</p>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Données</span><span class="annex__title">La vitesse ne dit pas si un modèle sait finir une tâche</span></summary><div class="annex__body"><section class="chapter chapter--table" id="agent" aria-labelledby="h-agent">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">La vitesse ne dit pas si un modèle sait finir une tâche</span></summary><div class="annex__body"><section class="chapter chapter--table" id="agent" aria-labelledby="h-agent">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-agent">La vitesse ne dit pas si un modèle sait finir une tâche</h2></div></header>
         <p class="chapter__lead"><span class="stamp stamp--flat" data-kind="data" title="Visualisation de mesures ou de résultats qui existent déjà dans des fichiers de résultats."><span class="stamp__mark" aria-hidden="true"></span>Résultats réels</span> Six modèles, une tâche unique et réaliste : construire une petite API FastAPI avec ses tests et les faire passer. Vérification hors de l’agent : les tests sont relancés séparément et les routes contrôlées. Contexte fixé à 8 192 jetons, tout sur le GPU, 24 tours au plus.</p>
@@ -121,7 +119,7 @@
         <p class="table-note">À lire : le modèle le plus lent à générer termine la tâche en 12 secondes ; un modèle de 30 milliards de paramètres à 41 tok/s échoue. Réserves : une tâche, une exécution par modèle ; la vitesse de Devstral a été mesurée alors que la VRAM était presque saturée (15 926 sur 16 303 Mo), à confirmer. Les essais V4 (échec de chargement) et V5 (essai partiel) sont conservés dans l’historique.</p>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Décisions</span><span class="annex__title">Ce que le banc fait pour ne pas se tromper</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="methode" aria-labelledby="h-methode">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Ce que le banc fait pour ne pas se tromper</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="methode" aria-labelledby="h-methode">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-methode">Ce que le banc fait pour ne pas se tromper</h2></div></header>
         <ol class="decisions"><li class="decision">
@@ -151,7 +149,7 @@
         </li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Preuves</span><span class="annex__title">Le lien avec LOCAL AI, sans le surinterpréter</span></summary><div class="annex__body"><section class="chapter chapter--proofs" id="lien" aria-labelledby="h-lien">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Le lien avec LOCAL AI, sans le surinterpréter</span></summary><div class="annex__body"><section class="chapter chapter--proofs" id="lien" aria-labelledby="h-lien">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-lien">Le lien avec LOCAL AI, sans le surinterpréter</h2></div></header>
         <ul class="claims"><li class="claim"><div class="claim__level"></div><div><p>Les deux rôles de LOCAL AI (rapide : Qwen3.5 9B ; code : Devstral Small 2) sont deux des trois modèles qui ont réussi la tâche agentique.</p></div></li><li class="claim"><div class="claim__level"><span class="level" data-level="unproven" title="Affirmation que je ne peux pas étayer aujourd&#39;hui.">Non prouvé</span></div><div><p>Ce banc aurait « décidé » du routage de LOCAL AI : la causalité n’est pas documentée, seule la cohérence est constatée.</p></div></li></ul>

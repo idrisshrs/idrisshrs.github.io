@@ -92,11 +92,11 @@
     </section>
 <section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
     <div class="container">
-      <header class="chapter__head"><span class="chapter__n" aria-hidden="true">!</span><div><h2 class="chapter__title" id="h-limites">What is not proven</h2></div></header>
+      <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limits</h2></div></header>
       <div class="limits">
         <div class="limits__panel limits__panel--un"><ul><li>No configuration is versioned: I cannot show that the services worked together. The technical report describes it, it does not prove it.</li><li>The repository script installs packages; it configures nothing. It was not run for this site.</li></ul></div>
       </div>
-      <details class="more"><summary>All limits (6) and what I do not claim</summary>
+      <details class="more"><summary>All limits (6)</summary>
         <div class="more__body limits">
           <div class="limits__panel limits__panel--un"><ul><li>The repository and the plan describe two different set-ups: ISC DHCP, Bind9 and Apache2 on one side; dnsmasq, SSH bastion, Web server without Internet and FTP on the other. I do not merge them and I do not know which one was presented.</li><li>The plan is a planning document: it does not establish that the virtual machines were installed, configured or tested together. Its example addresses are not reproduced here.</li><li>The 1.03 report relies on a tutorial video to install Debian and admits not having made drag and drop between the host and the virtual machine work.</li><li>The repository covers neither a firewall, nor monitoring, nor high availability.</li></ul></div>
           <div class="limits__panel limits__panel--no"><h3>What I do not claim</h3><ul><li>A production infrastructure nor advanced networking expertise: the repository’s README says so itself.</li><li>A system administration skill beyond the basics: service by service, in a virtual machine.</li><li>An operational SSH bastion, NAT router or FTP server: the plan describes them, I have not shown them.</li></ul></div>
@@ -105,10 +105,8 @@
   </section>
 <section class="annexes" id="annexes" aria-labelledby="annexes-title">
   <div class="container">
-    <p class="eyebrow">Appendices</p>
-    <h2 class="annexes__title" id="annexes-title">Going further.</h2>
-    <p class="annexes__lead">Decisions, evidence, detailed diagrams and trials: each appendix unfolds, nothing is removed.</p>
-    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__kind">Diagram</span><span class="annex__title">2.03: the small network described by the repository</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="architecture" aria-labelledby="h-architecture">
+    <h2 class="annexes__title" id="annexes-title">Details</h2>
+    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__title">2.03: the small network described by the repository</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="architecture" aria-labelledby="h-architecture">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-architecture">2.03: the small network described by the repository</h2></div></header>
         <p class="chapter__lead"><span class="stamp stamp--flat" data-kind="diagram" title="An explanation drawn from reading the code and the project documentation. It is not a screenshot."><span class="stamp__mark" aria-hidden="true"></span>Diagram</span> Diagram drawn from the technical report in the public repository: a server with a fixed address provides three services to clients of the local network.</p>
@@ -119,7 +117,7 @@
   </figure>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Diagram</span><span class="annex__title">2.03: the lab plan with a bastion</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="plan" aria-labelledby="h-plan">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">2.03: the lab plan with a bastion</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="plan" aria-labelledby="h-plan">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-plan">2.03: the lab plan with a bastion</h2></div></header>
         <p class="chapter__lead"><span class="stamp stamp--flat" data-kind="plan" title="A diagram drawn from a planning document: what was intended for the lab."><span class="stamp__mark" aria-hidden="true"></span>Written plan</span> Diagram drawn from the planning document, which follows the assignment: what was intended. Nothing in the files found shows that this lab was built: it is a plan, not an execution.</p>
@@ -130,7 +128,7 @@
   </figure>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Capabilities</span><span class="annex__title">What exists, what is demonstrated</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">What exists, what is demonstrated</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-capacites">What exists, what is demonstrated</h2></div></header>
         <p class="chapter__lead chapter__lead--wide">Nothing is demonstrated by this site: the 1.03 report is an account, the 2.03 repository contains a script, the plan is a plan.</p>
@@ -174,7 +172,7 @@
   <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> SAÉ 1.03 report (virtualisation, Ubuntu and Debian, networking, SSH, FTP and SFTP, cloning), written by three; reread on 16/10/2026, not replayed.</li><li><span class="fn-list__n">[2]</span> Public repository (technical report, install script, README, history) reread on 16/10/2026; nothing installed or executed.</li><li><span class="fn-list__n">[3]</span> Configuration plan document for the SAÉ 2.03 lab (steps, addressing plan, diagram); reread on 16/10/2026. A plan, not an execution report: no screenshot, no log.</li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Team</span><span class="annex__title">My part, and what I cannot establish</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">My part, and what I cannot establish</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-contribution">My part, and what I cannot establish</h2></div></header>
         <div class="team">

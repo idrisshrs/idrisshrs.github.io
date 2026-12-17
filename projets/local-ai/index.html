@@ -99,13 +99,13 @@
     <figure class="film" id="demo" data-reveal><video controls playsinline preload="none" poster="../../studio-media/local-result.webp"><source src="../../studio-media/local-demo.mp4" type="video/mp4"></video><figcaption>Échange de chat distinct avec un vrai modèle local, 23 novembre. L’attente a été accélérée dans la capture d’origine.</figcaption></figure>
   </div></section>
   <div class="container case2__proof">
-    <details class="learned__proof" id="sources"><summary>Preuves, limites et sources</summary>
+    <details class="learned__proof" id="sources"><summary>Preuves et sources</summary>
       
       <p class="learned__sources">Mission réelle du 23/11/2026 · évaluation v4b, verdict ACCEPTED · jeu tenu à l’écart, 2 sur 3 · vidéo du chat, EV-LAI-VIDEO-NOV</p>
       <p class="case2__method">Méthode : développement assisté par des outils d’IA, avec cadrage, contexte et vérification de ma part. <a href="../../a-propos/#methode">Lire la méthode</a></p>
     </details>
   </div>
-  <div class="container"><details class="annex-wrap" data-annex><summary>Annexe technique et traçabilité</summary><section class="case-facts" aria-label="Chiffres clés"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">1 504</span><span class="fact__label">commits sur la branche de travail m6/int, du 04/10 au 23/11/2026</span></li><li class="fact"><span class="fact__value">6 479</span><span class="fact__label">tests réussis dans 464 modules à la régression complète de novembre 2026 : 0 échec, 105 ignorés</span></li><li class="fact"><span class="fact__value">2 / 3</span><span class="fact__label">questions de recherche acceptées sur un jeu tenu à l’écart, avec un modèle de 9 milliards de paramètres</span></li><li class="fact"><span class="fact__value">10</span><span class="fact__label">scénarios exécutés avec de vrais modèles locaux (octobre 2026)</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
+  <div class="container"><details class="annex-wrap" data-annex><summary>Détails techniques</summary><section class="case-facts" aria-label="Chiffres clés"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">1 504</span><span class="fact__label">commits sur la branche de travail m6/int, du 04/10 au 23/11/2026</span></li><li class="fact"><span class="fact__value">6 479</span><span class="fact__label">tests réussis dans 464 modules à la régression complète de novembre 2026 : 0 échec, 105 ignorés</span></li><li class="fact"><span class="fact__value">2 / 3</span><span class="fact__label">questions de recherche acceptées sur un jeu tenu à l’écart, avec un modèle de 9 milliards de paramètres</span></li><li class="fact"><span class="fact__value">10</span><span class="fact__label">scénarios exécutés avec de vrais modèles locaux (octobre 2026)</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-probleme">Le problème</p>
         <p class="statement">Un petit modèle local est rapide, gratuit et privé, mais il est aussi stochastique et sûr de lui. Il peut annoncer « j’ai corrigé le bug » sans avoir lancé un seul test.</p>
@@ -176,11 +176,11 @@
     </section>
 <section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
     <div class="container">
-      <header class="chapter__head"><span class="chapter__n" aria-hidden="true">!</span><div><h2 class="chapter__title" id="h-limites">Ce qui n’est pas prouvé</h2></div></header>
+      <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limites</h2></div></header>
       <div class="limits">
         <div class="limits__panel limits__panel--un"><ul><li>Les modèles sont petits et stochastiques ; le taux de réussite répété est inconnu. Les dix PASS décrivent un instant.</li><li>Les dix scénarios du 08/10/2026 portent sur le moteur V2.4 avec de vrais modèles ; la vue missions des captures est un scénario de recette joué par un modèle simulé. En novembre 2026, le chat et des missions ont tourné avec un vrai modèle de 9 milliards de paramètres sur la nouvelle interface (résultats ci-dessus) : seul le chat a été filmé.</li></ul></div>
       </div>
-      <details class="more"><summary>Toutes les limites (12) et ce que je ne revendique pas</summary>
+      <details class="more"><summary>Toutes les limites (12)</summary>
         <div class="more__body limits">
           <div class="limits__panel limits__panel--un"><ul><li>Appairage distant du téléphone et canal Telegram : non activés ou non testés contre le service réel.</li><li>L’isolation d’exécution par conteneur existe mais n’est pas le mode par défaut ; les garde-fous reposent sur la politique, l’approbation et le plancher de périmètre.</li><li>La base vectorielle est facultative : sans elle, la recherche se replie sur les mots-clés, et l’interface l’affiche.</li><li>À l’acceptation du 04/10/2026 (V2.3), 4 tâches sur 14 ont échoué à la première passe parce que le GPU était occupé par une autre charge ; une seconde passe le même soir en a réussi 12 sur 14, les deux échecs restants étant d’une autre nature (un contrôle d’action externe, un délai dépassé). D’après le fichier d’état du projet, relu le 24/10/2026 ; je ne l’ai pas rejoué. Ce constat a conduit à planifier une mise en attente persistante des missions (plan V2.4).</li><li>Le dépôt a continué d’évoluer après les dates citées (1 504 commits au 23/11/2026) : cette fiche décrit l’état aux dates indiquées, pas l’état opérationnel actuel du projet.</li><li>Le vérificateur prouve les actions (empreinte de fichier, code de retour, journal), pas la fidélité du texte produit : un résumé réel a déjà inventé des noms de composants, d’après le rapport d’avancement du projet.</li><li>Chat avec un vrai modèle : un seul essai réussi (un premier avait échoué et n’est pas montré), sur une tâche simple de rangement de six fichiers, avec un modèle de 9 milliards de paramètres. L’attente de 1 min 28 s est accélérée six fois dans la vidéo (mention à l’écran). Rien n’en déduit la qualité du modèle ni un taux de réussite.</li><li>Un seul gros modèle local tient sur la carte graphique : les résultats mesurent le moteur avec ce modèle, pas un modèle plus fort. Séries de 1 à 5 essais, aucune répétition statistique.</li><li>Aucune approbation humaine réelle n’a été journalisée (celles des essais sont automatiques), aucun essai sur un iPhone physique, la production n’a pas été migrée vers la nouvelle interface, et le dépôt est privé : un tiers ne peut ni recompter ni rejouer.</li><li>Le gain d’un skill, du RAG, de plusieurs agents ou d’un entraînement n’est pas démontré : un bras de comparaison mesuré donne 2 réussites sur 6 contre 0 sur 6 pour un skill, 1 sur 10 contre 2 sur 10 pour plusieurs agents, 0 sur 12 contre 0 sur 12 pour le RAG.</li></ul></div>
           <div class="limits__panel limits__panel--no"><h3>Ce que je ne revendique pas</h3><ul><li>Que ces agents soient « fiables en production » ou qu’ils battent un modèle hébergé.</li><li>Que les missions de l’interface refondue soient fiables avec un vrai modèle : les évaluations de novembre échouent le plus souvent.</li><li>Avoir écrit moi-même le code : il est développé avec Claude Code et d’autres assistants ; ma part est la conception, les garde-fous et l’évaluation.</li></ul></div>
@@ -189,10 +189,8 @@
   </section>
 <section class="annexes" id="annexes" aria-labelledby="annexes-title">
   <div class="container">
-    <p class="eyebrow">Annexes</p>
-    <h2 class="annexes__title" id="annexes-title">Pour aller plus loin.</h2>
-    <p class="annexes__lead">Décisions, preuves, schémas détaillés et essais : chaque annexe se déplie, rien n’est retiré.</p>
-    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__kind">Décisions</span><span class="annex__title">Cinq décisions de conception</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
+    <h2 class="annexes__title" id="annexes-title">Détails</h2>
+    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__title">Cinq décisions de conception</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-decisions">Cinq décisions de conception</h2></div></header>
         <ol class="decisions"><li class="decision decision--text">
@@ -238,18 +236,18 @@
         </li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Contexte</span><span class="annex__title">Le RAG, composant par composant</span></summary><div class="annex__body"><section class="chapter chapter--problem" id="rag" aria-labelledby="h-rag">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Le RAG, composant par composant</span></summary><div class="annex__body"><section class="chapter chapter--problem" id="rag" aria-labelledby="h-rag">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-rag">Le RAG, composant par composant</p>
         <p class="statement">Le RAG de LOCAL AI n’est pas une démonstration : c’est un moteur de recherche documentaire branché sur les agents conseillers, avec des règles pour ne s’en servir que lorsqu’il apporte quelque chose.</p>
         <div class="chapter__aside"><p>Ce chapitre sépare ce qui est dans le code, ce qui a été démontré et ce qui ne l’est pas. Le corpus est constitué de sources de tiers : son contenu n’est pas montré.</p></div>
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Chiffres</span><span class="annex__title">Le RAG en chiffres</span></summary><div class="annex__body"><section class="chapter chapter--facts" id="rag-chiffres" aria-labelledby="h-rag-chiffres">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Le RAG en chiffres</span></summary><div class="annex__body"><section class="chapter chapter--facts" id="rag-chiffres" aria-labelledby="h-rag-chiffres">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-rag-chiffres">Le RAG en chiffres</h2></div></header>
         <div class="facts-grid"><ul class="facts"><li class="fact"><span class="fact__value">35 251</span><span class="fact__label">fragments indexés dans cinq collections, sans échec d’indexation</span></li><li class="fact"><span class="fact__value">768</span><span class="fact__label">dimensions d’embedding (nomic-embed-text v1.5 en local), distance cosinus</span></li><li class="fact"><span class="fact__value">40 → 8</span><span class="fact__label">candidats par domaine, puis fragments retenus après réordonnancement et dédoublonnage</span></li><li class="fact"><span class="fact__value">30</span><span class="fact__label">tests dédiés au pipeline de connaissance (19) et à la mémoire de l’agent (11)</span></li></ul></div>
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Schéma</span><span class="annex__title">Indexer : du document au vecteur</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="rag-indexation" aria-labelledby="h-rag-indexation">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Indexer : du document au vecteur</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="rag-indexation" aria-labelledby="h-rag-indexation">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-rag-indexation">Indexer : du document au vecteur</h2></div></header>
         <p class="chapter__lead"><span class="stamp stamp--flat" data-kind="diagram" title="Explication dessinée à partir de la lecture du code et de la documentation du projet. Ce n&#39;est pas une capture."><span class="stamp__mark" aria-hidden="true"></span>Schéma</span> Schéma tracé d’après le code d’indexation et le registre de l’index.</p>
@@ -260,7 +258,7 @@
   </figure>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Schéma</span><span class="annex__title">Interroger : de la question à la réponse citée</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="rag-interrogation" aria-labelledby="h-rag-interrogation">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Interroger : de la question à la réponse citée</span></summary><div class="annex__body"><section class="chapter chapter--diagram" id="rag-interrogation" aria-labelledby="h-rag-interrogation">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-rag-interrogation">Interroger : de la question à la réponse citée</h2></div></header>
         <p class="chapter__lead"><span class="stamp stamp--flat" data-kind="diagram" title="Explication dessinée à partir de la lecture du code et de la documentation du projet. Ce n&#39;est pas une capture."><span class="stamp__mark" aria-hidden="true"></span>Schéma</span> Schéma tracé d’après le module de récupération que le moteur appelle pour les agents conseillers.</p>
@@ -271,7 +269,7 @@
   </figure>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Capacités</span><span class="annex__title">Ce qui est dans le code, démontré, ou non vérifié</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="rag-etat" aria-labelledby="h-rag-etat">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Ce qui est dans le code, démontré, ou non vérifié</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="rag-etat" aria-labelledby="h-rag-etat">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-rag-etat">Ce qui est dans le code, démontré, ou non vérifié</h2></div></header>
         <p class="chapter__lead chapter__lead--wide">Un test de fumée de récupération réussi ne mesure pas la pertinence des réponses : la différence est écrite ligne par ligne.</p>
@@ -339,7 +337,7 @@
   <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> Registre de l’index vectoriel du 20/09/2026 : cinq collections, 35 251 fragments, test de fumée de récupération réussi par collection ; non rejoué.</li><li><span class="fn-list__n">[2]</span> Lecture du code du RAG, du pipeline de connaissance, de la mémoire et de leurs tests, le 16/10/2026 (lecture seule, rien exécuté).</li><li><span class="fn-list__n">[3]</span> Registre de validation du projet et fichiers de résultats du 08/10/2026 ; non rejoués pour ce site.</li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Décisions</span><span class="annex__title">Trois règles pour que le RAG ne mente pas</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="rag-regles" aria-labelledby="h-rag-regles">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Trois règles pour que le RAG ne mente pas</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="rag-regles" aria-labelledby="h-rag-regles">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-rag-regles">Trois règles pour que le RAG ne mente pas</h2></div></header>
         <ol class="decisions"><li class="decision">
@@ -369,7 +367,7 @@
         </li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Essais réels</span><span class="annex__title">Ce que les essais réels m’ont appris</span></summary><div class="annex__body"><section class="chapter chapter--trials" id="essais-reels" aria-labelledby="h-essais-reels">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Ce que les essais réels m’ont appris</span></summary><div class="annex__body"><section class="chapter chapter--trials" id="essais-reels" aria-labelledby="h-essais-reels">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-essais-reels">Ce que les essais réels m’ont appris</h2></div></header>
         <p class="chapter__lead chapter__lead--wide">Le 08/10/2026, j’ai exécuté dix scénarios avec de vrais modèles locaux (rapide : Qwen3.5 9B ; code : Devstral Small 2) sur des projets de test, et vérifié les résultats en dehors de l’agent : rejeu en copie propre, nouvelle analyse indépendante, contrôle des citations. Tous ont fini en PASS sur le build gelé, mais ce chiffre seul serait trompeur.</p>
@@ -381,12 +379,12 @@
         <div class="lessons"><h3>Ce que ça m&#39;a appris</h3><ul><li>Le premier « 10/10 » était un passage chanceux : en relançant le banc après un changement qui ne touchait que le script d’évaluation, l’agent d’automatisation a obtenu 0 réussite sur 4 et l’agent multi-étapes 1 sur 3. Les échecs ont été diagnostiqués à partir des étapes enregistrées (pas relancés jusqu’au vert), corrigés, puis les dix scénarios ont été remesurés.</li><li>Tous les essais sont conservés, échecs compris.</li><li>Trois défauts trouvés par ces essais, chacun avec un test de non-régression : le modèle avait tordu un script pour écrire un fichier de sortie mal orthographié afin de « satisfaire » une faute de frappe ; un agent tournait en boucle sur une validation répétée ; la synthèse finale rétrogradait un PASS en PARTIAL parce que le critique listait « aucune preuve manquante » comme problème ouvert.</li></ul></div>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Chiffres</span><span class="annex__title">Ce que les évaluations de novembre ont montré, échecs compris</span></summary><div class="annex__body"><section class="chapter chapter--facts" id="evaluations-nov" aria-labelledby="h-evaluations-nov">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Ce que les évaluations de novembre ont montré, échecs compris</span></summary><div class="annex__body"><section class="chapter chapter--facts" id="evaluations-nov" aria-labelledby="h-evaluations-nov">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-evaluations-nov">Ce que les évaluations de novembre ont montré, échecs compris</h2></div></header>
         <div class="facts-grid"><ul class="facts"><li class="fact"><span class="fact__value">2 / 3</span><span class="fact__label">recherche sur jeu tenu à l’écart, 23/11/2026 : deux questions acceptées, dont Destatis, une rejetée. Le vérificateur contrôle que la citation figure mot pour mot sur la page, pas que l’affirmation est vraie.</span></li><li class="fact"><span class="fact__value">0/5 · 1/5 · 0/5</span><span class="fact__label">audit de sécurité (correction d’une faille sur copie de laboratoire), trois jeux tenus à l’écart. Le moteur avait annoncé PASS à tort une fois : plus aucun audit de ce type ne peut être PASS.</span></li><li class="fact"><span class="fact__value">3/18 · 1/5 · 0/5</span><span class="fact__label">génération de petits projets : le critère « au moins 3 sur 5 » n’est pas atteint</span></li><li class="fact"><span class="fact__value">0 / 13</span><span class="fact__label">création d’un projet de code, 13 essais avec 3 modèles, tous rejetés (meilleur résultat : 4 contrôles sur 6)</span></li><li class="fact"><span class="fact__value">0 / 6</span><span class="fact__label">opérations de rangement de fichiers, trois tours de mesure</span></li><li class="fact"><span class="fact__value">0,894 contre 0,994</span><span class="fact__label">premier entraînement QLoRA réellement exécuté, le 22/11/2026, et rejeté : le score F1 passe de 0,091 à 0,894 sur 240 éléments tenus à l’écart, mais un simple scanner à règles obtient 0,994. Le format est appris, pas une compétence nouvelle.</span></li><li class="fact"><span class="fact__value">non opérationnel</span><span class="fact__label">usage d’un ordinateur par l’agent : un essai réel en conteneur isolé, 7 critères sur 8, statut « non opérationnel »</span></li></ul></div>
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Médias</span><span class="annex__title">Une trace technique : 53 tests rejoués</span></summary><div class="annex__body"><section class="chapter chapter--gallery" id="traces" aria-labelledby="h-traces">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Une trace technique : 53 tests rejoués</span></summary><div class="annex__body"><section class="chapter chapter--gallery" id="traces" aria-labelledby="h-traces">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-traces">Une trace technique : 53 tests rejoués</h2></div></header>
         <p class="chapter__lead chapter__lead--wide" data-gallery-intro="full">Les 53 tests de politique d’exécution, de preuves et de garde du moteur ont été rejoués le 12/11/2026 sur une copie propre du commit a5a2c236 (même arbre et même message que l’ancien 0a57a11, avant la réécriture d’historique du 25/11/2026). La trace ci-dessous établit que ces tests passent sur ce commit ; elle ne mesure ni la qualité d’un modèle ni la couverture du reste du projet.</p>
@@ -400,7 +398,7 @@ OK</pre>
   </figure></div>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Provenance</span><span class="annex__title">Réel, simulé : la différence</span></summary><div class="annex__body"><section class="chapter chapter--prov" id="provenance" aria-labelledby="h-provenance">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Réel, simulé : la différence</span></summary><div class="annex__body"><section class="chapter chapter--prov" id="provenance" aria-labelledby="h-provenance">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-provenance">Réel, simulé : la différence</h2></div></header>
         <ul class="prov"><li class="prov__row">
@@ -430,7 +428,7 @@ OK</pre>
         </li></ul>
         <p class="chapter__src">Les chemins locaux et le détail de la configuration d’exécution sont masqués par des bandes visibles et journalisées.</p>
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Contribution</span><span class="annex__title">Ma contribution</span></summary><div class="annex__body"><section class="chapter chapter--contribution" id="contribution" aria-labelledby="h-contribution">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Ma contribution</span></summary><div class="annex__body"><section class="chapter chapter--contribution" id="contribution" aria-labelledby="h-contribution">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-contribution">Ma contribution</p>
         <div class="statement statement--sm"><p>Conçu et dirigé par moi. Mon travail documenté : la conception du produit et des garde-fous, la politique de preuves, le cadre d’évaluation (jeux de test figés avant toute mesure), les décisions explicites (autorisation de Docker et lancement du premier entraînement le 22/11/2026) et les mandats écrits confiés aux assistants.</p><p>L’historique compte 1 504 commits entre le 04/10 et le 23/11/2026. Avant la réécriture d’historique du 25/11/2026, 1 347 d’entre eux portaient une signature de co-auteur d’assistant ; le retrait de cette signature automatique est ma décision.</p></div>

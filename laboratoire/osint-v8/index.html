@@ -125,11 +125,11 @@
     </section>
 <section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
     <div class="container">
-      <header class="chapter__head"><span class="chapter__n" aria-hidden="true">!</span><div><h2 class="chapter__title" id="h-limites">Ce qui n’est pas prouvé</h2></div></header>
+      <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limites</h2></div></header>
       <div class="limits">
         <div class="limits__panel limits__panel--un"><ul><li>Les collecteurs à clé et les outils externes n’ont pas été exercés en réel ; seuls des collecteurs publics sans clé (registre des entreprises, RDAP, archives du web) ont tourné, sur un domaine public.</li><li>Le contrôleur distant (cloud) est une maquette marquée « non implémenté ».</li></ul></div>
       </div>
-      <details class="more"><summary>Toutes les limites (6) et ce que je ne revendique pas</summary>
+      <details class="more"><summary>Toutes les limites (6)</summary>
         <div class="more__body limits">
           <div class="limits__panel limits__panel--un"><ul><li>Le projet a été construit en peu de temps avec un assistant : la part écrite à la main n’est pas mesurable ; le travail documenté est la spécification, le cadre de sécurité et la vérification.</li><li>Les captures et l’enregistrement d’écran viennent d’une copie isolée de la branche, lancée hors réseau sur un dossier d’enquête déjà produit le 16/12/2026.</li><li>Le branchement à LOCAL AI (écran « Mon exposition », outil d’enquête) a été développé en novembre 2026 sur une branche locale ; aucun auto-audit réel n’est documenté.</li><li>Au rejeu du 17/12/2026, 4 des 437 tests échouent (un test d’interface devenu obsolète après la refonte, trois autres à corriger) ; je n’ai pas modifié le code du projet.</li></ul></div>
           <div class="limits__panel limits__panel--no"><h3>Ce que je ne revendique pas</h3><ul><li>Un outil opérationnel de collecte sur des personnes : une seule enquête réelle est montrée, sur un domaine public.</li><li>Une identification fiable de personnes : l’outil produit des pistes à vérifier.</li><li>Une utilité offensive : le projet est défensif et cadré.</li></ul></div>
@@ -138,10 +138,8 @@
   </section>
 <section class="annexes" id="annexes" aria-labelledby="annexes-title">
   <div class="container">
-    <p class="eyebrow">Annexes</p>
-    <h2 class="annexes__title" id="annexes-title">Pour aller plus loin.</h2>
-    <p class="annexes__lead">Décisions, preuves, schémas détaillés et essais : chaque annexe se déplie, rien n’est retiré.</p>
-    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__kind">Décisions</span><span class="annex__title">Le cadre d’usage, avant tout le reste</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="cadre" aria-labelledby="h-cadre">
+    <h2 class="annexes__title" id="annexes-title">Détails</h2>
+    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__title">Le cadre d’usage, avant tout le reste</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="cadre" aria-labelledby="h-cadre">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-cadre">Le cadre d’usage, avant tout le reste</h2></div></header>
         <ol class="decisions"><li class="decision">
@@ -163,7 +161,7 @@
         </li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Données</span><span class="annex__title">La résolution d’identité sur une fixture fictive</span></summary><div class="annex__body"><section class="chapter chapter--table" id="scoring" aria-labelledby="h-scoring">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">La résolution d’identité sur une fixture fictive</span></summary><div class="annex__body"><section class="chapter chapter--table" id="scoring" aria-labelledby="h-scoring">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-scoring">La résolution d’identité sur une fixture fictive</h2></div></header>
         <p class="chapter__lead"><span class="stamp stamp--flat" data-kind="fiction" title="Illustration ou calcul construit avec des données inventées (domaines réservés, personnes imaginaires)."><span class="stamp__mark" aria-hidden="true"></span>Données fictives</span> Ce n’est pas une capture de l’outil : c’est le résultat du calcul de score du moteur, exécuté hors ligne sur des données entièrement inventées (domaines réservés, personne imaginaire). Chaque raison est listée ; un score est un indice de tri, jamais une preuve d’identité.</p>
@@ -175,7 +173,7 @@
         <p class="table-note">Deux défauts relevés et non corrigés : les scores s’additionnent sans plafond (120 ci-dessus), et le critère « chronologie compatible » se déclenche aussi pour deux constats sans adresse qui ont la même date.</p>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Preuves</span><span class="annex__title">Ce que les preuves montrent</span></summary><div class="annex__body"><section class="chapter chapter--proofs" id="preuves" aria-labelledby="h-preuves">
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Ce que les preuves montrent</span></summary><div class="annex__body"><section class="chapter chapter--proofs" id="preuves" aria-labelledby="h-preuves">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-preuves">Ce que les preuves montrent</h2></div></header>
         <ul class="claims"><li class="claim"><div class="claim__level"></div><div><p>Le moteur passait ses 154 tests à froid, sans réseau, dans une copie isolée (13/10/2026).</p></div></li><li class="claim"><div class="claim__level"></div><div><p>Au rejeu du 17/12/2026 sur la branche actuelle, 433 des 437 tests passent ; 4 échecs restent à corriger.</p></div></li><li class="claim"><div class="claim__level"></div><div><p>Le durcissement des entrées est couvert par 29 tests de sécurité.</p></div></li><li class="claim"><div class="claim__level"></div><div><p>Les collecteurs publics sans clé fonctionnent contre de vraies sources.</p></div></li><li class="claim"><div class="claim__level"></div><div><p>L’outil a servi à une enquête réelle sur un domaine public (16/12/2026), aucune personne visée.</p></div></li><li class="claim"><div class="claim__level"><span class="level" data-level="unproven" title="Affirmation que je ne peux pas étayer aujourd&#39;hui.">Non prouvé</span></div><div><p>Les collecteurs à clé et les outils externes fonctionnent.</p></div></li></ul>

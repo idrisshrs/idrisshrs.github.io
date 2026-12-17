@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:07.400
+Page d'accueil du produit : Chatbot IAM, quatre agents, MidPoint et LDAP
+
+00:00:11.400 --> 00:00:17.400
+Connexion avec le compte administrateur du labo de test (mot de passe masqué)
+
+00:00:18.900 --> 00:00:22.900
+Tableau de bord : 11 rôles, MidPoint et LDAP indiqués « ok »
+
+00:00:28.400 --> 00:00:38.400
+« Liste les rôles » : le chat met plusieurs secondes à répondre
+
+00:00:44.400 --> 00:00:52.400
+Réponse : 11 rôles trouvés dans MidPoint, avec leur niveau de risque
+
+00:01:00.400 --> 00:01:10.400
+Création du rôle LAB_DEMO_ROLE demandée au chat : nouvelle attente
+
+00:01:18.400 --> 00:01:26.400
+Réponse « Exécuté » : le compteur de rôles passe de 11 à 12
+
+00:01:53.400 --> 00:01:57.400
+Nouvelle demande « Liste les rôles » : 12 rôles trouvés
+
+00:01:58.400 --> 00:02:05.800
+Recherche de LAB_DEMO dans la liste : le rôle créé y figure

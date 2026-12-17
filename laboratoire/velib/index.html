@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="fr" class="no-js" data-theme="dark" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vélib’ · Idriss Haroussi</title>
+<meta name="description" content="Relier les stations de vélo par un graphe de proximité et en visualiser l’arbre couvrant.">
+<meta name="robots" content="index,follow">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0c0c0e">
+<script>(function(){var d=document.documentElement;d.classList.remove('no-js');d.classList.add('js');var t='dark';try{t=localStorage.getItem('ih-theme')||'dark'}catch(e){}d.dataset.theme=t==='light'?'light':'dark';var m='auto';try{m=localStorage.getItem('ih-motion')||'auto'}catch(e){}var r=false;try{r=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}d.dataset.motion=(m==='off'||(m==='auto'&&r))?'off':'on';setTimeout(function(){if(!window.ihReady)d.classList.remove('js')},4000)})();</script>
+<link rel="canonical" href="https://idrisshrs.github.io/laboratoire/velib/">
+<link rel="alternate" hreflang="fr" href="https://idrisshrs.github.io/laboratoire/velib/"><link rel="alternate" hreflang="en" href="https://idrisshrs.github.io/en/lab/velib/"><link rel="alternate" hreflang="x-default" href="https://idrisshrs.github.io/laboratoire/velib/">
+<meta property="og:title" content="Vélib’ · Idriss Haroussi">
+<meta property="og:description" content="Relier les stations de vélo par un graphe de proximité et en visualiser l’arbre couvrant.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Idriss Haroussi">
+<meta property="og:url" content="https://idrisshrs.github.io/laboratoire/velib/">
+<meta property="og:image" content="https://idrisshrs.github.io/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Monogramme et nom Idriss Haroussi"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+
+
+</head>
+<body data-page="project" data-zoom-open="Agrandir" data-zoom-close="Fermer" data-zoom-prev="Image précédente" data-zoom-next="Image suivante" data-zoom-count="{i} sur {n}">
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <div class="site-header__bar">
+    <a class="wordmark" href="../../"><span class="wordmark__mark" aria-hidden="true">IH</span><span class="wordmark__name">Idriss Haroussi</span><span class="sr-only">, accueil</span></a>
+    
+    <nav class="site-nav" aria-label="Navigation principale">
+      <ul><li><a href="../../projets/" aria-current="page">Projets</a></li><li><a href="../../a-propos/">Parcours</a></li><li><a href="../../services/">Services</a></li><li><a href="../../contact/">Contact</a></li></ul>
+    </nav>
+    <div class="head-tools">
+      <a class="head-cv" href="../../cv/">CV</a>
+      <a class="lang-switch" href="../../en/lab/velib/" hreflang="en" lang="en" aria-label="EN : switch to English">EN</a>
+      <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Passer au thème clair" data-l-light="Passer au thème clair" data-l-dark="Passer au thème sombre"><svg class="icon icon--sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon icon--moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <details class="menu" data-menu>
+        <summary class="icon-btn" aria-label="Menu"><svg class="icon " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+        <div class="menu__panel">
+          <ul><li><a href="../../projets/" aria-current="page">Projets</a></li><li><a href="../../a-propos/">Parcours</a></li><li><a href="../../services/">Services</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../laboratoire/">Laboratoire</a></li><li><a href="../../formation/">Formation</a></li><li><a href="../../cv/">CV</a></li></ul>
+          <div class="menu__tools"><button type="button" class="chip-toggle" data-motion-toggle aria-pressed="true" data-l-on="Animations : activées" data-l-off="Animations : désactivées"><span class="chip-toggle__dot" aria-hidden="true"></span><span data-motion-label>Animations : activées</span></button></div>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="site-header__progress" aria-hidden="true"></div>
+</header>
+<main id="main" tabindex="-1">
+<article class="case2 case2--velib" data-layout="default">
+  <header class="case2__head"><div class="container">
+    <a class="back" href="../../projets/"><svg class="icon " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Tous les projets</a>
+    <p class="eyebrow">Algorithmique et carte</p>
+    <h1 data-scramble>Vélib’</h1>
+    <p class="case2__lead">Relier les stations de vélo par un graphe de proximité et en visualiser l’arbre couvrant.</p>
+    <dl class="case2__facts"><div><dt>Domaine</dt><dd>Algorithmique &amp; carte</dd></div><div><dt>Année</dt><dd>BUT 1</dd></div><div><dt>Cadre</dt><dd>SAÉ 2.02 · BUT 1, semestre 2</dd></div><div><dt>Technologies</dt><dd>Python · SciPy · Folium</dd></div></dl>
+    <p class="case2__actions">
+      
+      <a class="btn btn--solid" href="#demo">Voir la démonstration<svg class="icon icon--arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      
+    </p>
+  </div></header>
+  <div class="container"><figure class="case2__cover" style="view-transition-name:vt-velib;view-transition-class:vt-case">
+    <div class="case2__cover-media"><img src="../../studio-media/cover-velib.webp" alt="Vélib’" width="1600" height="1000" loading="eager" decoding="async" fetchpriority="high"></div>
+    
+  </figure></div>
+  <div class="container case2__layout">
+    <nav class="case2__toc" aria-label="Sur cette page"><ol>
+      <li><a href="#contexte">Le contexte</a></li><li><a href="#apport">Ce que j’ai fait</a></li><li><a href="#resultat">Le résultat</a></li>
+      <li><a href="#visuels">Écrans et démonstration</a></li>
+      <li><a href="#sources">Preuves et limites</a></li>
+    </ol></nav>
+    <div class="case2__body">
+      <section class="case2__sec" id="contexte" data-reveal><span class="case2__n" aria-hidden="true">01</span><h2 data-scramble>Le contexte</h2><p>Projet d’algorithmique de première année sur les données ouvertes des stations Vélib’.</p><p>Modéliser les distances et tester la triangulation puis un arbre couvrant minimal.</p></section><section class="case2__sec" id="apport" data-reveal><span class="case2__n" aria-hidden="true">02</span><h2 data-scramble>Ce que j’ai fait</h2><p>Projet réalisé pendant ma première année de BUT.</p></section><section class="case2__sec" id="resultat" data-reveal><span class="case2__n" aria-hidden="true">03</span><h2 data-scramble>Le résultat</h2><p>Appliqué aux 1 471 stations, l’algorithme de Jarník-Prim obtient le même poids total que SciPy, la bibliothèque de référence.</p></section>
+      <section class="case2__sec case2__sec--skills" data-reveal><h2>Ce que ce projet m’a fait travailler</h2><p>Structures de graphe, comparaison à une implémentation de référence et cartographie.</p></section>
+    </div>
+  </div>
+  
+  
+  <section class="block case2__media" id="visuels" aria-labelledby="visuels-title"><div class="container">
+    <header class="sec-head" data-reveal>
+  <div><h2 id="visuels-title" data-scramble>Écrans et démonstration</h2></div>
+  
+</header>
+    <ul class="gallery-grid"><li data-reveal><figure><img src="../../studio-media/velo-geo.webp" alt="Vélib’ : capture 1" width="1400" height="788" loading="lazy" decoding="async" data-zoom data-gallery="studio"><figcaption>Triangulation de Delaunay des stations Vélib’</figcaption></figure></li></ul>
+    
+    <figure class="film" id="demo" data-reveal><video controls playsinline preload="none" poster="../../studio-media/velo-tree.webp"><source src="../../studio-media/velo-demo.mp4" type="video/mp4"></video><figcaption>Arbre calculé par Jarník-Prim et visualisations cartographiques du rejeu.</figcaption></figure>
+  </div></section>
+  <div class="container case2__proof">
+    <details class="learned__proof" id="sources"><summary>Preuves, limites et sources</summary>
+      <p>Projet universitaire, classe de graphe et cartes.</p>
+      <p class="learned__sources">TRACE · EV-VL-005, EV-VL-006, EV-VL-007</p>
+      
+    </details>
+  </div>
+  <div class="container"><details class="annex-wrap" data-annex><summary>Annexe technique et traçabilité</summary><section class="case-facts" aria-label="Chiffres clés"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">1 471</span><span class="fact__label">stations dans le jeu de données du dépôt, converties en sommets d’un graphe</span><span class="fact__meta"><span class="level" data-level="verified" title="Relu ou observé directement, à la date indiquée.">Constaté</span></span></li><li class="fact"><span class="fact__value">1</span><span class="fact__label">algorithme d’arbre couvrant codé : Jarník–Prim. Le README annonce Kruskal, qui n’est pas dans le code</span><span class="fact__meta"><span class="level" data-level="verified" title="Relu ou observé directement, à la date indiquée.">Constaté</span></span></li><li class="fact"><span class="fact__value">8</span><span class="fact__label">tests unitaires réussis sur une branche de travail (novembre 2026), avec l’arbre couvrant sur les 1 471 stations. Le dépôt public relu le 16/10/2026 n’en avait aucun : son fichier « test » est un script d’exécution</span><span class="fact__meta"><span class="level" data-level="verified" title="Relu ou observé directement, à la date indiquée.">Constaté</span></span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
+      <div class="container chapter__grid">
+        <p class="eyebrow" id="h-probleme">Le problème</p>
+        <p class="statement">Comment décrire un réseau de plusieurs centaines de stations pour pouvoir raisonner dessus ? La SAÉ demande de modéliser les stations sous forme de graphe, puis d’étudier un raccordement qui minimise la distance totale en gardant le réseau connecté.</p>
+        <div class="chapter__aside"><p>Le jeu de données donne des coordonnées : il faut décider qui est voisin de qui. La triangulation de Delaunay répond : chaque station est reliée à ses voisines naturelles.</p></div>
+      </div>
+    </section><section class="chapter chapter--diagram" id="architecture" aria-labelledby="h-architecture">
+      <div class="container">
+        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">02</span><div><h2 class="chapter__title" id="h-architecture">De la liste de stations à la carte</h2></div></header>
+        <p class="chapter__lead"><span class="stamp stamp--flat" data-kind="diagram" title="Explication dessinée à partir de la lecture du code et de la documentation du projet. Ce n&#39;est pas une capture."><span class="stamp__mark" aria-hidden="true"></span>Schéma d’après le code</span> Schéma tracé d’après le code : une triangulation construit le graphe ; la classe de graphe porte les algorithmes ; le script produit un indice par station et la carte.</p>
+        <figure class="diagram diagram--paper" data-cols="4">
+    <div class="diagram__canvas"><svg class="diagram__h" viewBox="0 0 1000 297" role="img" aria-labelledby="dg-t-architecture-20-h-h dg-d-architecture-20-h-h" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><title id="dg-t-architecture-20-h-h">De la liste de stations à la carte</title><desc id="dg-d-architecture-20-h-h">Schéma tracé d&#39;après le code : une triangulation construit le graphe ; la classe de graphe porte les algorithmes ; le script produit un indice par station et la carte.</desc><defs><marker id="dg-arrow-architecture-20-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1.5 9 5 1 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path class="dg-edge" d="M212 148.5 C244 148.5 244 148.5 276 148.5" marker-end="url(#dg-arrow-architecture-20-h)"/><path class="dg-flow" d="M212 148.5 C244 148.5 244 148.5 276 148.5" aria-hidden="true"/><circle class="dg-port" cx="212" cy="148.5" r="3.4"/><circle class="dg-port" cx="276" cy="148.5" r="3.4"/><path class="dg-edge" d="M468 130.16666666666666 C500 130.16666666666666 500 93.5 532 93.5" marker-end="url(#dg-arrow-architecture-20-h)"/><path class="dg-flow" d="M468 130.16666666666666 C500 130.16666666666666 500 93.5 532 93.5" aria-hidden="true"/><circle class="dg-port" cx="468" cy="130.16666666666666" r="3.4"/><circle class="dg-port" cx="532" cy="93.5" r="3.4"/><path class="dg-edge" d="M468 166.83333333333331 C500 166.83333333333331 500 220.5 532 220.5" marker-end="url(#dg-arrow-architecture-20-h)"/><path class="dg-flow" d="M468 166.83333333333331 C500 166.83333333333331 500 220.5 532 220.5" aria-hidden="true"/><circle class="dg-port" cx="468" cy="166.83333333333331" r="3.4"/><circle class="dg-port" cx="532" cy="220.5" r="3.4"/><path class="dg-edge" d="M724 72.83333333333334 C756 72.83333333333334 756 83.5 788 83.5" marker-end="url(#dg-arrow-architecture-20-h)"/><path class="dg-flow" d="M724 72.83333333333334 C756 72.83333333333334 756 83.5 788 83.5" aria-hidden="true"/><circle class="dg-port" cx="724" cy="72.83333333333334" r="3.4"/><circle class="dg-port" cx="788" cy="83.5" r="3.4"/><path class="dg-edge" d="M724 114.16666666666667 C756 114.16666666666667 756 222 788 222" marker-end="url(#dg-arrow-architecture-20-h)"/><path class="dg-flow" d="M724 114.16666666666667 C756 114.16666666666667 756 222 788 222" aria-hidden="true"/><circle class="dg-port" cx="724" cy="114.16666666666667" r="3.4"/><circle class="dg-port" cx="788" cy="222" r="3.4"/><g class="dg-node dg-node--store"><rect class="dg-box" x="20" y="103.5" width="192" height="90" rx="10"/><line class="dg-store-line" x1="20" y1="112.5" x2="212" y2="112.5"/><text class="dg-label" x="34" y="132.5">Stations ouvertes</text><text class="dg-sub" x="34" y="155.5">JSON : coordonnées,</text><text class="dg-sub" x="34" y="172.5">capacité</text></g><g class="dg-node dg-node--component"><rect class="dg-box" x="276" y="93.5" width="192" height="110" rx="10"/><text class="dg-label" x="290" y="122.5">Triangulation de</text><text class="dg-label" x="290" y="142.5">Delaunay</text><text class="dg-sub" x="290" y="165.5">SciPy : un triangle</text><text class="dg-sub" x="290" y="182.5">donne trois arêtes</text></g><g class="dg-node dg-node--component"><rect class="dg-box" x="532" y="31.5" width="192" height="124" rx="10"/><text class="dg-label" x="546" y="60.5">Classe de graphe</text><text class="dg-sub" x="546" y="83.5">écrite à la main :</text><text class="dg-sub" x="546" y="100.5">sommets, arêtes, degré,</text><text class="dg-sub" x="546" y="117.5">matrice d’adjacence,</text><text class="dg-sub" x="546" y="134.5">parcours en profondeur</text></g><g class="dg-node dg-node--component"><rect class="dg-box" x="532" y="175.5" width="192" height="90" rx="10"/><text class="dg-label" x="546" y="204.5">Carte Folium</text><text class="dg-sub" x="546" y="227.5">triangulation tracée en</text><text class="dg-sub" x="546" y="244.5">rouge sur une carte HTML</text></g><g class="dg-node dg-node--unproven"><rect class="dg-box" x="788" y="20" width="192" height="127" rx="10"/><text class="dg-label" x="802" y="49">Arbre couvrant</text><text class="dg-label" x="802" y="69">minimal</text><text class="dg-sub" x="802" y="92">Jarník–Prim codé dans la</text><text class="dg-sub" x="802" y="109">classe, non appliqué par</text><text class="dg-sub" x="802" y="126">le script</text></g><g class="dg-node dg-node--component"><rect class="dg-box" x="788" y="167" width="192" height="110" rx="10"/><text class="dg-label" x="802" y="196">Indice de</text><text class="dg-label" x="802" y="216">répartition</text><text class="dg-sub" x="802" y="239">écart du degré à 6</text><text class="dg-sub" x="802" y="256">voisins, par station</text></g><g class="dg-badge" transform="translate(244 148.5)"><circle r="12.5"/><text y="4.7">1</text></g><g class="dg-badge" transform="translate(500 111.83333333333333)"><circle r="12.5"/><text y="4.7">2</text></g><g class="dg-badge" transform="translate(500 193.66666666666666)"><circle r="12.5"/><text y="4.7">3</text></g><g class="dg-badge" transform="translate(756 78.16666666666667)"><circle r="12.5"/><text y="4.7">4</text></g><g class="dg-badge" transform="translate(756 168.08333333333334)"><circle r="12.5"/><text y="4.7">5</text></g></svg><svg class="diagram__v" viewBox="0 0 352 642" role="img" aria-labelledby="dg-t-architecture-20-v-v dg-d-architecture-20-v-v" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><title id="dg-t-architecture-20-v-v">De la liste de stations à la carte</title><desc id="dg-d-architecture-20-v-v">Schéma tracé d&#39;après le code : une triangulation construit le graphe ; la classe de graphe porte les algorithmes ; le script produit un indice par station et la carte.</desc><defs><marker id="dg-arrow-architecture-20-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1.5 9 5 1 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path class="dg-edge" d="M176 85 C176 110 176 110 176 135" marker-end="url(#dg-arrow-architecture-20-v)"/><path class="dg-flow" d="M176 85 C176 110 176 110 176 135" aria-hidden="true"/><circle class="dg-port" cx="176" cy="85" r="3.4"/><circle class="dg-port" cx="176" cy="135" r="3.4"/><path class="dg-edge" d="M126 208 C126 233 90 233 90 258" marker-end="url(#dg-arrow-architecture-20-v)"/><path class="dg-flow" d="M126 208 C126 233 90 233 90 258" aria-hidden="true"/><circle class="dg-port" cx="126" cy="208" r="3.4"/><circle class="dg-port" cx="90" cy="258" r="3.4"/><path class="dg-edge" d="M226 208 C226 250.75 262 250.75 262 293.5" marker-end="url(#dg-arrow-architecture-20-v)"/><path class="dg-flow" d="M226 208 C226 250.75 262 250.75 262 293.5" aria-hidden="true"/><circle class="dg-port" cx="226" cy="208" r="3.4"/><circle class="dg-port" cx="262" cy="293.5" r="3.4"/><path class="dg-edge" d="M64 436 C64 461 90 461 90 486" marker-end="url(#dg-arrow-architecture-20-v)"/><path class="dg-flow" d="M64 436 C64 461 90 461 90 486" aria-hidden="true"/><circle class="dg-port" cx="64" cy="436" r="3.4"/><circle class="dg-port" cx="90" cy="486" r="3.4"/><path class="dg-edge" d="M116 436 C116 465.25 262 465.25 262 494.5" marker-end="url(#dg-arrow-architecture-20-v)"/><path class="dg-flow" d="M116 436 C116 465.25 262 465.25 262 494.5" aria-hidden="true"/><circle class="dg-port" cx="116" cy="436" r="3.4"/><circle class="dg-port" cx="262" cy="494.5" r="3.4"/><g class="dg-node dg-node--store"><rect class="dg-box" x="26" y="12" width="300" height="73" rx="10"/><line class="dg-store-line" x1="26" y1="21" x2="326" y2="21"/><text class="dg-label" x="40" y="41">Stations ouvertes</text><text class="dg-sub" x="40" y="64">JSON : coordonnées, capacité</text></g><g class="dg-node dg-node--component"><rect class="dg-box" x="26" y="135" width="300" height="73" rx="10"/><text class="dg-label" x="40" y="164">Triangulation de Delaunay</text><text class="dg-sub" x="40" y="187">SciPy : un triangle donne trois arêtes</text></g><g class="dg-node dg-node--component"><rect class="dg-box" x="12" y="258" width="156" height="178" rx="10"/><text class="dg-label" x="26" y="287">Classe de</text><text class="dg-label" x="26" y="307">graphe</text><text class="dg-sub" x="26" y="330">écrite à la main :</text><text class="dg-sub" x="26" y="347">sommets, arêtes,</text><text class="dg-sub" x="26" y="364">degré, matrice</text><text class="dg-sub" x="26" y="381">d’adjacence,</text><text class="dg-sub" x="26" y="398">parcours en</text><text class="dg-sub" x="26" y="415">profondeur</text></g><g class="dg-node dg-node--component"><rect class="dg-box" x="184" y="293.5" width="156" height="107" rx="10"/><text class="dg-label" x="198" y="322.5">Carte Folium</text><text class="dg-sub" x="198" y="345.5">triangulation</text><text class="dg-sub" x="198" y="362.5">tracée en rouge sur</text><text class="dg-sub" x="198" y="379.5">une carte HTML</text></g><g class="dg-node dg-node--unproven"><rect class="dg-box" x="12" y="486" width="156" height="144" rx="10"/><text class="dg-label" x="26" y="515">Arbre couvrant</text><text class="dg-label" x="26" y="535">minimal</text><text class="dg-sub" x="26" y="558">Jarník–Prim codé</text><text class="dg-sub" x="26" y="575">dans la classe, non</text><text class="dg-sub" x="26" y="592">appliqué par le</text><text class="dg-sub" x="26" y="609">script</text></g><g class="dg-node dg-node--component"><rect class="dg-box" x="184" y="494.5" width="156" height="127" rx="10"/><text class="dg-label" x="198" y="523.5">Indice de</text><text class="dg-label" x="198" y="543.5">répartition</text><text class="dg-sub" x="198" y="566.5">écart du degré à 6</text><text class="dg-sub" x="198" y="583.5">voisins, par</text><text class="dg-sub" x="198" y="600.5">station</text></g><g class="dg-badge" transform="translate(176 110)"><circle r="12.5"/><text y="4.7">1</text></g><g class="dg-badge" transform="translate(108 233)"><circle r="12.5"/><text y="4.7">2</text></g><g class="dg-badge" transform="translate(244 250.75)"><circle r="12.5"/><text y="4.7">3</text></g><g class="dg-badge" transform="translate(77 461)"><circle r="12.5"/><text y="4.7">4</text></g><g class="dg-badge" transform="translate(189 465.25)"><circle r="12.5"/><text y="4.7">5</text></g></svg></div>
+    <ul class="diagram__legend" aria-label="Légende du schéma"><li><svg class="dg-swatch dg-node dg-node--component" viewBox="0 0 28 18" width="28" height="18" aria-hidden="true" focusable="false"><rect class="dg-box" x="1" y="2" width="26" height="14" rx="4"/></svg><span>Composant</span></li><li><svg class="dg-swatch dg-node dg-node--store" viewBox="0 0 28 18" width="28" height="18" aria-hidden="true" focusable="false"><rect class="dg-box" x="1" y="2" width="26" height="14" rx="3"/><line class="dg-store-line" x1="1" y1="6" x2="27" y2="6"/></svg><span>Données</span></li><li><svg class="dg-swatch dg-node dg-node--unproven" viewBox="0 0 28 18" width="28" height="18" aria-hidden="true" focusable="false"><rect class="dg-box" x="1" y="2" width="26" height="14" rx="4"/></svg><span>Non démontré</span></li></ul>
+    <details class="diagram__fold"><summary>Lecture pas à pas du schéma</summary><ol class="diagram__steps" aria-label="Lecture pas à pas du schéma"><li><span class="diagram__n" aria-hidden="true">1</span><span><b>Stations ouvertes</b> → <b>Triangulation de Delaunay</b> · Les coordonnées de chaque station deviennent des points.</span></li><li><span class="diagram__n" aria-hidden="true">2</span><span><b>Triangulation de Delaunay</b> → <b>Classe de graphe</b> · Chaque triangle ajoute ses trois arêtes, de poids 1.</span></li><li><span class="diagram__n" aria-hidden="true">3</span><span><b>Triangulation de Delaunay</b> → <b>Carte Folium</b> · La carte trace directement les triangles.</span></li><li><span class="diagram__n" aria-hidden="true">4</span><span><b>Classe de graphe</b> → <b>Arbre couvrant minimal</b> · L’algorithme existe dans la classe ; le script ne l’appelle pas.</span></li><li><span class="diagram__n" aria-hidden="true">5</span><span><b>Classe de graphe</b> → <b>Indice de répartition</b> · Le degré de chaque sommet alimente l’indice.</span></li></ol></details>
+  </figure>
+        <p class="chapter__src"><span class="level" data-level="documented" title="Écrit dans le projet ; non rejoué pour ce site.">Documenté</span> <span class="evidence">Dépôt public (code, README, jeu de données de 1 471 stations, historique) relu le 16/10/2026 ; rien exécuté.</span></p>
+      </div>
+    </section><section class="chapter chapter--gallery" id="galerie" aria-labelledby="h-galerie">
+      <div class="container">
+        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">03</span><div><h2 class="chapter__title" id="h-galerie">L’arbre couvrant minimal sur les 1 471 stations</h2></div></header>
+        <p class="chapter__lead chapter__lead--wide" data-gallery-intro="full">Une vidéo et deux captures des cartes produites par le code du projet sur le jeu de données du dépôt (open data Vélib&#39; figé) : l’arbre couvrant minimal relie les 1 471 stations pour 482,7 km au total, à vol d’oiseau, puis la triangulation de Delaunay des mêmes stations. La carte de l’arbre vient d’un script de démonstration ajouté après coup, qui appelle la méthode Jarník–Prim d’origine ; le reste de cette page décrit le dépôt public relu auparavant, sans cet ajout. Aucune donnée en temps réel. Travail universitaire dont l’effectif reste à confirmer : ni ces pièces ni ce texte ne le présentent comme un projet personnel.</p>
+        <div class="gal gal--video" data-count="1"><figure class="gfig gfig--video" data-media-kind="video">
+    <div class="gfig__slates"><span class="gfig__meta" data-lb-meta><span class="stamp stamp--flat" data-kind="real" title="Enregistrement ou capture d&#39;une exécution réelle du code d&#39;un projet (tests, scripts ou application relancée) sur des données réelles et publiques : jeu de données figé dans le dépôt, documents publics ou copie locale d&#39;une base."><span class="stamp__mark" aria-hidden="true"></span>Exécution réelle · données réelles</span> <span class="gfig__date">19 novembre 2026</span> <span class="level" data-level="verified" title="Relu ou observé directement, à la date indiquée.">Constaté</span></span></div>
+    <div class="vid" style="--ar:1280/720">
+    <video class="vid__el" controls preload="none" playsinline width="1280" height="720" poster="../../media/VEL-P-desktop-poster.webp" aria-label="Enregistrement de 39,9 secondes, sans son, de cartes produites par le code du projet Vélib&#39; : l&#39;arbre couvrant minimal relie les 1 471 stations de Paris et de la proche banlieue, zoom sur le centre de Paris, puis triangulation de Delaunay des mêmes stations." style="background-color:#d3cdc3">
+      <source src="../../media/VEL-P-desktop.mp4" type="video/mp4"><source src="../../media/VEL-P-desktop.webm" type="video/webm">
+      <track kind="captions" src="../../media/VEL-P-desktop.vtt" srclang="fr" label="Français">
+      <p>Votre navigateur ne lit pas cette vidéo. Fichier : <a href="../../media/VEL-P-desktop.mp4">MP4</a> · <a href="../../media/VEL-P-desktop.webm">WEBM</a></p>
+    </video>
+    <p class="vid__facts">Durée 39,9 s · sans bande son · indications en français (piste de sous-titres)</p>
+    <details class="vid__tr"><summary>Lire la transcription</summary><ol><li>Réseau Vélib&#39; : 1 471 stations, arbre couvrant minimal calculé par le projet</li><li>Chaque segment relie deux stations voisines : 482,7 km au total</li><li>Triangulation de Delaunay des mêmes stations</li></ol></details>
+  </div>
+    <figcaption class="gfig__cap">
+      <span class="gfig__text" data-lb-cap>Arbre couvrant minimal calculé par le projet sur les 1 471 stations (open data figé) : 482,7 km au total, puis triangulation de Delaunay.</span><details class="proof"><summary>Fiche de preuve</summary><dl><div><dt>Nature</dt><dd><b>Exécution réelle · données réelles</b> Que ce code s’exécute sur ces données à la date indiquée, et ce qu’il produit. <span class="proof__no">Ne prouve pas : Une part individuelle dans un projet d’équipe, un fonctionnement sur d’autres données ni une qualité mesurée au-delà des chiffres affichés.</span></dd></div><div><dt>Source</dt><dd>Cartes produites par le code du projet Vélib&#39; sur les 1 471 stations du jeu de données du dépôt (open data figé) : arbre couvrant minimal de 482,7 km au total, issu d’un script de démonstration ajouté après coup qui appelle la méthode Jarník–Prim d’origine, puis triangulation de Delaunay du script d’origine. Parcours enregistré dans le navigateur, sans son.</dd></div><div><dt>Date de capture</dt><dd>19 novembre 2026</dd></div><div><dt>Commit source</dt><dd><code>de092fae</code></dd></div><div><dt>Niveau de preuve</dt><dd><span class="level" data-level="verified" title="Relu ou observé directement, à la date indiquée.">Constaté</span></dd></div><div><dt>Droit de publication</dt><dd>Approuvé</dd></div><div><dt>Note</dt><dd>Parcours enregistré dans le navigateur en 1920 par 1080, réduit à 1280 par 720 pour le web, sans son ; indications brèves en piste de sous-titres optionnelle, rien d’incrusté. Une attente de chargement de la seconde carte est coupée. Cartes HTML produites par le code du projet sur le jeu de données du dépôt (open data Vélib&#39; figé) : la carte de l’arbre vient d’un script de démonstration ajouté après coup qui appelle la méthode Jarník–Prim d’origine, la triangulation vient du script d’origine. Distances à vol d’oiseau, aucune donnée en temps réel. Travail universitaire dont l’effectif reste à confirmer.</dd></div></dl></details>
+    </figcaption>
+  </figure></div><div class="gal gal--shot" data-count="2"><figure class="gfig gfig--shot" data-media-kind="screenshot">
+    <div class="gfig__slates"><span class="gfig__meta" data-lb-meta><span class="stamp stamp--flat" data-kind="real" title="Enregistrement ou capture d&#39;une exécution réelle du code d&#39;un projet (tests, scripts ou application relancée) sur des données réelles et publiques : jeu de données figé dans le dépôt, documents publics ou copie locale d&#39;une base."><span class="stamp__mark" aria-hidden="true"></span>Exécution réelle · données réelles</span> <span class="gfig__date">19 novembre 2026</span> <span class="level" data-level="verified" title="Relu ou observé directement, à la date indiquée.">Constaté</span></span></div>
+    <img class="gfig__img" src="../../media/VEL-P-S-01-1400.webp" srcset="../../media/VEL-P-S-01-640.webp 640w, ../../media/VEL-P-S-01-1000.webp 1000w, ../../media/VEL-P-S-01-1400.webp 1400w" sizes="(min-width: 900px) 440px, 94vw" width="1400" height="788" alt="Carte OpenStreetMap du centre de Paris : les segments rouges de l&#39;arbre couvrant minimal relient les stations Vélib&#39; voisines, de part et d&#39;autre de la Seine." loading="lazy" decoding="async" data-media="VEL-P-S-01" data-zoom data-gallery="galerie" style="background-color:#d4ccc1;">
+    <figcaption class="gfig__cap">
+      <details class="proof"><summary>Légende et fiche de preuve</summary><p class="gfig__text" data-lb-cap>Zoom sur le centre de Paris : chaque segment rouge de l’arbre relie deux stations voisines.</p><dl><div><dt>Nature</dt><dd><b>Exécution réelle · données réelles</b> Que ce code s’exécute sur ces données à la date indiquée, et ce qu’il produit. <span class="proof__no">Ne prouve pas : Une part individuelle dans un projet d’équipe, un fonctionnement sur d’autres données ni une qualité mesurée au-delà des chiffres affichés.</span></dd></div><div><dt>Source</dt><dd>Cartes produites par le code du projet Vélib&#39; sur les 1 471 stations du jeu de données du dépôt (open data figé) : arbre couvrant minimal de 482,7 km au total, issu d’un script de démonstration ajouté après coup qui appelle la méthode Jarník–Prim d’origine, puis triangulation de Delaunay du script d’origine. Parcours enregistré dans le navigateur, sans son.</dd></div><div><dt>Date de capture</dt><dd>19 novembre 2026</dd></div><div><dt>Commit source</dt><dd><code>de092fae</code></dd></div><div><dt>Niveau de preuve</dt><dd><span class="level" data-level="verified" title="Relu ou observé directement, à la date indiquée.">Constaté</span></dd></div><div><dt>Droit de publication</dt><dd>Approuvé</dd></div><div><dt>Note</dt><dd>Capture d’écran en 1920 par 1080. Cartes HTML produites par le code du projet sur le jeu de données du dépôt (open data Vélib&#39; figé) : la carte de l’arbre vient d’un script de démonstration ajouté après coup qui appelle la méthode Jarník–Prim d’origine, la triangulation vient du script d’origine. Distances à vol d’oiseau, aucune donnée en temps réel. Travail universitaire dont l’effectif reste à confirmer.</dd></div></dl></details>
+    </figcaption>
+  </figure><figure class="gfig gfig--shot" data-media-kind="screenshot">
+    <div class="gfig__slates"><span class="gfig__meta" data-lb-meta><span class="stamp stamp--flat" data-kind="real" title="Enregistrement ou capture d&#39;une exécution réelle du code d&#39;un projet (tests, scripts ou application relancée) sur des données réelles et publiques : jeu de données figé dans le dépôt, documents publics ou copie locale d&#39;une base."><span class="stamp__mark" aria-hidden="true"></span>Exécution réelle · données réelles</span> <span class="gfig__date">19 novembre 2026</span> <span class="level" data-level="verified" title="Relu ou observé directement, à la date indiquée.">Constaté</span></span></div>
+    <img class="gfig__img" src="../../media/VEL-P-S-02-1400.webp" srcset="../../media/VEL-P-S-02-640.webp 640w, ../../media/VEL-P-S-02-1000.webp 1000w, ../../media/VEL-P-S-02-1400.webp 1400w" sizes="(min-width: 900px) 440px, 94vw" width="1400" height="788" alt="Carte du centre de Paris : les marqueurs bleus des stations Vélib&#39; sont reliés par les triangles rouges de la triangulation de Delaunay." loading="lazy" decoding="async" data-media="VEL-P-S-02" data-zoom data-gallery="galerie" style="background-color:#cabfbb;">
+    <figcaption class="gfig__cap">
+      <details class="proof"><summary>Légende et fiche de preuve</summary><p class="gfig__text" data-lb-cap>Triangulation de Delaunay des mêmes stations, produite par le script d’origine du projet.</p><dl><div><dt>Nature</dt><dd><b>Exécution réelle · données réelles</b> Que ce code s’exécute sur ces données à la date indiquée, et ce qu’il produit. <span class="proof__no">Ne prouve pas : Une part individuelle dans un projet d’équipe, un fonctionnement sur d’autres données ni une qualité mesurée au-delà des chiffres affichés.</span></dd></div><div><dt>Source</dt><dd>Cartes produites par le code du projet Vélib&#39; sur les 1 471 stations du jeu de données du dépôt (open data figé) : arbre couvrant minimal de 482,7 km au total, issu d’un script de démonstration ajouté après coup qui appelle la méthode Jarník–Prim d’origine, puis triangulation de Delaunay du script d’origine. Parcours enregistré dans le navigateur, sans son.</dd></div><div><dt>Date de capture</dt><dd>19 novembre 2026</dd></div><div><dt>Commit source</dt><dd><code>de092fae</code></dd></div><div><dt>Niveau de preuve</dt><dd><span class="level" data-level="verified" title="Relu ou observé directement, à la date indiquée.">Constaté</span></dd></div><div><dt>Droit de publication</dt><dd>Approuvé</dd></div><div><dt>Note</dt><dd>Capture d’écran en 1920 par 1080. Cartes HTML produites par le code du projet sur le jeu de données du dépôt (open data Vélib&#39; figé) : la carte de l’arbre vient d’un script de démonstration ajouté après coup qui appelle la méthode Jarník–Prim d’origine, la triangulation vient du script d’origine. Distances à vol d’oiseau, aucune donnée en temps réel. Travail universitaire dont l’effectif reste à confirmer.</dd></div></dl></details>
+    </figcaption>
+  </figure></div>
+        <p class="chapter__src"><span class="level" data-level="verified" title="Relu ou observé directement, à la date indiquée.">Constaté</span> <span class="evidence">Cartes produites par le code du projet Vélib&#39; sur les 1 471 stations du jeu de données du dépôt (open data figé) : arbre couvrant minimal de 482,7 km au total, issu d’un script de démonstration ajouté après coup qui appelle la méthode Jarník–Prim d’origine, puis triangulation de Delaunay du script d’origine. Parcours enregistré dans le navigateur, sans son.</span></p>
+      </div>
+    </section>
+<section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
+    <div class="container">
+      <header class="chapter__head"><span class="chapter__n" aria-hidden="true">!</span><div><h2 class="chapter__title" id="h-limites">Ce qui n’est pas prouvé</h2></div></header>
+      <div class="limits">
+        <div class="limits__panel limits__panel--un"><ul><li>Le README annonce l’algorithme de Kruskal ; le code implémente Jarník–Prim. Dans le dépôt public, le script de la carte ne l’utilise pas : le « raccordement minimal » du sujet n’y est pas calculé sur les stations. Depuis novembre 2026, un script de démonstration ajouté sur une branche de travail l’applique aux 1 471 stations (1 470 arêtes, 482,682 km) ; le dépôt public reste tel que décrit ici.</li><li>L’indice de répartition est une formule heuristique, où seul le degré compte dans la version rendue ; elle n’est pas validée.</li></ul></div>
+      </div>
+      <details class="more"><summary>Toutes les limites (5) et ce que je ne revendique pas</summary>
+        <div class="more__body limits">
+          <div class="limits__panel limits__panel--un"><ul><li>Les performances de l’implémentation sur 1 471 sommets n’ont pas été mesurées.</li><li>Le script lit le jeu de données par un chemin local codé en dur : il n’est pas rejouable tel quel.</li><li>Données figées à une date que le dépôt n’indique pas.</li></ul></div>
+          <div class="limits__panel limits__panel--no"><h3>Ce que je ne revendique pas</h3><ul><li>Un système exploité par Vélib&#39; ou la Ville de Paris, ni une optimisation réelle d’un réseau.</li><li>Une implémentation de Kruskal.</li><li>Une compétence en recherche opérationnelle : c’est un exercice de structures de données de BUT 1.</li></ul></div>
+        </div></details>
+    </div>
+  </section>
+<section class="annexes" id="annexes" aria-labelledby="annexes-title">
+  <div class="container">
+    <p class="eyebrow">Annexes</p>
+    <h2 class="annexes__title" id="annexes-title">Pour aller plus loin.</h2>
+    <p class="annexes__lead">Décisions, preuves, schémas détaillés et essais : chaque annexe se déplie, rien n’est retiré.</p>
+    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__kind">Décisions</span><span class="annex__title">Ce que le code montre</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
+      <div class="container">
+        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-decisions">Ce que le code montre</h2></div></header>
+        <ol class="decisions"><li class="decision">
+          <span class="decision__n" aria-hidden="true">1</span>
+          <div class="decision__body">
+            <h3>Les structures sont écrites à la main.</h3>
+            <p>Une pile, un graphe en liste d’adjacence, un parcours en profondeur itératif, une matrice d’adjacence et l’arbre couvrant de Jarník–Prim : aucune bibliothèque de graphes. L’exercice porte sur les structures, pas sur l’outil.</p>
+            
+          </div>
+          <div class="decision__aside" role="group" aria-label="Niveau de preuve"><span class="decision__aside-label">Niveau de preuve</span><p class="decision__src"><span class="level" data-level="verified" title="Relu ou observé directement, à la date indiquée.">Constaté</span> <span class="evidence">Dépôt public (code, README, jeu de données de 1 471 stations, historique) relu le 16/10/2026 ; rien exécuté.</span></p></div>
+          
+        </li><li class="decision">
+          <span class="decision__n" aria-hidden="true">2</span>
+          <div class="decision__body">
+            <h3>Delaunay donne un graphe de proximité.</h3>
+            <p>Dans une triangulation, chaque point a en moyenne environ six voisins ; l’indice de répartition mesure l’écart de chaque station à ce degré. Le commentaire du code note ce degré moyen ; je ne l’ai pas recalculé.</p>
+            
+          </div>
+          <div class="decision__aside" role="group" aria-label="Niveau de preuve"><span class="decision__aside-label">Niveau de preuve</span><p class="decision__src"><span class="level" data-level="documented" title="Écrit dans le projet ; non rejoué pour ce site.">Documenté</span> <span class="evidence">Dépôt public (code, README, jeu de données de 1 471 stations, historique) relu le 16/10/2026 ; rien exécuté.</span></p></div>
+          
+        </li></ol>
+        
+        
+      </div>
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Capacités</span><span class="annex__title">Ce qui existe, ce qui est démontré</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
+      <div class="container">
+        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-capacites">Ce qui existe, ce qui est démontré</h2></div></header>
+        
+        <div class="caps-wrap"><table class="caps">
+    <caption class="sr-only">Ce qui existe, ce qui est démontré</caption>
+    <thead><tr><th scope="col">Capacité</th><th scope="col">État</th><th scope="col">Précision</th></tr></thead>
+    <tbody><tr data-state="code">
+      <th scope="row">Graphe : sommets, arêtes pondérées, voisins, degré, matrice d’adjacence</th>
+      <td><span class="state" data-state="code" title="Le code existe et a été lu ; son bon fonctionnement n&#39;est pas établi par ce site."><i aria-hidden="true"></i>Code présent</span></td>
+      <td><sup class="fn" aria-label="Sources 1">[1]</sup></td>
+    </tr><tr data-state="code">
+      <th scope="row">Parcours en profondeur avec une pile</th>
+      <td><span class="state" data-state="code" title="Le code existe et a été lu ; son bon fonctionnement n&#39;est pas établi par ce site."><i aria-hidden="true"></i>Code présent</span></td>
+      <td><sup class="fn" aria-label="Sources 1">[1]</sup></td>
+    </tr><tr data-state="code">
+      <th scope="row">Arbre couvrant de poids minimal (Jarník–Prim)</th>
+      <td><span class="state" data-state="code" title="Le code existe et a été lu ; son bon fonctionnement n&#39;est pas établi par ce site."><i aria-hidden="true"></i>Code présent</span></td>
+      <td><span class="caps__note">Appliqué depuis novembre 2026 aux 1 471 stations par un script de démonstration ajouté sur une branche de travail : 1 470 arêtes, 482,682 km, identique à SciPy. Dans le dépôt public relu le 16/10/2026, il n’était essayé que sur un petit exemple en commentaire, jamais sur les stations.</span><sup class="fn" aria-label="Sources 1, 2">[1, 2]</sup></td>
+    </tr><tr data-state="demonstrated">
+      <th scope="row">Triangulation de Delaunay et carte des stations</th>
+      <td><span class="state" data-state="demonstrated" title="Un test, une exécution ou un résultat daté l&#39;établit, dans les limites écrites à côté."><i aria-hidden="true"></i>Démontré</span></td>
+      <td><span class="caps__note">Une carte HTML générée est présente dans le dépôt.</span><sup class="fn" aria-label="Sources 1">[1]</sup></td>
+    </tr><tr data-state="demonstrated">
+      <th scope="row">Exécution réelle sur une branche de travail (novembre 2026) : tests et Jarník–Prim sur les 1 471 stations</th>
+      <td><span class="state" data-state="demonstrated" title="Un test, une exécution ou un résultat daté l&#39;établit, dans les limites écrites à côté."><i aria-hidden="true"></i>Démontré</span></td>
+      <td><span class="caps__note">8 tests réussis ; arbre de 1 470 arêtes pour 482,682 km, identique à SciPy à 1,71e-13 km près. Distances à vol d’oiseau. Le dépôt public ne contient pas ces ajouts.</span><sup class="fn" aria-label="Sources 2">[2]</sup></td>
+    </tr><tr data-state="absent">
+      <th scope="row">Algorithme de Kruskal</th>
+      <td><span class="state" data-state="absent" title="N&#39;existe pas dans ce projet."><i aria-hidden="true"></i>Absent</span></td>
+      <td><span class="caps__note">Annoncé par le README, absent du code.</span></td>
+    </tr><tr data-state="demonstrated">
+      <th scope="row">Tests automatisés</th>
+      <td><span class="state" data-state="demonstrated" title="Un test, une exécution ou un résultat daté l&#39;établit, dans les limites écrites à côté."><i aria-hidden="true"></i>Démontré</span></td>
+      <td><span class="caps__note">8 tests unitaires réussis sur une branche de travail (novembre 2026). Le dépôt public relu le 16/10/2026 n’en contient pas.</span><sup class="fn" aria-label="Sources 2">[2]</sup></td>
+    </tr></tbody>
+  </table></div>
+  <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> Dépôt public (code, README, jeu de données de 1 471 stations, historique) relu le 16/10/2026 ; rien exécuté.</li><li><span class="fn-list__n">[2]</span> Exécution du 19/11/2026 du projet Vélib&#39; sur une branche de travail locale (mission/consolidation-2026-11-17, commit de092fa) où des tests et un script de démonstration ont été ajoutés les 17 et 18/11/2026 : 8 tests réussis, Jarník–Prim sur les 1 471 stations du jeu de données du dépôt (1 470 arêtes, 482,682 km), écart à SciPy de 1,71e-13 km, cartes de l’arbre et de la triangulation.</li></ol>
+        
+      </div>
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Équipe</span><span class="annex__title">Ma part, et ce que je ne peux pas établir</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
+      <div class="container">
+        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-contribution">Ma part, et ce que je ne peux pas établir</h2></div></header>
+        <div class="team">
+    <p class="team__context">Le dépôt public est sous mon compte (4 commits). Il ne dit pas si la SAÉ était individuelle ou en équipe.</p>
+    <div class="team__cols">
+      <section class="team__col team__col--yes" aria-labelledby="tm-y-contribution"><h3 id="tm-y-contribution">Ce que je peux établir</h3><ul><li>Le dépôt public est le mien ; en août 2026 j’en ai précisé le périmètre dans le README (travail académique, pas un système exploité par Vélib&#39; ou la Ville de Paris).</li></ul></section>
+      <section class="team__col team__col--no" aria-labelledby="tm-n-contribution"><h3 id="tm-n-contribution">Ce que je ne peux pas établir</h3><ul><li>L’effectif du projet et la répartition du travail ne sont pas établis par le dépôt.</li></ul></section>
+    </div>
+    
+    <p class="chapter__src"><span class="level" data-level="verified" title="Relu ou observé directement, à la date indiquée.">Constaté</span> <span class="evidence">Dépôt public (code, README, jeu de données de 1 471 stations, historique) relu le 16/10/2026 ; rien exécuté.</span></p>
+  </div>
+      </div>
+    </section></div></details></div>
+  </div>
+</section></details></div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__id">
+      <p class="site-footer__name">Idriss Haroussi</p>
+      <p class="site-footer__line">Développeur logiciel | Backend, IA appliquée et automatisation</p>
+      <p class="site-footer__mail"><a href="mailto:idriss.haroussi.pro@gmail.com">Me contacter par e-mail</a></p>
+      <ul class="site-footer__social"><li><a href="https://github.com/idrisshrs" rel="me noopener">GitHub <svg class="icon icon--out" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li><li><a href="https://www.linkedin.com/in/idriss-haroussi/" rel="me noopener">LinkedIn <svg class="icon icon--out" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li></ul>
+    </div>
+    <nav aria-label="Pied de page"><ul class="site-footer__nav">
+      <li><a href="../../projets/">Projets</a></li><li><a href="../../a-propos/">Parcours</a></li><li><a href="../../services/">Services</a></li><li><a href="../../laboratoire/">Laboratoire</a></li><li><a href="../../formation/">Formation</a></li><li><a href="../../cv/">CV</a></li><li><a href="../../contact/">Contact</a></li>
+      <li><a href="#sources">Lire les preuves de la fiche</a></li>
+    </ul></nav>
+    <div class="site-footer__tools"><button type="button" class="chip-toggle" data-motion-toggle aria-pressed="true" data-l-on="Animations : activées" data-l-off="Animations : désactivées"><span class="chip-toggle__dot" aria-hidden="true"></span><span data-motion-label>Animations : activées</span></button></div>
+  </div>
+  <div class="container"></div>
+</footer>
+
+<script src="../../assets/site.js" defer></script>
+
+
+</body>
+</html>

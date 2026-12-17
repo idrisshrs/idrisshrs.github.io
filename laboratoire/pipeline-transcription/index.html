@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fr" class="no-js" data-theme="dark" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pipeline de transcription vidéo · Idriss Haroussi</title>
+<meta name="description" content="Un enchaînement de cinq scripts Python : transcription de 782 vidéos avec Faster-Whisper sur GPU, assemblage d&#39;un corpus brut, découpage en quinze lots,…">
+<meta name="robots" content="index,follow">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0c0c0e">
+<script>(function(){var d=document.documentElement;d.classList.remove('no-js');d.classList.add('js');var t='dark';try{t=localStorage.getItem('ih-theme')||'dark'}catch(e){}d.dataset.theme=t==='light'?'light':'dark';var m='auto';try{m=localStorage.getItem('ih-motion')||'auto'}catch(e){}var r=false;try{r=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}d.dataset.motion=(m==='off'||(m==='auto'&&r))?'off':'on';setTimeout(function(){if(!window.ihReady)d.classList.remove('js')},4000)})();</script>
+<link rel="canonical" href="https://idrisshrs.github.io/laboratoire/pipeline-transcription/">
+<link rel="alternate" hreflang="fr" href="https://idrisshrs.github.io/laboratoire/pipeline-transcription/"><link rel="alternate" hreflang="en" href="https://idrisshrs.github.io/en/lab/pipeline-transcription/"><link rel="alternate" hreflang="x-default" href="https://idrisshrs.github.io/laboratoire/pipeline-transcription/">
+<meta property="og:title" content="Pipeline de transcription vidéo · Idriss Haroussi">
+<meta property="og:description" content="Un enchaînement de cinq scripts Python : transcription de 782 vidéos avec Faster-Whisper sur GPU, assemblage d&#39;un corpus brut, découpage en quinze lots,…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Idriss Haroussi">
+<meta property="og:url" content="https://idrisshrs.github.io/laboratoire/pipeline-transcription/">
+<meta property="og:image" content="https://idrisshrs.github.io/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Monogramme et nom Idriss Haroussi"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+
+
+</head>
+<body data-page="lab-entry" class="tone-paper" data-zoom-open="Agrandir" data-zoom-close="Fermer" data-zoom-prev="Image précédente" data-zoom-next="Image suivante" data-zoom-count="{i} sur {n}">
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <div class="site-header__bar">
+    <a class="wordmark" href="../../"><span class="wordmark__mark" aria-hidden="true">IH</span><span class="wordmark__name">Idriss Haroussi</span><span class="sr-only">, accueil</span></a>
+    
+    <nav class="site-nav" aria-label="Navigation principale">
+      <ul><li><a href="../../projets/" aria-current="page">Projets</a></li><li><a href="../../a-propos/">Parcours</a></li><li><a href="../../services/">Services</a></li><li><a href="../../contact/">Contact</a></li></ul>
+    </nav>
+    <div class="head-tools">
+      <a class="head-cv" href="../../cv/">CV</a>
+      <a class="lang-switch" href="../../en/lab/pipeline-transcription/" hreflang="en" lang="en" aria-label="EN : switch to English">EN</a>
+      <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Passer au thème clair" data-l-light="Passer au thème clair" data-l-dark="Passer au thème sombre"><svg class="icon icon--sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon icon--moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <details class="menu" data-menu>
+        <summary class="icon-btn" aria-label="Menu"><svg class="icon " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+        <div class="menu__panel">
+          <ul><li><a href="../../projets/" aria-current="page">Projets</a></li><li><a href="../../a-propos/">Parcours</a></li><li><a href="../../services/">Services</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../laboratoire/">Laboratoire</a></li><li><a href="../../formation/">Formation</a></li><li><a href="../../cv/">CV</a></li></ul>
+          <div class="menu__tools"><button type="button" class="chip-toggle" data-motion-toggle aria-pressed="true" data-l-on="Animations : activées" data-l-off="Animations : désactivées"><span class="chip-toggle__dot" aria-hidden="true"></span><span data-motion-label>Animations : activées</span></button></div>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="site-header__progress" aria-hidden="true"></div>
+</header>
+<main id="main" tabindex="-1">
+
+<header class="page-head">
+    <div class="container">
+      <a class="back" href="../../laboratoire/"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M16 10H5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Laboratoire</a>
+      <p class="eyebrow">Transcription GPU · structuration sémantique · contrôle de couverture</p>
+      <h1 id="case-title" data-scramble>Pipeline de transcription vidéo</h1>
+      <p class="page-head__lead">Transcrire 782 vidéos, puis vérifier mécaniquement que rien ne manque.</p>
+      <div class="entry-intro">
+        <p class="case-hero__summary">Un enchaînement de cinq scripts Python : transcription de 782 vidéos avec Faster-Whisper sur GPU, assemblage d’un corpus brut, découpage en quinze lots, passe sémantique de classement, puis un contrôle de cohérence qui refuse de produire le corpus final si un identifiant manque, double ou ne correspond pas.</p><details class="case-hero__more"><summary>Lire la suite</summary><p class="case-hero__summary">Ce projet ne contient aucun moteur de recherche ni de RAG.</p></details>
+        <p class="entry-intro__role">Projet individuel. La passe sémantique est réalisée par un agent IA sous ma direction : je n’ai pas annoté les vidéos à la main.</p>
+        <p class="tags"><span data-team="solo">Pipeline de traitement personnel</span><span data-team="solo">Projet individuel</span></p>
+        <div class="case-hero__stamps"><div class="case-hero__stamps"><span class="stamp stamp--flat" data-kind="diagram"><span class="stamp__mark" aria-hidden="true"></span>Schéma d’après le code lu</span><span class="stamp stamp--flat" data-kind="unproven"><span class="stamp__mark" aria-hidden="true"></span>Aucun moteur RAG dans ce projet</span></div></div>
+        
+      </div>
+      <p class="page-head__actions">
+        
+        <a class="btn btn--ghost" href="#limites">Voir les limites</a>
+        
+      </p>
+    </div>
+  </header>
+  <div class="container entry-identity" aria-label="Fiche d&#39;identité du projet"><dl class="identity"><div><dt>Cadre</dt><dd>Traitement personnel d’un corpus vidéo, pour en extraire du texte exploitable</dd></div><div><dt>Corpus</dt><dd>782 vidéos de tiers : jamais publié, aucun extrait montré</dd></div><div><dt>Pile</dt><dd>Python, Faster-Whisper, CTranslate2 sur CUDA (Windows), JSON Lines</dd></div><div><dt>Taille</dt><dd>Cinq scripts, environ 1 100 lignes</dd></div></dl></div>
+<section class="case-facts" aria-label="Chiffres clés"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">782</span><span class="fact__label">vidéos transcrites, couverture brute et sémantique complète d’après le rapport du projet</span><span class="fact__meta"><span class="level" data-level="documented" title="Écrit dans le projet ; non rejoué pour ce site.">Documenté</span></span></li><li class="fact"><span class="fact__value">15</span><span class="fact__label">lots de relecture, chacun avec un rapport d’audit, et un contrôle mécanique réussi (identifiants, doublons, manquants)</span><span class="fact__meta"><span class="level" data-level="documented" title="Écrit dans le projet ; non rejoué pour ce site.">Documenté</span></span></li><li class="fact"><span class="fact__value"> ?</span><span class="fact__label">qualité de la classification sémantique : jamais mesurée</span><span class="fact__meta"><span class="level" data-level="unproven" title="Affirmation que je ne peux pas étayer aujourd&#39;hui.">Non prouvé</span></span></li></ul></div></section>
+<section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
+      <div class="container chapter__grid">
+        <p class="eyebrow" id="h-probleme">Le problème</p>
+        <p class="statement">Sept cent quatre-vingt-deux vidéos ne se relisent pas : il faut du texte, puis une structure, puis la certitude de n’avoir rien perdu en route.</p>
+        <div class="chapter__aside"><p>Le point difficile n’est pas la transcription, c’est le contrôle : comment savoir que chaque vidéo a été traitée une fois, et une seule ?</p></div>
+      </div>
+    </section><section class="chapter chapter--diagram" id="architecture" aria-labelledby="h-architecture">
+      <div class="container">
+        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">02</span><div><h2 class="chapter__title" id="h-architecture">Du fichier vidéo au corpus structuré</h2></div></header>
+        <p class="chapter__lead"><span class="stamp stamp--flat" data-kind="diagram" title="Explication dessinée à partir de la lecture du code et de la documentation du projet. Ce n&#39;est pas une capture."><span class="stamp__mark" aria-hidden="true"></span>Schéma d’après le code</span> Schéma tracé d’après les scripts : chaque étape produit des fichiers, et un dernier script refuse de conclure si les comptes ne tombent pas juste.</p>
+        <figure class="diagram diagram--paper" data-cols="6">
+    <div class="diagram__canvas"><svg class="diagram__h" viewBox="0 0 1512 184" role="img" aria-labelledby="dg-t-architecture-19-h-h dg-d-architecture-19-h-h" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><title id="dg-t-architecture-19-h-h">Du fichier vidéo au corpus structuré</title><desc id="dg-d-architecture-19-h-h">Schéma tracé d&#39;après les scripts : chaque étape produit des fichiers, et un dernier script refuse de conclure si les comptes ne tombent pas juste.</desc><defs><marker id="dg-arrow-architecture-19-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1.5 9 5 1 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path class="dg-edge" d="M212 92 C244 92 244 92 276 92" marker-end="url(#dg-arrow-architecture-19-h)"/><path class="dg-flow" d="M212 92 C244 92 244 92 276 92" aria-hidden="true"/><circle class="dg-port" cx="212" cy="92" r="3.4"/><circle class="dg-port" cx="276" cy="92" r="3.4"/><path class="dg-edge" d="M468 92 C500 92 500 92 532 92" marker-end="url(#dg-arrow-architecture-19-h)"/><path class="dg-flow" d="M468 92 C500 92 500 92 532 92" aria-hidden="true"/><circle class="dg-port" cx="468" cy="92" r="3.4"/><circle class="dg-port" cx="532" cy="92" r="3.4"/><path class="dg-edge" d="M724 92 C756 92 756 92 788 92" marker-end="url(#dg-arrow-architecture-19-h)"/><path class="dg-flow" d="M724 92 C756 92 756 92 788 92" aria-hidden="true"/><circle class="dg-port" cx="724" cy="92" r="3.4"/><circle class="dg-port" cx="788" cy="92" r="3.4"/><path class="dg-edge" d="M980 92 C1012 92 1012 92 1044 92" marker-end="url(#dg-arrow-architecture-19-h)"/><path class="dg-flow" d="M980 92 C1012 92 1012 92 1044 92" aria-hidden="true"/><circle class="dg-port" cx="980" cy="92" r="3.4"/><circle class="dg-port" cx="1044" cy="92" r="3.4"/><path class="dg-edge" d="M1236 92 C1268 92 1268 92 1300 92" marker-end="url(#dg-arrow-architecture-19-h)"/><path class="dg-flow" d="M1236 92 C1268 92 1268 92 1300 92" aria-hidden="true"/><circle class="dg-port" cx="1236" cy="92" r="3.4"/><circle class="dg-port" cx="1300" cy="92" r="3.4"/><g class="dg-node dg-node--store"><rect class="dg-box" x="20" y="55.5" width="192" height="73" rx="10"/><line class="dg-store-line" x1="20" y1="64.5" x2="212" y2="64.5"/><text class="dg-label" x="34" y="84.5">Vidéos</text><text class="dg-sub" x="34" y="107.5">782 fichiers</text></g><g class="dg-node dg-node--component"><rect class="dg-box" x="276" y="38.5" width="192" height="107" rx="10"/><text class="dg-label" x="290" y="67.5">Transcription</text><text class="dg-sub" x="290" y="90.5">Faster-Whisper sur GPU,</text><text class="dg-sub" x="290" y="107.5">un fichier texte et un</text><text class="dg-sub" x="290" y="124.5">JSON par vidéo</text></g><g class="dg-node dg-node--component"><rect class="dg-box" x="532" y="38.5" width="192" height="107" rx="10"/><text class="dg-label" x="546" y="67.5">Corpus brut et lots</text><text class="dg-sub" x="546" y="90.5">un registre unique, puis</text><text class="dg-sub" x="546" y="107.5">des lots de 100 000</text><text class="dg-sub" x="546" y="124.5">caractères au plus</text></g><g class="dg-node dg-node--unproven"><rect class="dg-box" x="788" y="38.5" width="192" height="107" rx="10"/><text class="dg-label" x="802" y="67.5">Passe sémantique</text><text class="dg-sub" x="802" y="90.5">classement en cinq</text><text class="dg-sub" x="802" y="107.5">classes par un agent IA</text><text class="dg-sub" x="802" y="124.5"> ; qualité non mesurée</text></g><g class="dg-node dg-node--gate"><rect class="dg-box" x="1044" y="20" width="192" height="144" rx="10"/><path class="dg-gate-mark" d="M1037 92 l7 -9 l7 9 l-7 9 z"/><text class="dg-label" x="1058" y="49">Contrôle de</text><text class="dg-label" x="1058" y="69">cohérence</text><text class="dg-sub" x="1058" y="92">total attendu,</text><text class="dg-sub" x="1058" y="109">identifiants uniques,</text><text class="dg-sub" x="1058" y="126">sources concordantes,</text><text class="dg-sub" x="1058" y="143">classes valides</text></g><g class="dg-node dg-node--store"><rect class="dg-box" x="1300" y="47" width="192" height="90" rx="10"/><line class="dg-store-line" x1="1300" y1="56" x2="1492" y2="56"/><text class="dg-label" x="1314" y="76">Corpus structuré</text><text class="dg-sub" x="1314" y="99">un fichier de sortie et</text><text class="dg-sub" x="1314" y="116">un rapport de couverture</text></g><g class="dg-badge" transform="translate(244 92)"><circle r="12.5"/><text y="4.7">1</text></g><g class="dg-badge" transform="translate(500 92)"><circle r="12.5"/><text y="4.7">2</text></g><g class="dg-badge" transform="translate(756 92)"><circle r="12.5"/><text y="4.7">3</text></g><g class="dg-badge" transform="translate(1012 92)"><circle r="12.5"/><text y="4.7">4</text></g><g class="dg-badge" transform="translate(1268 92)"><circle r="12.5"/><text y="4.7">5</text></g></svg><svg class="diagram__v" viewBox="0 0 352 797" role="img" aria-labelledby="dg-t-architecture-19-v-v dg-d-architecture-19-v-v" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><title id="dg-t-architecture-19-v-v">Du fichier vidéo au corpus structuré</title><desc id="dg-d-architecture-19-v-v">Schéma tracé d&#39;après les scripts : chaque étape produit des fichiers, et un dernier script refuse de conclure si les comptes ne tombent pas juste.</desc><defs><marker id="dg-arrow-architecture-19-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1.5 9 5 1 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path class="dg-edge" d="M176 85 C176 110 176 110 176 135" marker-end="url(#dg-arrow-architecture-19-v)"/><path class="dg-flow" d="M176 85 C176 110 176 110 176 135" aria-hidden="true"/><circle class="dg-port" cx="176" cy="85" r="3.4"/><circle class="dg-port" cx="176" cy="135" r="3.4"/><path class="dg-edge" d="M176 225 C176 250 176 250 176 275" marker-end="url(#dg-arrow-architecture-19-v)"/><path class="dg-flow" d="M176 225 C176 250 176 250 176 275" aria-hidden="true"/><circle class="dg-port" cx="176" cy="225" r="3.4"/><circle class="dg-port" cx="176" cy="275" r="3.4"/><path class="dg-edge" d="M176 365 C176 390 176 390 176 415" marker-end="url(#dg-arrow-architecture-19-v)"/><path class="dg-flow" d="M176 365 C176 390 176 390 176 415" aria-hidden="true"/><circle class="dg-port" cx="176" cy="365" r="3.4"/><circle class="dg-port" cx="176" cy="415" r="3.4"/><path class="dg-edge" d="M176 505 C176 530 176 530 176 555" marker-end="url(#dg-arrow-architecture-19-v)"/><path class="dg-flow" d="M176 505 C176 530 176 530 176 555" aria-hidden="true"/><circle class="dg-port" cx="176" cy="505" r="3.4"/><circle class="dg-port" cx="176" cy="555" r="3.4"/><path class="dg-edge" d="M176 645 C176 670 176 670 176 695" marker-end="url(#dg-arrow-architecture-19-v)"/><path class="dg-flow" d="M176 645 C176 670 176 670 176 695" aria-hidden="true"/><circle class="dg-port" cx="176" cy="645" r="3.4"/><circle class="dg-port" cx="176" cy="695" r="3.4"/><g class="dg-node dg-node--store"><rect class="dg-box" x="26" y="12" width="300" height="73" rx="10"/><line class="dg-store-line" x1="26" y1="21" x2="326" y2="21"/><text class="dg-label" x="40" y="41">Vidéos</text><text class="dg-sub" x="40" y="64">782 fichiers</text></g><g class="dg-node dg-node--component"><rect class="dg-box" x="26" y="135" width="300" height="90" rx="10"/><text class="dg-label" x="40" y="164">Transcription</text><text class="dg-sub" x="40" y="187">Faster-Whisper sur GPU, un fichier texte</text><text class="dg-sub" x="40" y="204">et un JSON par vidéo</text></g><g class="dg-node dg-node--component"><rect class="dg-box" x="26" y="275" width="300" height="90" rx="10"/><text class="dg-label" x="40" y="304">Corpus brut et lots</text><text class="dg-sub" x="40" y="327">un registre unique, puis des lots de 100</text><text class="dg-sub" x="40" y="344">000 caractères au plus</text></g><g class="dg-node dg-node--unproven"><rect class="dg-box" x="26" y="415" width="300" height="90" rx="10"/><text class="dg-label" x="40" y="444">Passe sémantique</text><text class="dg-sub" x="40" y="467">classement en cinq classes par un agent</text><text class="dg-sub" x="40" y="484">IA ; qualité non mesurée</text></g><g class="dg-node dg-node--gate"><rect class="dg-box" x="26" y="555" width="300" height="90" rx="10"/><path class="dg-gate-mark" d="M19 600 l7 -9 l7 9 l-7 9 z"/><text class="dg-label" x="40" y="584">Contrôle de cohérence</text><text class="dg-sub" x="40" y="607">total attendu, identifiants uniques,</text><text class="dg-sub" x="40" y="624">sources concordantes, classes valides</text></g><g class="dg-node dg-node--store"><rect class="dg-box" x="26" y="695" width="300" height="90" rx="10"/><line class="dg-store-line" x1="26" y1="704" x2="326" y2="704"/><text class="dg-label" x="40" y="724">Corpus structuré</text><text class="dg-sub" x="40" y="747">un fichier de sortie et un rapport de</text><text class="dg-sub" x="40" y="764">couverture</text></g><g class="dg-badge" transform="translate(176 110)"><circle r="12.5"/><text y="4.7">1</text></g><g class="dg-badge" transform="translate(176 250)"><circle r="12.5"/><text y="4.7">2</text></g><g class="dg-badge" transform="translate(176 390)"><circle r="12.5"/><text y="4.7">3</text></g><g class="dg-badge" transform="translate(176 530)"><circle r="12.5"/><text y="4.7">4</text></g><g class="dg-badge" transform="translate(176 670)"><circle r="12.5"/><text y="4.7">5</text></g></svg></div>
+    <ul class="diagram__legend" aria-label="Légende du schéma"><li><svg class="dg-swatch dg-node dg-node--component" viewBox="0 0 28 18" width="28" height="18" aria-hidden="true" focusable="false"><rect class="dg-box" x="1" y="2" width="26" height="14" rx="4"/></svg><span>Composant</span></li><li><svg class="dg-swatch dg-node dg-node--store" viewBox="0 0 28 18" width="28" height="18" aria-hidden="true" focusable="false"><rect class="dg-box" x="1" y="2" width="26" height="14" rx="3"/><line class="dg-store-line" x1="1" y1="6" x2="27" y2="6"/></svg><span>Données</span></li><li><svg class="dg-swatch dg-node dg-node--gate" viewBox="0 0 28 18" width="28" height="18" aria-hidden="true" focusable="false"><rect class="dg-box" x="2" y="2" width="25" height="14" rx="4"/><path class="dg-gate-mark" d="M2 9 l4 -5.5 l4 5.5 l-4 5.5 z"/></svg><span>Point de contrôle</span></li><li><svg class="dg-swatch dg-node dg-node--unproven" viewBox="0 0 28 18" width="28" height="18" aria-hidden="true" focusable="false"><rect class="dg-box" x="1" y="2" width="26" height="14" rx="4"/></svg><span>Non démontré</span></li></ul>
+    <details class="diagram__fold"><summary>Lecture pas à pas du schéma</summary><ol class="diagram__steps" aria-label="Lecture pas à pas du schéma"><li><span class="diagram__n" aria-hidden="true">1</span><span><b>Vidéos</b> → <b>Transcription</b> · Chaque vidéo reçoit un identifiant stable.</span></li><li><span class="diagram__n" aria-hidden="true">2</span><span><b>Transcription</b> → <b>Corpus brut et lots</b> · Les transcriptions sont rassemblées puis découpées en lots.</span></li><li><span class="diagram__n" aria-hidden="true">3</span><span><b>Corpus brut et lots</b> → <b>Passe sémantique</b> · Un agent classe chaque vidéo, lot par lot.</span></li><li><span class="diagram__n" aria-hidden="true">4</span><span><b>Passe sémantique</b> → <b>Contrôle de cohérence</b> · Les quinze fichiers sémantiques sont confrontés au corpus brut.</span></li><li><span class="diagram__n" aria-hidden="true">5</span><span><b>Contrôle de cohérence</b> → <b>Corpus structuré</b> · Le corpus n’est écrit que si tous les contrôles passent.</span></li></ol></details>
+  </figure>
+        <p class="chapter__src"><span class="level" data-level="documented" title="Écrit dans le projet ; non rejoué pour ce site.">Documenté</span> <span class="evidence">Lecture des cinq scripts du pipeline (transcription, assemblage, lots, fusion, inspection des échecs) le 16/10/2026 ; rien exécuté.</span></p>
+      </div>
+    </section>
+<section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
+    <div class="container">
+      <header class="chapter__head"><span class="chapter__n" aria-hidden="true">!</span><div><h2 class="chapter__title" id="h-limites">Ce qui n’est pas prouvé</h2></div></header>
+      <div class="limits">
+        <div class="limits__panel limits__panel--un"><ul><li>Le corpus est constitué de contenus de tiers : il n’est ni publié, ni extrait, ni nommé sur ce site. Seul le code du pipeline est montrable.</li><li>La qualité du classement sémantique n’est pas mesurée : le contrôle est mécanique (présence, unicité, cohérence), pas qualitatif.</li></ul></div>
+      </div>
+      <details class="more"><summary>Toutes les limites (4) et ce que je ne revendique pas</summary>
+        <div class="more__body limits">
+          <div class="limits__panel limits__panel--un"><ul><li>Les comptes attendus (782 vidéos, taille de chaque lot) sont écrits en dur dans le script de fusion : le pipeline n’est pas réutilisable tel quel sur un autre corpus.</li><li>Rien n’a été rejoué pour ce site.</li></ul></div>
+          <div class="limits__panel limits__panel--no"><h3>Ce que je ne revendique pas</h3><ul><li>Un moteur RAG, une recherche sémantique ou un assistant sur ce corpus : le projet n’en contient pas.</li><li>Une classification de qualité mesurée, ni le contenu des vidéos.</li><li>Avoir annoté le corpus à la main : la passe sémantique est faite par un agent IA que je dirige et dont je vérifie la cohérence.</li></ul></div>
+        </div></details>
+    </div>
+  </section>
+<section class="annexes" id="annexes" aria-labelledby="annexes-title">
+  <div class="container">
+    <p class="eyebrow">Annexes</p>
+    <h2 class="annexes__title" id="annexes-title">Pour aller plus loin.</h2>
+    <p class="annexes__lead">Décisions, preuves, schémas détaillés et essais : chaque annexe se déplie, rien n’est retiré.</p>
+    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__kind">Décisions</span><span class="annex__title">Deux décisions qui comptent</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
+      <div class="container">
+        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-decisions">Deux décisions qui comptent</h2></div></header>
+        <ol class="decisions"><li class="decision">
+          <span class="decision__n" aria-hidden="true">1</span>
+          <div class="decision__body">
+            <h3>Le script de fusion refuse de conclure.</h3>
+            <p>Il connaît le nombre exact attendu par lot et au total. Il s’arrête si un lot n’a pas le bon compte, si un identifiant est manquant, inconnu ou en double, si une source ne correspond pas au corpus brut, ou si une classe n’est pas dans la liste autorisée. Un indicateur « complet » n’est vrai que si tout est réuni.</p>
+            
+          </div>
+          <div class="decision__aside" role="group" aria-label="Niveau de preuve"><span class="decision__aside-label">Niveau de preuve</span><p class="decision__src"><span class="level" data-level="verified" title="Relu ou observé directement, à la date indiquée.">Constaté</span> <span class="evidence">Lecture des cinq scripts du pipeline (transcription, assemblage, lots, fusion, inspection des échecs) le 16/10/2026 ; rien exécuté.</span></p></div>
+          
+        </li><li class="decision">
+          <span class="decision__n" aria-hidden="true">2</span>
+          <div class="decision__body">
+            <h3>Les échecs de transcription sont inspectés, pas ignorés.</h3>
+            <p>Un script dédié liste les médias qui n’ont pas pu être transcrits et produit un rapport. Un fichier de progression périmé a été relevé dans le projet : un défaut de suivi, noté plutôt que caché.</p>
+            
+          </div>
+          <div class="decision__aside" role="group" aria-label="Niveau de preuve"><span class="decision__aside-label">Niveau de preuve</span><p class="decision__src"><span class="level" data-level="verified" title="Relu ou observé directement, à la date indiquée.">Constaté</span> <span class="evidence">Lecture des cinq scripts du pipeline (transcription, assemblage, lots, fusion, inspection des échecs) le 16/10/2026 ; rien exécuté.</span></p></div>
+          
+        </li></ol>
+        
+        
+      </div>
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Capacités</span><span class="annex__title">Ce qui existe, ce qui est démontré</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
+      <div class="container">
+        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-capacites">Ce qui existe, ce qui est démontré</h2></div></header>
+        
+        <div class="caps-wrap"><table class="caps">
+    <caption class="sr-only">Ce qui existe, ce qui est démontré</caption>
+    <thead><tr><th scope="col">Capacité</th><th scope="col">État</th><th scope="col">Précision</th></tr></thead>
+    <tbody><tr data-state="code">
+      <th scope="row">Transcription GPU avec configuration des bibliothèques CUDA sous Windows</th>
+      <td><span class="state" data-state="code" title="Le code existe et a été lu ; son bon fonctionnement n&#39;est pas établi par ce site."><i aria-hidden="true"></i>Code présent</span></td>
+      <td><sup class="fn" aria-label="Sources 1">[1]</sup></td>
+    </tr><tr data-state="demonstrated">
+      <th scope="row">Transcription des 782 vidéos et couverture complète du corpus</th>
+      <td><span class="state" data-state="demonstrated" title="Un test, une exécution ou un résultat daté l&#39;établit, dans les limites écrites à côté."><i aria-hidden="true"></i>Démontré</span></td>
+      <td><span class="caps__note">D’après les fichiers et le rapport de couverture du projet ; non rejoué pour ce site.</span><sup class="fn" aria-label="Sources 2">[2]</sup></td>
+    </tr><tr data-state="demonstrated">
+      <th scope="row">Contrôle mécanique de cohérence entre corpus brut et corpus sémantique</th>
+      <td><span class="state" data-state="demonstrated" title="Un test, une exécution ou un résultat daté l&#39;établit, dans les limites écrites à côté."><i aria-hidden="true"></i>Démontré</span></td>
+      <td><span class="caps__note">Quinze audits de lots, contrôle réussi d’après l’audit ; non rejoué.</span><sup class="fn" aria-label="Sources 2">[2]</sup></td>
+    </tr><tr data-state="unverified">
+      <th scope="row">Qualité de la classification sémantique</th>
+      <td><span class="state" data-state="unverified" title="Annoncé ou plausible : pas établi à ce jour."><i aria-hidden="true"></i>Non vérifié</span></td>
+      <td><span class="caps__note">Aucune mesure : la passe est faite par un agent IA.</span></td>
+    </tr><tr data-state="absent">
+      <th scope="row">Moteur RAG ou recherche documentaire</th>
+      <td><span class="state" data-state="absent" title="N&#39;existe pas dans ce projet."><i aria-hidden="true"></i>Absent</span></td>
+      <td><span class="caps__note">Pas dans ce projet. L’indexation vectorielle existe ailleurs, dans LOCAL AI, sur un corpus distinct.</span></td>
+    </tr></tbody>
+  </table></div>
+  <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> Lecture des cinq scripts du pipeline (transcription, assemblage, lots, fusion, inspection des échecs) le 16/10/2026 ; rien exécuté.</li><li><span class="fn-list__n">[2]</span> Rapports de couverture et de lots du projet, relevés lors de l’audit du 13/10/2026 ; non rejoués. Corpus non publiable.</li></ol>
+        
+      </div>
+    </section></div></details></div>
+  </div>
+</section>
+<section class="next" aria-label="Suite">
+    <div class="container">
+      <div class="next__head">
+        <div><p class="eyebrow">À voir aussi</p></div>
+        <div class="next__links"><a class="btn btn--ghost" href="../../laboratoire/">Tout le laboratoire</a></div>
+      </div>
+      <ul class="next__list"><li><a class="next__item" href="../../laboratoire/oceanview/"><span class="next__tier">Projet académique</span><span class="next__title">OcéanView, indicateurs océaniques</span><span class="next__tag">De fichiers scientifiques bruts à une carte interactive : température, salinité et chlorophylle de la surface de l’océan.</span><span class="index__go"><span>Ouvrir</span><svg class="arrow" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="next__item" href="../../laboratoire/diplomaatique/"><span class="next__tier">Projet académique</span><span class="next__title">Diplomaatique</span><span class="next__tag">Transformer des arrêtés de préfecture en données structurées.</span><span class="index__go"><span>Ouvrir</span><svg class="arrow" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="next__item" href="../../laboratoire/hub-eau/"><span class="next__tier">Projet académique</span><span class="next__title">Hub&#39;Eau, prélèvements d&#39;eau</span><span class="next__tag">Visualiser les prélèvements d’eau en France : des références en base, des mesures lues à la demande.</span><span class="index__go"><span>Ouvrir</span><svg class="arrow" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li></ul>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__id">
+      <p class="site-footer__name">Idriss Haroussi</p>
+      <p class="site-footer__line">Développeur logiciel | Backend, IA appliquée et automatisation</p>
+      <p class="site-footer__mail"><a href="mailto:idriss.haroussi.pro@gmail.com">Me contacter par e-mail</a></p>
+      <ul class="site-footer__social"><li><a href="https://github.com/idrisshrs" rel="me noopener">GitHub <svg class="icon icon--out" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li><li><a href="https://www.linkedin.com/in/idriss-haroussi/" rel="me noopener">LinkedIn <svg class="icon icon--out" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li></ul>
+    </div>
+    <nav aria-label="Pied de page"><ul class="site-footer__nav">
+      <li><a href="../../projets/">Projets</a></li><li><a href="../../a-propos/">Parcours</a></li><li><a href="../../services/">Services</a></li><li><a href="../../laboratoire/">Laboratoire</a></li><li><a href="../../formation/">Formation</a></li><li><a href="../../cv/">CV</a></li><li><a href="../../contact/">Contact</a></li>
+      <li><a href="#limites">Lire les preuves de la fiche</a></li>
+    </ul></nav>
+    <div class="site-footer__tools"><button type="button" class="chip-toggle" data-motion-toggle aria-pressed="true" data-l-on="Animations : activées" data-l-off="Animations : désactivées"><span class="chip-toggle__dot" aria-hidden="true"></span><span data-motion-label>Animations : activées</span></button></div>
+  </div>
+  <div class="container"></div>
+</footer>
+
+<script src="../../assets/site.js" defer></script>
+
+
+</body>
+</html>

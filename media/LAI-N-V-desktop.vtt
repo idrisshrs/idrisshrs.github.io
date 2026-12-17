@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:01.500 --> 00:00:05.000
+LOCAL AI : interface ouverte, conversation neuve, Internet désactivé
+
+00:00:06.000 --> 00:00:09.000
+Choix de la route « Épinglé : modèle chargé » pour la génération du chat
+
+00:00:10.000 --> 00:00:22.000
+Requête : ranger six fichiers dans trois dossiers
+
+00:00:27.000 --> 00:00:40.000
+Attente accélérée x6 (1 min 28 s réelles) : contexte, planification, puis génération
+
+00:00:44.000 --> 00:00:54.000
+Réponse générée sur le PC par le modèle local, affichée telle quelle
+
+00:00:55.000 --> 00:01:01.000
+Résultat : Documents, Tableurs et Images, conforme à l'attendu

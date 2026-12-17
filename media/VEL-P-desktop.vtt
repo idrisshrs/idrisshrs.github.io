@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:01.210 --> 00:00:04.010
+Réseau Vélib' : 1 471 stations, arbre couvrant minimal calculé par le projet
+
+00:00:16.690 --> 00:00:19.490
+Chaque segment relie deux stations voisines : 482,7 km au total
+
+00:00:22.000 --> 00:00:24.800
+Triangulation de Delaunay des mêmes stations

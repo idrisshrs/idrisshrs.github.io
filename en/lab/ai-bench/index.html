@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" class="no-js" data-theme="dark" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI_BENCH · Idriss Haroussi</title>
+<meta name="description" content="A working bench to decide which local model to trust with which role. I measure several dimensions (speed, tool calling, a complete task verified…">
+<meta name="robots" content="index,follow">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0c0c0e">
+<script>(function(){var d=document.documentElement;d.classList.remove('no-js');d.classList.add('js');var t='dark';try{t=localStorage.getItem('ih-theme')||'dark'}catch(e){}d.dataset.theme=t==='light'?'light':'dark';var m='auto';try{m=localStorage.getItem('ih-motion')||'auto'}catch(e){}var r=false;try{r=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}d.dataset.motion=(m==='off'||(m==='auto'&&r))?'off':'on';setTimeout(function(){if(!window.ihReady)d.classList.remove('js')},4000)})();</script>
+<link rel="canonical" href="https://idrisshrs.github.io/en/lab/ai-bench/">
+<link rel="alternate" hreflang="en" href="https://idrisshrs.github.io/en/lab/ai-bench/"><link rel="alternate" hreflang="fr" href="https://idrisshrs.github.io/laboratoire/ai-bench/"><link rel="alternate" hreflang="x-default" href="https://idrisshrs.github.io/laboratoire/ai-bench/">
+<meta property="og:title" content="AI_BENCH · Idriss Haroussi">
+<meta property="og:description" content="A working bench to decide which local model to trust with which role. I measure several dimensions (speed, tool calling, a complete task verified…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Idriss Haroussi">
+<meta property="og:url" content="https://idrisshrs.github.io/en/lab/ai-bench/">
+<meta property="og:image" content="https://idrisshrs.github.io/assets/og-en.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Idriss Haroussi’s monogram and name"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../../assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../../assets/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/site.css">
+
+
+</head>
+<body data-page="lab-entry" class="tone-paper" data-zoom-open="Enlarge" data-zoom-close="Close" data-zoom-prev="Previous image" data-zoom-next="Next image" data-zoom-count="{i} of {n}">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__bar">
+    <a class="wordmark" href="../../../en/"><span class="wordmark__mark" aria-hidden="true">IH</span><span class="wordmark__name">Idriss Haroussi</span><span class="sr-only">, home</span></a>
+    
+    <nav class="site-nav" aria-label="Main navigation">
+      <ul><li><a href="../../../en/projects/" aria-current="page">Projects</a></li><li><a href="../../../en/about/">Background</a></li><li><a href="../../../en/services/">Services</a></li><li><a href="../../../en/contact/">Contact</a></li></ul>
+    </nav>
+    <div class="head-tools">
+      <a class="head-cv" href="../../../en/cv/">CV</a>
+      <a class="lang-switch" href="../../../laboratoire/ai-bench/" hreflang="fr" lang="fr" aria-label="FR : passer en français">FR</a>
+      <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch to light theme" data-l-light="Switch to light theme" data-l-dark="Switch to dark theme"><svg class="icon icon--sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon icon--moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <details class="menu" data-menu>
+        <summary class="icon-btn" aria-label="Menu"><svg class="icon " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+        <div class="menu__panel">
+          <ul><li><a href="../../../en/projects/" aria-current="page">Projects</a></li><li><a href="../../../en/about/">Background</a></li><li><a href="../../../en/services/">Services</a></li><li><a href="../../../en/contact/">Contact</a></li><li><a href="../../../en/lab/">Lab</a></li><li><a href="../../../en/education/">Education</a></li><li><a href="../../../en/cv/">CV</a></li></ul>
+          <div class="menu__tools"><button type="button" class="chip-toggle" data-motion-toggle aria-pressed="true" data-l-on="Animations: on" data-l-off="Animations: off"><span class="chip-toggle__dot" aria-hidden="true"></span><span data-motion-label>Animations: on</span></button></div>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="site-header__progress" aria-hidden="true"></div>
+</header>
+<main id="main" tabindex="-1">
+
+<header class="page-head">
+    <div class="container">
+      <a class="back" href="../../../en/lab/"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M16 10H5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Lab</a>
+      <p class="eyebrow">Model evaluation · speed, tool calling, verified task</p>
+      <h1 id="case-title" data-scramble>AI_BENCH</h1>
+      <p class="page-head__lead">Evaluate before giving a local model a role.</p>
+      <div class="entry-intro">
+        <p class="case-hero__summary">A working bench to decide which local model to trust with which role. I measure several dimensions (speed, tool calling, a complete task verified independently), I keep every trial, failures included, and I write down the conditions and the limits before the figure.</p>
+        <p class="entry-intro__role">Individual project; about a thousand lines of Python and PowerShell, share assisted by AI not measured.</p>
+        <p class="tags"><span data-team="solo">Personal working tool</span><span data-team="solo">Individual project</span></p>
+        <div class="case-hero__stamps"><div class="case-hero__stamps"><span class="stamp stamp--flat" data-kind="data"><span class="stamp__mark" aria-hidden="true"></span>Real results · dated files</span><span class="stamp stamp--flat" data-kind="unproven"><span class="stamp__mark" aria-hidden="true"></span>Nothing was rerun for this site</span></div></div>
+        
+      </div>
+      <p class="page-head__actions">
+        
+        <a class="btn btn--ghost" href="#limites">See the limits</a>
+        
+      </p>
+    </div>
+  </header>
+  <div class="container entry-identity" aria-label="Project identity card"><dl class="identity"><div><dt>Framework</dt><dd>Personal tool for selecting models for a 16 GB VRAM GPU</dd></div><div><dt>Measures</dt><dd>Generation speed, native tool calling, agent loop, independent validation</dd></div><div><dt>Stack</dt><dd>Python, PowerShell, LM Studio, vLLM</dd></div><div><dt>Period</dt><dd>From 15 to 19 September 2026</dd></div></dl></div>
+<section class="case-facts" aria-label="Key figures"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">6</span><span class="fact__label">models compared on the same agent task: build a small API with its tests, verified outside the agent</span><span class="fact__meta"><span class="level" data-level="verified" title="Read or observed directly, on the date shown.">Checked</span></span></li><li class="fact"><span class="fact__value">×1,36</span><span class="fact__label">throughput gap between two stacks for the same model; the quality gap comes down to one question out of five</span><span class="fact__meta"><span class="level" data-level="verified" title="Read or observed directly, on the date shown.">Checked</span></span></li><li class="fact"><span class="fact__value">?</span><span class="fact__label">general ranking of engines or weight formats: not established (one task, three speed measurements)</span><span class="fact__meta"><span class="level" data-level="unproven" title="A claim I cannot back up today.">Not proven</span></span></li></ul></div></section>
+<section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
+      <div class="container chapter__grid">
+        <p class="eyebrow" id="h-probleme">The problem</p>
+        <p class="statement">A local model that is fast to generate is not necessarily a model that can finish a job. Choosing on a single figure (tokens per second) risks giving it the wrong role.</p>
+        <div class="chapter__aside"><p>So the bench measures several things separately, and only concludes from what it measured.</p></div>
+      </div>
+    </section>
+<section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
+    <div class="container">
+      <header class="chapter__head"><span class="chapter__n" aria-hidden="true">!</span><div><h2 class="chapter__title" id="h-limites">What is not proven</h2></div></header>
+      <div class="limits">
+        <div class="limits__panel limits__panel--un"><ul><li>Three speed measurements, one session, one prompt: the variability from one session to another is unknown.</li><li>“Quality” is five short-answer micro-questions, with no reasoning; arithmetic is missed by both stacks, with different answers. No statistical conclusion.</li></ul></div>
+      </div>
+      <details class="more"><summary>All limits (5) and what I do not claim</summary>
+        <div class="more__body limits">
+          <div class="limits__panel limits__panel--un"><ul><li>Complete stacks are compared (weight format and server): the speed gap cannot be attributed to just one. The quantisation of the GGUF format compared is not recorded.</li><li>A single machine: nothing generalises to another GPU or to other workloads.</li><li>No benchmark was rerun for this site: the values were re-read in the original result files.</li></ul></div>
+          <div class="limits__panel limits__panel--no"><h3>What I do not claim</h3><ul><li>That an engine or a weight format is superior in general.</li><li>That five questions or one task measure a model’s intelligence.</li><li>That the bench is a packaged product: it is a working tool, whose AI-assisted share is not measured.</li></ul></div>
+        </div></details>
+    </div>
+  </section>
+<section class="annexes" id="annexes" aria-labelledby="annexes-title">
+  <div class="container">
+    <p class="eyebrow">Appendices</p>
+    <h2 class="annexes__title" id="annexes-title">Going further.</h2>
+    <p class="annexes__lead">Decisions, evidence, detailed diagrams and trials: each appendix unfolds, nothing is removed.</p>
+    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__kind">Data</span><span class="annex__title">Speed and quality: two stacks, one model</span></summary><div class="annex__body"><section class="chapter chapter--table" id="vitesse" aria-labelledby="h-vitesse">
+      <div class="container">
+        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-vitesse">Speed and quality: two stacks, one model</h2></div></header>
+        <p class="chapter__lead"><span class="stamp stamp--flat" data-kind="data" title="A visualisation of measurements or results that already exist in result files."><span class="stamp__mark" aria-hidden="true"></span>Real results</span> Same evening (16/09/2026), same machine, same base model, same settings. What is compared is two complete stacks: a weight format and a server, not an isolated engine.</p>
+        <div class="data-wrap"><table class="data">
+    <caption class="sr-only">Speed and quality: two stacks, one model</caption>
+    <thead><tr><th scope="col">Stack</th><th scope="col">Median throughput</th><th scope="col">Quality</th><th scope="col">First token</th><th scope="col">Observed VRAM</th></tr></thead>
+    <tbody><tr><th scope="row" data-label="Stack">vLLM, NVFP4 weights</th><td data-label="Median throughput"><span class="bar-cell"><span class="bar-cell__v">108.4 <small>tok/s</small></span><span class="bar-cell__track" aria-hidden="true"><i style="width:90.3%"></i></span></span></td><td data-label="Quality">3 / 5</td><td data-label="First token">0.12 s</td><td data-label="Observed VRAM">14,890 MB</td></tr><tr><th scope="row" data-label="Stack">LM Studio, GGUF weights</th><td data-label="Median throughput"><span class="bar-cell"><span class="bar-cell__v">79.5 <small>tok/s</small></span><span class="bar-cell__track" aria-hidden="true"><i style="width:66.3%"></i></span></span></td><td data-label="Quality">4 / 5</td><td data-label="First token">0.09 s</td><td data-label="Observed VRAM">11,088 MB</td></tr></tbody>
+  </table></div>
+        <p class="table-note">Throughput: median of three measurements per stack (106.55 · 108.38 · 109.03 versus 78.65 · 79.50 · 79.51). Quality: five short-answer micro-questions, one try each; the 3/5 versus 4/5 gap is a single question. VRAM: not comparable, vLLM pre-allocates its memory. Generations truncated at 500 tokens.</p>
+        <p class="chapter__src"><span class="level" data-level="verified" title="Read or observed directly, on the date shown.">Checked</span> <span class="evidence">Bench result files (16 to 19/09/2026), values re-read on 14/10/2026; no benchmark rerun.</span></p>
+      </div>
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Data</span><span class="annex__title">Speed does not tell you whether a model can finish a task</span></summary><div class="annex__body"><section class="chapter chapter--table" id="agent" aria-labelledby="h-agent">
+      <div class="container">
+        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-agent">Speed does not tell you whether a model can finish a task</h2></div></header>
+        <p class="chapter__lead"><span class="stamp stamp--flat" data-kind="data" title="A visualisation of measurements or results that already exist in result files."><span class="stamp__mark" aria-hidden="true"></span>Real results</span> Six models, one single realistic task: build a small FastAPI API with its tests and make them pass. Verification outside the agent: the tests are rerun separately and the routes checked. Context fixed at 8,192 tokens, everything on the GPU, 24 turns at most.</p>
+        <div class="data-wrap"><table class="data">
+    <caption class="sr-only">Speed does not tell you whether a model can finish a task</caption>
+    <thead><tr><th scope="col">Model (quantisation)</th><th scope="col">Throughput</th><th scope="col">Verdict</th><th scope="col">Duration · turns</th></tr></thead>
+    <tbody><tr><th scope="row" data-label="Model (quantisation)">Qwen3.5 9B (Q8_0)</th><td data-label="Throughput"><span class="bar-cell"><span class="bar-cell__v">82 <small>tok/s</small></span><span class="bar-cell__track" aria-hidden="true"><i style="width:68.3%"></i></span></span></td><td data-label="Verdict"><span class="verdict" data-state="pass"><i aria-hidden="true"></i>Agent succeeded</span></td><td data-label="Duration · turns">26 s · 8 turns</td></tr><tr><th scope="row" data-label="Model (quantisation)">Gemma 4 12B (Q4_K_M)</th><td data-label="Throughput"><span class="bar-cell"><span class="bar-cell__v">31.4 <small>tok/s</small></span><span class="bar-cell__track" aria-hidden="true"><i style="width:26.2%"></i></span></span></td><td data-label="Verdict"><span class="verdict" data-state="pass"><i aria-hidden="true"></i>Agent succeeded</span></td><td data-label="Duration · turns">27 s · 5 turns</td></tr><tr><th scope="row" data-label="Model (quantisation)">Devstral Small 2 (Q3_K_L)</th><td data-label="Throughput"><span class="bar-cell"><span class="bar-cell__v">4.4 <small>tok/s</small></span><span class="bar-cell__track" aria-hidden="true"><i style="width:3.7%"></i></span></span></td><td data-label="Verdict"><span class="verdict" data-state="pass"><i aria-hidden="true"></i>Agent succeeded</span></td><td data-label="Duration · turns">12 s · 6 turns</td></tr><tr><th scope="row" data-label="Model (quantisation)">Qwen3-Coder 30B (Q3_K_L)</th><td data-label="Throughput"><span class="bar-cell"><span class="bar-cell__v">41.4 <small>tok/s</small></span><span class="bar-cell__track" aria-hidden="true"><i style="width:34.5%"></i></span></span></td><td data-label="Verdict"><span class="verdict" data-state="partial"><i aria-hidden="true"></i>Tool OK, agent failed</span></td><td data-label="Duration · turns">82 s · 24 turns</td></tr><tr><th scope="row" data-label="Model (quantisation)">GLM-4.7 Flash (Q4_K_S)</th><td data-label="Throughput"><span class="bar-cell"><span class="bar-cell__v">15.5 <small>tok/s</small></span><span class="bar-cell__track" aria-hidden="true"><i style="width:12.9%"></i></span></span></td><td data-label="Verdict"><span class="verdict" data-state="partial"><i aria-hidden="true"></i>Tool OK, agent failed</span></td><td data-label="Duration · turns">738 s · 24 turns</td></tr><tr><th scope="row" data-label="Model (quantisation)">Qwen3.8 27B (IQ3_M)</th><td data-label="Throughput"><span class="muted">–</span></td><td data-label="Verdict"><span class="verdict" data-state="fail"><i aria-hidden="true"></i>Measurement failed (360 s timeout)</span></td><td data-label="Duration · turns">–</td></tr></tbody>
+  </table></div>
+        <p class="table-note">To read: the slowest model to generate finishes the task in 12 seconds; a 30-billion-parameter model at 41 tok/s fails. Caveats: one task, one run per model; Devstral’s speed was measured while the VRAM was nearly saturated (15,926 of 16,303 MB), to be confirmed. The V4 (load failure) and V5 (partial trial) runs are kept in the history.</p>
+        <p class="chapter__src"><span class="level" data-level="verified" title="Read or observed directly, on the date shown.">Checked</span> <span class="evidence">Bench result files (16 to 19/09/2026), values re-read on 14/10/2026; no benchmark rerun.</span></p>
+      </div>
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Decisions</span><span class="annex__title">What the bench does so as not to fool itself</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="methode" aria-labelledby="h-methode">
+      <div class="container">
+        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-methode">What the bench does so as not to fool itself</h2></div></header>
+        <ol class="decisions"><li class="decision">
+          <span class="decision__n" aria-hidden="true">1</span>
+          <div class="decision__body">
+            <h3>Refuse a model that overflows the GPU.</h3>
+            <p>Each model is loaded with everything on the GPU; a residency guard rejects the one that spills onto the processor, so that speeds stay comparable.</p>
+            
+          </div>
+          <div class="decision__aside" role="group" aria-label="Evidence level"><span class="decision__aside-label">Evidence level</span><p class="decision__src"><span class="level" data-level="documented" title="Written in the project; not replayed for this site.">Documented</span> </p></div>
+          
+        </li><li class="decision">
+          <span class="decision__n" aria-hidden="true">2</span>
+          <div class="decision__body">
+            <h3>The agent does not grade itself.</h3>
+            <p>The agent loop is bounded (24 turns, 12 minutes) and confined to its folder. The result is then checked by a pytest rerun outside the agent and by a check of the produced API’s routes. Five verdicts tell apart a model that does not load, one that does not call a tool, one that calls a tool without finishing, and one that succeeds.</p>
+            
+          </div>
+          <div class="decision__aside" role="group" aria-label="Evidence level"><span class="decision__aside-label">Evidence level</span><p class="decision__src"><span class="level" data-level="documented" title="Written in the project; not replayed for this site.">Documented</span> </p></div>
+          
+        </li><li class="decision">
+          <span class="decision__n" aria-hidden="true">3</span>
+          <div class="decision__body">
+            <h3>Conditions and limits before the figure.</h3>
+            <p>Failed trials stay in the history. A 27-billion-parameter model that had made the bench fail stays in the table as a failed measurement, outside the comparison, and the reason is written down.</p>
+            
+          </div>
+          <div class="decision__aside" role="group" aria-label="Evidence level"><span class="decision__aside-label">Evidence level</span><p class="decision__src"><span class="level" data-level="verified" title="Read or observed directly, on the date shown.">Checked</span> </p></div>
+          
+        </li></ol>
+        <p class="chapter__src chapter__src--shared"><span class="chapter__src-label">Source common to all the decisions above:</span> <span class="evidence">Bench result files (16 to 19/09/2026), values re-read on 14/10/2026; no benchmark rerun.</span></p>
+        
+      </div>
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__kind">Evidence</span><span class="annex__title">The link with LOCAL AI, without over-reading it</span></summary><div class="annex__body"><section class="chapter chapter--proofs" id="lien" aria-labelledby="h-lien">
+      <div class="container">
+        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-lien">The link with LOCAL AI, without over-reading it</h2></div></header>
+        <ul class="claims"><li class="claim"><div class="claim__level"><span class="level" data-level="verified" title="Read or observed directly, on the date shown.">Checked</span></div><div><p>The two LOCAL AI roles (fast: Qwen3.5 9B; code: Devstral Small 2) are two of the three models that succeeded at the agent task.</p><p class="claim__src"><span class="evidence">Bench result files (16 to 19/09/2026), values re-read on 14/10/2026; no benchmark rerun. Project validation register and result files of 08/10/2026; not replayed for this site.</span></p></div></li><li class="claim"><div class="claim__level"><span class="level" data-level="unproven" title="A claim I cannot back up today.">Not proven</span></div><div><p>This bench “decided” LOCAL AI’s routing: the causality is not documented, only the consistency is observed.</p></div></li></ul>
+      </div>
+    </section></div></details></div>
+  </div>
+</section>
+<section class="next" aria-label="Next">
+    <div class="container">
+      <div class="next__head">
+        <div><p class="eyebrow">Also worth a look</p></div>
+        <div class="next__links"><a class="btn btn--ghost" href="../../../en/lab/">The whole lab</a></div>
+      </div>
+      <ul class="next__list"><li><a class="next__item" href="../../../en/lab/chatbot-iam/"><span class="next__tier">University project</span><span class="next__title">Chatbot IAM</span><span class="next__tag">Administer identities in plain language: the model proposes, a deterministic check can refuse.</span><span class="index__go"><span>Open</span><svg class="arrow" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="next__item" href="../../../en/lab/oceanview/"><span class="next__tier">University project</span><span class="next__title">OcéanView, ocean indicators</span><span class="next__tag">From raw scientific files to an interactive map: sea-surface temperature, salinity and chlorophyll.</span><span class="index__go"><span>Open</span><svg class="arrow" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="next__item" href="../../../en/lab/diplomaatique/"><span class="next__tier">University project</span><span class="next__title">Diplomaatique</span><span class="next__tag">Turning prefecture orders into structured data.</span><span class="index__go"><span>Open</span><svg class="arrow" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li></ul>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__id">
+      <p class="site-footer__name">Idriss Haroussi</p>
+      <p class="site-footer__line">Software developer | Backend, applied AI and automation</p>
+      <p class="site-footer__mail"><a href="mailto:idriss.haroussi.pro@gmail.com">Email me</a></p>
+      <ul class="site-footer__social"><li><a href="https://github.com/idrisshrs" rel="me noopener">GitHub <svg class="icon icon--out" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li><li><a href="https://www.linkedin.com/in/idriss-haroussi/" rel="me noopener">LinkedIn <svg class="icon icon--out" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li></ul>
+    </div>
+    <nav aria-label="Footer"><ul class="site-footer__nav">
+      <li><a href="../../../en/projects/">Projects</a></li><li><a href="../../../en/about/">Background</a></li><li><a href="../../../en/services/">Services</a></li><li><a href="../../../en/lab/">Lab</a></li><li><a href="../../../en/education/">Education</a></li><li><a href="../../../en/cv/">CV</a></li><li><a href="../../../en/contact/">Contact</a></li>
+      <li><a href="#lien">Read this page&#39;s evidence</a></li>
+    </ul></nav>
+    <div class="site-footer__tools"><button type="button" class="chip-toggle" data-motion-toggle aria-pressed="true" data-l-on="Animations: on" data-l-off="Animations: off"><span class="chip-toggle__dot" aria-hidden="true"></span><span data-motion-label>Animations: on</span></button></div>
+  </div>
+  <div class="container"></div>
+</footer>
+
+<script src="../../../assets/site.js" defer></script>
+
+
+</body>
+</html>

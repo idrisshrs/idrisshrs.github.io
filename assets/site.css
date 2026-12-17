@@ -1352,6 +1352,17 @@ main { position: relative; }
 .arow svg { color: var(--text-3); }
 .arow a:hover svg { color: var(--accent); }
 
+/* Lignes du laboratoire avec vignette : une image réelle à gauche quand le projet en a une. */
+.arow--thumb a { grid-template-columns: 7rem 11rem minmax(0, 14rem) 1fr auto; align-items: center; }
+.arow__thumb { display: block; width: 7rem; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 8px; border: 1px solid var(--line-2); background: var(--surface); }
+.arow__thumb picture, .arow__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+@media (max-width: 1000px) {
+  .arow.arow--thumb a { grid-template-columns: 5.5rem minmax(0, 1fr) auto; align-items: start; }
+  .arow.arow--thumb .arow__thumb { grid-column: 1; grid-row: 1 / span 3; width: 5.5rem; }
+  .arow.arow--thumb .arow__kind, .arow.arow--thumb .arow__title, .arow.arow--thumb .arow__lead { grid-column: 2; }
+  .arow.arow--thumb a > svg { grid-column: 3; grid-row: 1 / span 3; align-self: center; }
+}
+
 /* ---------- Fiche ---------- */
 .case2__head { padding-block: clamp(2rem, 1rem + 3vw, 4rem) clamp(1.5rem, 1rem + 2vw, 2.5rem); }
 .case2__head h1 { font-size: clamp(2.4rem, 1.6rem + 3.6vw, 4.6rem); letter-spacing: normal; line-height: 1.02; max-width: 16ch; margin-block: 0.8rem 1.1rem; }

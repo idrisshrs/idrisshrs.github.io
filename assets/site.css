@@ -1839,8 +1839,8 @@ html:not(.js) .world__nav, html:not(.js) .world__rail { display: none; }
 .world__rail { display: none; margin: 0; padding: 0; list-style: none; }
 @media (min-width: 901px) and (min-height: 560px) {
   .world__nav { display: none; }
-  .world__rail { position: fixed; right: clamp(0.8rem, 1.6vw, 1.6rem); top: 50%; translate: 0 -50%; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: 0.1rem; }
-  .world__rail a { display: flex; align-items: center; justify-content: flex-end; gap: 0.7rem; min-height: 30px; padding-inline: 0.3rem; color: var(--dk-text-2); text-decoration: none; font-size: 0.86rem; font-weight: 600; }
+  .world__rail { pointer-events: none; position: fixed; right: clamp(0.8rem, 1.6vw, 1.6rem); top: 50%; translate: 0 -50%; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: 0.1rem; }
+  .world__rail a { pointer-events: auto; display: flex; align-items: center; justify-content: flex-end; gap: 0.7rem; min-height: 30px; padding-inline: 0.3rem; color: var(--dk-text-2); text-decoration: none; font-size: 0.86rem; font-weight: 600; }
   .world__rail span { padding: 0.3rem 0.7rem; border-radius: 999px; background: color-mix(in srgb, var(--dk-surface) 88%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); white-space: nowrap; opacity: 0; transform: translateX(6px); transition: opacity 0.2s, transform 0.2s; pointer-events: none; }
   .world__rail i { flex: none; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--dk-text-3); background: transparent; transition: background 0.2s, border-color 0.2s, transform 0.2s; }
   .world__rail a:hover span, .world__rail a:focus-visible span { opacity: 1; transform: none; }
@@ -2013,3 +2013,58 @@ html:not(.js) .fil__gate { display: none; }
   .timeline__when, .skill__level, .skill__proof a, .ai__proofs a, .next__tier, .next__item .index__go,
   .contact-links a span, .xp-split h3, .win__label { font-size: 0.8125rem; }
 }
+
+html:not(.js) .world__where { display: none; }
+
+/* Où j'en suis, et le retour à la grille : un petit repère en bas à gauche, avec une barre de progression. */
+.world__where { display: none; }
+.world__where.is-off, .world__where.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+@media (min-width: 901px) and (min-height: 560px) {
+  .world__where { position: fixed; left: clamp(0.8rem, 1.6vw, 1.6rem); bottom: clamp(0.8rem, 2svh, 1.4rem); z-index: 30; display: flex; flex-direction: column; gap: 0.15rem; min-width: 11.5rem; max-width: 17rem; padding: 0.55rem 0.85rem 0.7rem; border: 1px solid var(--dk-line); border-radius: 14px; background: color-mix(in srgb, var(--dk-surface) 90%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--dk-text); text-decoration: none; transition: opacity 0.3s, visibility 0.3s, border-color 0.2s; }
+  .world__where:hover { border-color: var(--dk-text-2); }
+  .world__where small { color: var(--dk-text-3); font-size: 0.78rem; }
+  .world__where b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.95rem; font-weight: 600; }
+  .world__where i { position: relative; display: block; height: 3px; margin-top: 0.35rem; overflow: hidden; border-radius: 2px; background: var(--dk-line); }
+  .world__where i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p, 0%); border-radius: 2px; background: var(--dk-accent); transition: width 0.3s; }
+}
+
+/* Rail d'ordinateur : de petites images à la place des points, celle du projet en cours s'agrandit. */
+.world__mthumb { flex: none; display: block; width: 52px; height: 33px; margin-right: 0.7rem; overflow: hidden; border-radius: 6px; background: #0c0d10; }
+.world__mthumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.world__menu a { gap: 0; }
+@media (min-width: 901px) and (min-height: 560px) {
+  .world__rail { gap: 0.35rem; }
+  .world__rail a { min-height: 28px; }
+  .world__rail i.has-img { width: 44px; height: 28px; margin-right: 0.1rem; border: 1px solid var(--dk-line); border-radius: 5px; overflow: hidden; background: #0c0d10; opacity: 0.55; transform-origin: right center; transition: opacity 0.2s, transform 0.25s, border-color 0.2s; }
+  .world__rail i.has-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .world__rail a:hover i.has-img, .world__rail a:focus-visible i.has-img { opacity: 1; border-color: var(--dk-text); }
+  .world__rail a[aria-current] i.has-img { opacity: 1; background: #0c0d10; border-color: var(--dk-accent); transform: scale(1.25); }
+}
+
+/* La place du rail de miniatures : le contenu des scènes ne passe jamais dessous. */
+@media (min-width: 901px) and (min-height: 560px) {
+  .js .world:not(.is-static) .world__station:not(.world__finale) { padding-inline-end: 6.2rem; }
+}
+
+/* ---------- Rythme : chaque projet reste en place le temps que le décor avance ---------- */
+.world { --run: 1.6; --rest: 2rem; }
+@media (max-width: 900px), (max-height: 559px) { .world { --run: 1.4; --rest: 4.6rem; } }
+html[data-motion="off"] .world { --run: 1; }
+.js .world:not(.is-static) .world__station:not(.world__finale):not(.is-tall) { display: block; min-height: calc(100svh * var(--run)); padding-block: 0; scroll-margin-top: calc(100svh * (var(--run) - 1) / -2 - var(--header-h) - 20px); }
+.js .world:not(.is-static) .world__station:not(.world__finale):not(.is-tall) .world__pin { position: sticky; top: var(--header-h); min-height: calc(100svh - var(--header-h) - var(--rest)); align-content: center; margin-inline: auto; }
+
+/* Moins de vide : la phrase de méthode ne prend plus presque un écran, et sur ordinateur la capture prend plus de place. */
+.world__say { min-height: 0; padding-block: clamp(2.5rem, 7svh, 4.5rem); }
+@media (min-width: 1080px) and (min-aspect-ratio: 1/1) {
+  .world__pin { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+  .world__station:nth-of-type(even) .world__pin { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); }
+  .world__shots { width: min(100%, calc((100svh - var(--header-h) - 8rem) * var(--ar, 1.6))); }
+}
+
+/* Le repère de position ne recouvre jamais le bas d'un projet : sur les fenêtres peu hautes, la rangée de miniatures suffit. */
+@media (max-height: 759px) { .world__where { display: none; } }
+/* Les miniatures et leur libellé ne captent la souris que sur la vignette elle-même. */
+@media (min-width: 901px) and (min-height: 560px) { .world__rail span { position: absolute; right: 100%; margin-right: 0.5rem; pointer-events: none; } .world__rail a { position: relative; } }
+
+/* Téléphone en portrait : les maquettes d'Aubaine (trois téléphones) sont réduites pour que la scène tienne dans l'écran et soit épinglée comme les autres. */
+@media (max-width: 900px) and (orientation: portrait) and (min-height: 700px) { .world__shots--phones { height: min(32svh, 440px); } }

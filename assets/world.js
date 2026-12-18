@@ -12,6 +12,44 @@ function giveUp() {
   world.classList.add('is-static');
 }
 
+// Une scène reste en place pendant que le décor avance seulement si elle tient entre l'en-tête et le bas de l'écran ; sinon elle défile normalement, sans rien couper.
+// Mesuré en svh comme le CSS, pour que la barre d'adresse d'un téléphone ne fasse pas basculer les scènes en plein défilement.
+function fitScenes() {
+  const probe = document.createElement('i');
+  probe.style.cssText = 'position:absolute;visibility:hidden;height:100svh;width:0';
+  const rest = document.createElement('i');
+  rest.style.cssText = 'position:absolute;visibility:hidden;width:0;height:var(--rest)';
+  world.append(probe, rest);
+  const frame = probe.offsetHeight - parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) - rest.offsetHeight;
+  probe.remove();
+  rest.remove();
+  for (const station of world.querySelectorAll('[data-station]')) {
+    const pin = station.querySelector('.world__pin');
+    pin.style.minHeight = '0';
+    const natural = pin.offsetHeight;
+    pin.style.minHeight = '';
+    station.classList.toggle('is-tall', natural > frame + 2);
+  }
+}
+if (world && !world.classList.contains('is-static')) {
+  // Premier calcul une fois les polices prêtes : la page change de hauteur à ce moment, donc on remet ensuite sur la scène demandée par l'adresse (#etape-N, changement de langue) si la personne n'a pas encore défilé.
+  let moved = false;
+  for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(type, () => { moved = true; }, { once: true, passive: true });
+  const settle = () => {
+    fitScenes();
+    if (!moved && location.hash.length > 1) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: 'instant' });
+  };
+  Promise.race([document.fonts?.ready, new Promise((done) => setTimeout(done, 1500))]).then(settle);
+  let fitTimer = 0;
+  let fitWidth = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth === fitWidth) return;
+    fitWidth = innerWidth;
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(fitScenes, 120);
+  });
+}
+
 // Barre du parcours : indépendante de la 3D.
 const bar = world?.querySelector('.world__nav');
 if (bar) {
@@ -24,6 +62,9 @@ if (bar) {
   const after = ['#competences', '#parcours'].find((id) => document.querySelector(id));
   const next = bar.querySelector('[data-next]');
   const lang = document.querySelector('.lang-switch');
+  const where = bar.parentElement.querySelector('[data-where]');
+  const whereNow = where?.querySelector('[data-where-now]');
+  const whereBar = where?.querySelector('[data-where-bar]');
   const otherPage = lang?.getAttribute('href');
   const spy = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -34,6 +75,9 @@ if (bar) {
       rail.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')));
       now.textContent = step ? step.textContent : entry.target.querySelector('h2, h3').textContent;
       count.textContent = step ? `${i + 1}/${steps.length}` : '';
+      if (whereNow) whereNow.textContent = step ? `${i + 1}/${steps.length}  ${step.textContent}` : entry.target.querySelector('h2, h3').textContent;
+      whereBar?.style.setProperty('--p', `${Math.min(100, Math.round(((i + 1) / steps.length) * 100))}%`);
+      where?.classList.toggle('is-done', !step);
       bar.querySelector('[data-prev]').setAttribute('href', i > 0 ? `#${targets[i - 1].id}` : '#main');
       const following = i < targets.length - 1 ? `#${targets[i + 1].id}` : after;
       next.style.visibility = following ? '' : 'hidden';
@@ -50,6 +94,7 @@ if (bar) {
     const off = box.top >= innerHeight * 0.5 || box.bottom <= innerHeight * 0.5;
     bar.classList.toggle('is-off', off);
     railList?.classList.toggle('is-off', off);
+    where?.classList.toggle('is-off', off);
     if (box.bottom < innerHeight * 0.8 || box.top >= innerHeight * 0.5) menu.open = false;
   };
   addEventListener('scroll', onScroll, { passive: true });

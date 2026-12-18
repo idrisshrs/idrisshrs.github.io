@@ -1962,7 +1962,7 @@ html:not(.js) .world__step { display: none; }
 
 /* ---------- Ordinateur : la capture en grand d'un côté, le texte de l'autre, en alternance ---------- */
 @media (min-width: 901px) and (min-height: 600px) {
-  .world__station:not(.world__finale) { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); align-items: center; column-gap: clamp(2.5rem, 5vw, 6rem); width: min(1320px, calc(100% - 2 * var(--gutter))); margin-inline: auto; padding-inline: 0; padding-block: 5.6rem 3rem; }
+  .world__station:not(.world__finale) { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); align-items: center; column-gap: clamp(2.5rem, 5vw, 6rem); width: min(1320px, calc(100% - 2 * var(--gutter))); margin-inline: auto; padding-inline: 0; padding-block: 5.6rem 3rem; min-height: calc(150svh - var(--header-h)); }
   .world__station:not(.world__finale):nth-of-type(even) { grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr); }
   .world__station:not(.world__finale) .world__shots { grid-column: 2; grid-row: 1; width: 100%; margin: 0; }
   .world__station:not(.world__finale):nth-of-type(even) .world__shots { grid-column: 1; }
@@ -1980,4 +1980,22 @@ html:not(.js) .world__step { display: none; }
 @media (min-width: 901px) and (min-height: 600px) {
   .world__station:not(.world__finale) .world__card.container { position: relative; z-index: 1; }
   .world__station:not(.world__finale) .world__card.container::before { content: ""; position: absolute; inset: -3rem -2rem -3rem -4rem; z-index: -1; background: radial-gradient(closest-side, rgba(7, 8, 10, .82), rgba(7, 8, 10, 0)); pointer-events: none; }
+}
+
+/* Disponibilités sur ordinateur : un bloc lisible à gauche, la route entière à droite. */
+@media (min-width: 901px) and (min-height: 600px) {
+  .world__finale { min-height: calc(120svh - var(--header-h)); }
+  .world__finale .world__card { position: relative; z-index: 1; width: min(1320px, calc(100% - 2 * var(--gutter))); margin-inline: auto; padding: 0; }
+  .world__finale .world__card > * { max-width: 32rem; }
+  .world__finale .world__card::before { content: ""; position: absolute; z-index: -1; inset: -3rem auto -3rem -4rem; width: 44rem; background: radial-gradient(closest-side, rgba(7, 8, 10, .85), rgba(7, 8, 10, 0)); pointer-events: none; }
+  .world__finale .world__title { font-size: clamp(3rem, 1.6rem + 3.4vw, 5.2rem); margin-bottom: 1.2rem; }
+  .world__dates { gap: 1.4rem; margin: 0 0 1.8rem; }
+  .world__dates dt { font-size: 1.1rem; }
+  .world__dates dd { font-size: 2.6rem; }
+  .world__dates dd span { font-size: 1rem; margin-top: 0.3rem; }
+}
+
+/* Ordinateur : la capture de Chatbot IAM est large et vide à droite ; on cadre la conversation et son menu. */
+@media (min-width: 901px) {
+  [data-k="iam"] .world__shots:not(.world__shots--phones) > * { --fx: 12%; --fy: 34%; --z: 1.3; }
 }

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" class="no-js" data-theme="dark" data-motion="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Local RAG assistant on a video corpus · Idriss Haroussi</title>
+<meta name="description" content="A complete chain I built alone: automated download of public videos (YouTube, Shorts, TikTok), Whisper transcription on a graphics card, cleaning, a corpus…">
+<meta name="robots" content="index,follow">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0c0c0e">
+<script>(function(){var d=document.documentElement;d.classList.remove('no-js');d.classList.add('js');var t='dark';try{t=localStorage.getItem('ih-theme')||'dark'}catch(e){}d.dataset.theme=t==='light'?'light':'dark';var m='auto';try{m=localStorage.getItem('ih-motion')||'auto'}catch(e){}var r=false;try{r=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}d.dataset.motion=(m==='off'||(m==='auto'&&r))?'off':'on';setTimeout(function(){if(!window.ihReady)d.classList.remove('js')},4000)})();</script>
+<link rel="canonical" href="https://idrisshrs.github.io/en/lab/assistant-rag-local/">
+<link rel="alternate" hreflang="en" href="https://idrisshrs.github.io/en/lab/assistant-rag-local/"><link rel="alternate" hreflang="fr" href="https://idrisshrs.github.io/laboratoire/assistant-rag-local/"><link rel="alternate" hreflang="x-default" href="https://idrisshrs.github.io/laboratoire/assistant-rag-local/">
+<meta property="og:title" content="Local RAG assistant on a video corpus · Idriss Haroussi">
+<meta property="og:description" content="A complete chain I built alone: automated download of public videos (YouTube, Shorts, TikTok), Whisper transcription on a graphics card, cleaning, a corpus…">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Idriss Haroussi">
+<meta property="og:url" content="https://idrisshrs.github.io/en/lab/assistant-rag-local/">
+<meta property="og:image" content="https://idrisshrs.github.io/assets/og-en.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Idriss Haroussi’s monogram and name"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../../assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../../assets/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/site.css">
+
+
+</head>
+<body data-page="lab-entry" class="tone-paper" data-zoom-open="Enlarge" data-zoom-close="Close" data-zoom-prev="Previous image" data-zoom-next="Next image" data-zoom-count="{i} of {n}">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__bar">
+    <a class="wordmark" href="../../../en/"><span class="wordmark__mark" aria-hidden="true">IH</span><span class="wordmark__name">Idriss Haroussi</span><span class="sr-only">, home</span></a>
+    
+    <nav class="site-nav" aria-label="Main navigation">
+      <ul><li><a href="../../../en/projects/" aria-current="page">Projects</a></li><li><a href="../../../en/about/">Background</a></li><li><a href="../../../en/services/">Services</a></li><li><a href="../../../en/contact/">Contact</a></li></ul>
+    </nav>
+    <div class="head-tools">
+      <a class="head-cv" href="../../../en/cv/">CV</a>
+      <a class="lang-switch" href="../../../laboratoire/assistant-rag-local/" hreflang="fr" lang="fr" aria-label="FR : passer en français">FR</a>
+      <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-label="Switch to light theme" data-l-light="Switch to light theme" data-l-dark="Switch to dark theme"><svg class="icon icon--sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="icon icon--moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <details class="menu" data-menu>
+        <summary class="icon-btn" aria-label="Menu"><svg class="icon " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+        <div class="menu__panel">
+          <ul><li><a href="../../../en/projects/" aria-current="page">Projects</a></li><li><a href="../../../en/about/">Background</a></li><li><a href="../../../en/services/">Services</a></li><li><a href="../../../en/contact/">Contact</a></li><li><a href="../../../en/lab/">Lab</a></li><li><a href="../../../en/education/">Education</a></li><li><a href="../../../en/cv/">CV</a></li></ul>
+        </div>
+      </details>
+    </div>
+  </div>
+  <div class="site-header__progress" aria-hidden="true"></div>
+</header>
+<main id="main" tabindex="-1">
+
+<header class="page-head">
+    <div class="container">
+      <a class="back" href="../../../en/lab/"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M16 10H5M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> Lab</a>
+      <p class="eyebrow">Download · GPU transcription · versioned corpus · local RAG</p>
+      <h1 id="case-title" data-scramble>Local RAG assistant on a video corpus</h1>
+      <p class="page-head__lead">From a public video to an assistant you can question, entirely on my own PC.</p>
+      <div class="entry-intro">
+        <p class="case-hero__summary">A complete chain I built alone: automated download of public videos (YouTube, Shorts, TikTok), Whisper transcription on a graphics card, cleaning, a corpus versioned every month, then indexing in AnythingLLM and answers from a local model served by LM Studio.</p><details class="case-hero__more"><summary>Read more</summary><p class="case-hero__summary">The videos belong to third parties: the corpus stays private and is neither shown nor published.</p></details>
+        <p class="entry-intro__role">Individual project: I designed, installed and ran the chain, with code assistants. No partner, no client.</p>
+        <p class="tags"><span data-team="solo">Personal local-AI project</span><span data-team="solo">Individual project</span></p>
+        <div class="case-hero__stamps"></div>
+        
+      </div>
+      <p class="page-head__actions">
+        
+        
+        
+      </p>
+    </div>
+  </header>
+  <div class="container entry-identity" aria-label="Project identity card"><dl class="identity"><div><dt>Framework</dt><dd>Personal project, June to September 2026</dd></div><div><dt>Corpus</dt><dd>Public third-party videos: never published, no excerpt, no name</dd></div><div><dt>Stack</dt><dd>yt-dlp, Whisper and Faster-Whisper on CUDA, Python, AnythingLLM, LM Studio, Windows</dd></div><div><dt>Hardware</dt><dd>A single PC with a recent graphics card: nothing leaves for an online service</dd></div></dl></div>
+<section class="case-facts" aria-label="Key figures"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">3</span><span class="fact__label">video sources downloaded without duplicates: long YouTube, Shorts and TikTok, one archive per source</span></li><li class="fact"><span class="fact__value">782</span><span class="fact__label">videos transcribed on a second corpus, classified batch by batch with a failure report</span></li><li class="fact"><span class="fact__value">1 500 / 200</span><span class="fact__label">segment size and overlap chosen for indexing</span></li></ul></div></section>
+<section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
+      <div class="container chapter__grid">
+        <p class="eyebrow" id="h-probleme">The problem</p>
+        <p class="statement">Hundreds of hours of video cannot be browsed: you need text, a clean base, and a way to question that base without sending anything to an online service.</p>
+        <div class="chapter__aside"><p>The hard part is not the model, it is the chain: fetch, transcribe, clean and index without redoing what is already done.</p></div>
+      </div>
+    </section><section class="chapter chapter--diagram" id="architecture" aria-labelledby="h-architecture">
+      <div class="container">
+        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">02</span><div><h2 class="chapter__title" id="h-architecture">From the video to the assistant</h2></div></header>
+        <p class="chapter__lead"><span class="stamp stamp--flat" data-kind="diagram" title="An explanation drawn from reading the code and the project documentation. It is not a screenshot."><span class="stamp__mark" aria-hidden="true"></span>Diagram</span> Diagram drawn from the project documentation: each step produces files and can be rerun on its own.</p>
+        <figure class="diagram diagram--paper" data-cols="6">
+    <div class="diagram__canvas"><svg class="diagram__h" viewBox="0 0 1512 164" role="img" aria-labelledby="dg-t-architecture-21-h-h dg-d-architecture-21-h-h" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><title id="dg-t-architecture-21-h-h">From the video to the assistant</title><desc id="dg-d-architecture-21-h-h">Diagram drawn from the project documentation: each step produces files and can be rerun on its own.</desc><defs><marker id="dg-arrow-architecture-21-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1.5 9 5 1 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path class="dg-edge" d="M212 82 C244 82 244 82 276 82" marker-end="url(#dg-arrow-architecture-21-h)"/><path class="dg-flow" d="M212 82 C244 82 244 82 276 82" aria-hidden="true"/><circle class="dg-port" cx="212" cy="82" r="3.4"/><circle class="dg-port" cx="276" cy="82" r="3.4"/><path class="dg-edge" d="M468 82 C500 82 500 82 532 82" marker-end="url(#dg-arrow-architecture-21-h)"/><path class="dg-flow" d="M468 82 C500 82 500 82 532 82" aria-hidden="true"/><circle class="dg-port" cx="468" cy="82" r="3.4"/><circle class="dg-port" cx="532" cy="82" r="3.4"/><path class="dg-edge" d="M724 82 C756 82 756 82 788 82" marker-end="url(#dg-arrow-architecture-21-h)"/><path class="dg-flow" d="M724 82 C756 82 756 82 788 82" aria-hidden="true"/><circle class="dg-port" cx="724" cy="82" r="3.4"/><circle class="dg-port" cx="788" cy="82" r="3.4"/><path class="dg-edge" d="M980 82 C1012 82 1012 82 1044 82" marker-end="url(#dg-arrow-architecture-21-h)"/><path class="dg-flow" d="M980 82 C1012 82 1012 82 1044 82" aria-hidden="true"/><circle class="dg-port" cx="980" cy="82" r="3.4"/><circle class="dg-port" cx="1044" cy="82" r="3.4"/><path class="dg-edge" d="M1236 82 C1268 82 1268 82 1300 82" marker-end="url(#dg-arrow-architecture-21-h)"/><path class="dg-flow" d="M1236 82 C1268 82 1268 82 1300 82" aria-hidden="true"/><circle class="dg-port" cx="1236" cy="82" r="3.4"/><circle class="dg-port" cx="1300" cy="82" r="3.4"/><g class="dg-node dg-node--store"><rect class="dg-box" x="20" y="37" width="192" height="90" rx="10"/><line class="dg-store-line" x1="20" y1="46" x2="212" y2="46"/><text class="dg-label" x="34" y="66">Public videos</text><text class="dg-sub" x="34" y="89">YouTube, Shorts, TikTok;</text><text class="dg-sub" x="34" y="106">one archive per source</text></g><g class="dg-node dg-node--component"><rect class="dg-box" x="276" y="37" width="192" height="90" rx="10"/><text class="dg-label" x="290" y="66">Download</text><text class="dg-sub" x="290" y="89">yt-dlp, scheduled task</text><text class="dg-sub" x="290" y="106">every week</text></g><g class="dg-node dg-node--component"><rect class="dg-box" x="532" y="20" width="192" height="124" rx="10"/><text class="dg-label" x="546" y="49">Transcription</text><text class="dg-sub" x="546" y="72">Whisper on a graphics</text><text class="dg-sub" x="546" y="89">card, one text per</text><text class="dg-sub" x="546" y="106">video, existing ones are</text><text class="dg-sub" x="546" y="123">skipped</text></g><g class="dg-node dg-node--component"><rect class="dg-box" x="788" y="20" width="192" height="124" rx="10"/><text class="dg-label" x="802" y="49">Cleaning and corpus</text><text class="dg-sub" x="802" y="72">tags removed, too-short</text><text class="dg-sub" x="802" y="89">files dropped, one</text><text class="dg-sub" x="802" y="106">versioned corpus per</text><text class="dg-sub" x="802" y="123">month with its manifest</text></g><g class="dg-node dg-node--component"><rect class="dg-box" x="1044" y="28.5" width="192" height="107" rx="10"/><text class="dg-label" x="1058" y="57.5">Index</text><text class="dg-sub" x="1058" y="80.5">AnythingLLM:</text><text class="dg-sub" x="1058" y="97.5">1,500-character</text><text class="dg-sub" x="1058" y="114.5">segments, 200 overlap</text></g><g class="dg-node dg-node--unproven"><rect class="dg-box" x="1300" y="28.5" width="192" height="107" rx="10"/><text class="dg-label" x="1314" y="57.5">Local assistant</text><text class="dg-sub" x="1314" y="80.5">model served by LM</text><text class="dg-sub" x="1314" y="97.5">Studio, instructed to</text><text class="dg-sub" x="1314" y="114.5">answer from the base</text></g><g class="dg-badge" transform="translate(244 82)"><circle r="12.5"/><text y="4.7">1</text></g><g class="dg-badge" transform="translate(500 82)"><circle r="12.5"/><text y="4.7">2</text></g><g class="dg-badge" transform="translate(756 82)"><circle r="12.5"/><text y="4.7">3</text></g><g class="dg-badge" transform="translate(1012 82)"><circle r="12.5"/><text y="4.7">4</text></g><g class="dg-badge" transform="translate(1268 82)"><circle r="12.5"/><text y="4.7">5</text></g></svg><svg class="diagram__v" viewBox="0 0 352 814" role="img" aria-labelledby="dg-t-architecture-21-v-v dg-d-architecture-21-v-v" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><title id="dg-t-architecture-21-v-v">From the video to the assistant</title><desc id="dg-d-architecture-21-v-v">Diagram drawn from the project documentation: each step produces files and can be rerun on its own.</desc><defs><marker id="dg-arrow-architecture-21-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1.5 9 5 1 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path class="dg-edge" d="M176 102 C176 127 176 127 176 152" marker-end="url(#dg-arrow-architecture-21-v)"/><path class="dg-flow" d="M176 102 C176 127 176 127 176 152" aria-hidden="true"/><circle class="dg-port" cx="176" cy="102" r="3.4"/><circle class="dg-port" cx="176" cy="152" r="3.4"/><path class="dg-edge" d="M176 225 C176 250 176 250 176 275" marker-end="url(#dg-arrow-architecture-21-v)"/><path class="dg-flow" d="M176 225 C176 250 176 250 176 275" aria-hidden="true"/><circle class="dg-port" cx="176" cy="225" r="3.4"/><circle class="dg-port" cx="176" cy="275" r="3.4"/><path class="dg-edge" d="M176 365 C176 390 176 390 176 415" marker-end="url(#dg-arrow-architecture-21-v)"/><path class="dg-flow" d="M176 365 C176 390 176 390 176 415" aria-hidden="true"/><circle class="dg-port" cx="176" cy="365" r="3.4"/><circle class="dg-port" cx="176" cy="415" r="3.4"/><path class="dg-edge" d="M176 522 C176 547 176 547 176 572" marker-end="url(#dg-arrow-architecture-21-v)"/><path class="dg-flow" d="M176 522 C176 547 176 547 176 572" aria-hidden="true"/><circle class="dg-port" cx="176" cy="522" r="3.4"/><circle class="dg-port" cx="176" cy="572" r="3.4"/><path class="dg-edge" d="M176 662 C176 687 176 687 176 712" marker-end="url(#dg-arrow-architecture-21-v)"/><path class="dg-flow" d="M176 662 C176 687 176 687 176 712" aria-hidden="true"/><circle class="dg-port" cx="176" cy="662" r="3.4"/><circle class="dg-port" cx="176" cy="712" r="3.4"/><g class="dg-node dg-node--store"><rect class="dg-box" x="26" y="12" width="300" height="90" rx="10"/><line class="dg-store-line" x1="26" y1="21" x2="326" y2="21"/><text class="dg-label" x="40" y="41">Public videos</text><text class="dg-sub" x="40" y="64">YouTube, Shorts, TikTok; one archive per</text><text class="dg-sub" x="40" y="81">source</text></g><g class="dg-node dg-node--component"><rect class="dg-box" x="26" y="152" width="300" height="73" rx="10"/><text class="dg-label" x="40" y="181">Download</text><text class="dg-sub" x="40" y="204">yt-dlp, scheduled task every week</text></g><g class="dg-node dg-node--component"><rect class="dg-box" x="26" y="275" width="300" height="90" rx="10"/><text class="dg-label" x="40" y="304">Transcription</text><text class="dg-sub" x="40" y="327">Whisper on a graphics card, one text per</text><text class="dg-sub" x="40" y="344">video, existing ones are skipped</text></g><g class="dg-node dg-node--component"><rect class="dg-box" x="26" y="415" width="300" height="107" rx="10"/><text class="dg-label" x="40" y="444">Cleaning and corpus</text><text class="dg-sub" x="40" y="467">tags removed, too-short files dropped,</text><text class="dg-sub" x="40" y="484">one versioned corpus per month with its</text><text class="dg-sub" x="40" y="501">manifest</text></g><g class="dg-node dg-node--component"><rect class="dg-box" x="26" y="572" width="300" height="90" rx="10"/><text class="dg-label" x="40" y="601">Index</text><text class="dg-sub" x="40" y="624">AnythingLLM: 1,500-character segments,</text><text class="dg-sub" x="40" y="641">200 overlap</text></g><g class="dg-node dg-node--unproven"><rect class="dg-box" x="26" y="712" width="300" height="90" rx="10"/><text class="dg-label" x="40" y="741">Local assistant</text><text class="dg-sub" x="40" y="764">model served by LM Studio, instructed to</text><text class="dg-sub" x="40" y="781">answer from the base</text></g><g class="dg-badge" transform="translate(176 127)"><circle r="12.5"/><text y="4.7">1</text></g><g class="dg-badge" transform="translate(176 250)"><circle r="12.5"/><text y="4.7">2</text></g><g class="dg-badge" transform="translate(176 390)"><circle r="12.5"/><text y="4.7">3</text></g><g class="dg-badge" transform="translate(176 547)"><circle r="12.5"/><text y="4.7">4</text></g><g class="dg-badge" transform="translate(176 687)"><circle r="12.5"/><text y="4.7">5</text></g></svg></div>
+    <ul class="diagram__legend" aria-label="Diagram key"><li><svg class="dg-swatch dg-node dg-node--component" viewBox="0 0 28 18" width="28" height="18" aria-hidden="true" focusable="false"><rect class="dg-box" x="1" y="2" width="26" height="14" rx="4"/></svg><span>Component</span></li><li><svg class="dg-swatch dg-node dg-node--store" viewBox="0 0 28 18" width="28" height="18" aria-hidden="true" focusable="false"><rect class="dg-box" x="1" y="2" width="26" height="14" rx="3"/><line class="dg-store-line" x1="1" y1="6" x2="27" y2="6"/></svg><span>Data</span></li><li><svg class="dg-swatch dg-node dg-node--unproven" viewBox="0 0 28 18" width="28" height="18" aria-hidden="true" focusable="false"><rect class="dg-box" x="1" y="2" width="26" height="14" rx="4"/></svg><span>Partial</span></li></ul>
+    <details class="diagram__fold"><summary>Step-by-step reading of the diagram</summary><ol class="diagram__steps" aria-label="Step-by-step reading of the diagram"><li><span class="diagram__n" aria-hidden="true">1</span><span><b>Public videos</b> → <b>Download</b> · Links already seen are not downloaded again.</span></li><li><span class="diagram__n" aria-hidden="true">2</span><span><b>Download</b> → <b>Transcription</b> · Only videos without a transcript are processed.</span></li><li><span class="diagram__n" aria-hidden="true">3</span><span><b>Transcription</b> → <b>Cleaning and corpus</b> · The raw text remains the source of truth.</span></li><li><span class="diagram__n" aria-hidden="true">4</span><span><b>Cleaning and corpus</b> → <b>Index</b> · The month’s corpus is imported into the workspace.</span></li><li><span class="diagram__n" aria-hidden="true">5</span><span><b>Index</b> → <b>Local assistant</b> · The model answers from the retrieved passages.</span></li></ol></details>
+  </figure>
+        
+      </div>
+    </section>
+
+<section class="annexes" id="annexes" aria-labelledby="annexes-title">
+  <div class="container">
+    <h2 class="annexes__title" id="annexes-title">Details</h2>
+    <div class="annexes__list"><details class="annex" data-annex><summary><span class="annex__title">Three decisions that matter</span></summary><div class="annex__body"><section class="chapter chapter--decisions" id="decisions" aria-labelledby="h-decisions">
+      <div class="container">
+        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-decisions">Three decisions that matter</h2></div></header>
+        <ol class="decisions"><li class="decision">
+          <span class="decision__n" aria-hidden="true">1</span>
+          <div class="decision__body">
+            <h3>Everything can be rerun without redoing.</h3>
+            <p>Each source has its archive file, transcription skips videos already processed and a scheduled task reruns the download every week. An error on one video does not stop the batch.</p>
+            
+          </div>
+          
+        </li><li class="decision">
+          <span class="decision__n" aria-hidden="true">2</span>
+          <div class="decision__body">
+            <h3>The raw text stays the truth, the corpus is rebuilt.</h3>
+            <p>Cleaning never touches the original transcripts. Every month a script assembles a dated corpus with a manifest, and a &quot;latest version&quot; copy is used for the import.</p>
+            
+          </div>
+          
+        </li><li class="decision">
+          <span class="decision__n" aria-hidden="true">3</span>
+          <div class="decision__body">
+            <h3>A real hardware problem solved.</h3>
+            <p>A Blackwell-generation graphics card refused the standard PyTorch builds (&quot;no kernel image&quot; error). Moving to a nightly build compiled for CUDA 12.8 unblocked the transcription.</p>
+            
+          </div>
+          
+        </li></ol>
+        
+      </div>
+    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Features</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
+      <div class="container">
+        <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-capacites">Features</h2></div></header>
+        
+        <div class="caps-wrap"><table class="caps">
+    <caption class="sr-only">Features</caption>
+    <thead><tr><th scope="col">Capability</th><th scope="col">State</th><th scope="col">Detail</th></tr></thead>
+    <tbody><tr data-state="demonstrated">
+      <th scope="row">Incremental download of three sources, scheduled every week</th>
+      <td><span class="state" data-state="demonstrated" title="A test, a run or a dated result establishes it, within the limits written next to it."><i aria-hidden="true"></i>Demonstrated</span></td>
+      <td><span class="caps__note">From the documentation and configuration; not rerun for this site.</span><sup class="fn" aria-label="Sources 1">[1]</sup></td>
+    </tr><tr data-state="demonstrated">
+      <th scope="row">GPU transcription, rerunnable, with a versioned corpus</th>
+      <td><span class="state" data-state="demonstrated" title="A test, a run or a dated result establishes it, within the limits written next to it."><i aria-hidden="true"></i>Demonstrated</span></td>
+      <td><span class="caps__note">From the documentation; not rerun.</span><sup class="fn" aria-label="Sources 1">[1]</sup></td>
+    </tr><tr data-state="demonstrated">
+      <th scope="row">Second corpus: 782 videos transcribed, audited batches, report of failed media</th>
+      <td><span class="state" data-state="demonstrated" title="A test, a run or a dated result establishes it, within the limits written next to it."><i aria-hidden="true"></i>Demonstrated</span></td>
+      <td><span class="caps__note">From the batch reports; not rerun.</span><sup class="fn" aria-label="Sources 2">[2]</sup></td>
+    </tr><tr data-state="code">
+      <th scope="row">Indexing in AnythingLLM and a local model connected through LM Studio</th>
+      <td><span class="state" data-state="code" title="The code exists and has been read; this site does not establish that it works."><i aria-hidden="true"></i>Code present</span></td>
+      <td><span class="caps__note">Documented configuration; indexing settings chosen by me.</span><sup class="fn" aria-label="Sources 1">[1]</sup></td>
+    </tr><tr data-state="unverified">
+      <th scope="row">Answer quality of the assistant</th>
+      <td><span class="state" data-state="unverified" title="Described in the project&#39;s report, repository or plan."><i aria-hidden="true"></i>Described</span></td>
+      <td></td>
+    </tr><tr data-state="unverified">
+      <th scope="row">Gain brought by document retrieval</th>
+      <td><span class="state" data-state="unverified" title="Described in the project&#39;s report, repository or plan."><i aria-hidden="true"></i>Described</span></td>
+      <td></td>
+    </tr></tbody>
+  </table></div>
+  <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> Project documentation (white paper, configuration log, batch reports) re-read on 18/12/2026; nothing rerun.</li><li><span class="fn-list__n">[2]</span> Project coverage and batch reports, taken during the audit of 13/10/2026; not replayed. Corpus cannot be published.</li></ol>
+        
+      </div>
+    </section></div></details></div>
+  </div>
+</section>
+<section class="next" aria-label="Next">
+    <div class="container">
+      <div class="next__head">
+        <div><p class="eyebrow">Also worth a look</p></div>
+        <div class="next__links"><a class="btn btn--ghost" href="../../../en/lab/">The whole lab</a></div>
+      </div>
+      <ul class="next__list"><li><a class="next__item" href="../../../en/lab/oceanview/"><span class="next__tier">University project</span><span class="next__title">OcéanView, ocean indicators</span><span class="next__tag">From raw scientific files to an interactive map: sea-surface temperature, salinity and chlorophyll.</span><span class="index__go"><span>Open</span><svg class="arrow" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="next__item" href="../../../en/lab/diplomaatique/"><span class="next__tier">University project</span><span class="next__title">Diplomaatique</span><span class="next__tag">Turning prefecture orders into structured data.</span><span class="index__go"><span>Open</span><svg class="arrow" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li><li><a class="next__item" href="../../../en/lab/hub-eau/"><span class="next__tier">University project</span><span class="next__title">Hub&#39;Eau, water withdrawals</span><span class="next__tag">Visualising water withdrawals in France: reference data in a database, measurements read on demand.</span><span class="index__go"><span>Open</span><svg class="arrow" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li></ul>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__id">
+      <p class="site-footer__name">Idriss Haroussi</p>
+      <p class="site-footer__line">Software developer | Backend, applied AI and automation</p>
+      <p class="site-footer__mail"><a href="mailto:idriss.haroussi.pro@gmail.com">Email me</a></p>
+      <ul class="site-footer__social"><li><a href="https://github.com/idrisshrs" rel="me noopener">GitHub <svg class="icon icon--out" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li><li><a href="https://www.linkedin.com/in/idriss-haroussi/" rel="me noopener">LinkedIn <svg class="icon icon--out" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li></ul>
+    </div>
+    <nav aria-label="Footer"><ul class="site-footer__nav">
+      <li><a href="../../../en/projects/">Projects</a></li><li><a href="../../../en/about/">Background</a></li><li><a href="../../../en/services/">Services</a></li><li><a href="../../../en/lab/">Lab</a></li><li><a href="../../../en/education/">Education</a></li><li><a href="../../../en/cv/">CV</a></li><li><a href="../../../en/contact/">Contact</a></li>
+      <li><a href="#capacites">Read this page&#39;s evidence</a></li>
+    </ul></nav>
+  </div>
+  <div class="container"></div>
+</footer>
+
+<script src="../../../assets/site.js" defer></script>
+
+
+</body>
+</html>

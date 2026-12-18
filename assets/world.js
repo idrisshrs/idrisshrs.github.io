@@ -315,7 +315,9 @@ async function start() {
 
     // Le texte et la capture arrivent ensemble, avec une légère bascule : ils ne se croisent pas en route.
     captions.forEach((els, i) => {
-      const d = moving() ? Math.max(-1, Math.min(1, i - target)) : 0;
+      // Plateau : tant qu'on est près de l'arrêt, texte et capture restent à plat ; la bascule ne joue que sur le reste du trajet.
+      const raw = moving() ? Math.max(-1, Math.min(1, i - target)) : 0;
+      const d = Math.sign(raw) * Math.max(0, Math.abs(raw) - 0.22) / 0.78;
       for (const el of els) {
         el.style.setProperty('--d', d.toFixed(3));
       }
@@ -341,7 +343,7 @@ async function start() {
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
     last = now;
     // Animations coupées : le décor reste fixe, il ne suit pas le défilement.
-    current = moving() ? current + (target - current) * (1 - Math.exp(-dt * 6)) : 0;
+    current = moving() ? current + (target - current) * (1 - Math.exp(-dt * 3.6)) : 0;
     place(now / 1000);
     play();
     renderer.render(scene, camera);

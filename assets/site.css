@@ -211,7 +211,8 @@ html[data-motion="on"] .pulse::after { animation: pulse 2.6s var(--ease-out) inf
 .menu__panel a { display: flex; align-items: center; min-height: 46px; padding: 0 0.9em; border-radius: var(--radius); text-decoration: none; font-weight: 520; }
 .menu__panel a:hover, .menu__panel a[aria-current="page"] { background: var(--surface-2); color: var(--text); }
 .menu__tools { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
-@media (min-width: 900px) { .menu__panel li:nth-child(-n+4), .menu__panel li:last-child { display: none; } }
+/* Sur ordinateur, la barre d'onglets et le bouton CV portent déjà ces pages : le menu ne garde que les autres. */
+@media (min-width: 900px) { .menu__panel .menu__dup, .menu--mobile { display: none; } }
 @media (max-width: 899px) {
   .site-nav { display: none; }
   .head-tools { margin-inline-start: auto; }
@@ -382,6 +383,7 @@ html[data-motion="off"] .step { transition: none; }
 .claims { display: grid; }
 .claim { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); padding: 24px 0; border-top: 1px solid var(--line); align-items: start; }
 .claim__level { padding-top: 0.15rem; }
+.claim--solo { grid-template-columns: 1fr; }
 .claim p:first-child { font-size: var(--step-0); max-width: 70ch; }
 .claim__src { margin-top: 0.5rem; max-width: 62ch; }
 .trials-big__list { display: grid; }
@@ -1725,6 +1727,8 @@ h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.06; letter
 .world .hero3__role { color: var(--dk-accent); font: 600 clamp(1.3rem, 1.1rem + 0.8vw, 1.75rem)/1.15 var(--font-display); max-width: 24ch; text-shadow: 0 2px 16px var(--dk-bg); }
 .world .hero3__seek { display: block; margin-top: 0.7rem; padding: 0; border: 0; background: none; max-width: 44ch; font-size: 0.98rem; line-height: 1.45; color: var(--dk-text-2); text-shadow: 0 1px 12px var(--dk-bg); }
 .world .hero3__seek strong { color: var(--dk-text); margin-right: 0.35em; }
+/* Voile discret : la traînée lumineuse de l'illustration passe sous cette ligne (contraste insuffisant, surtout sur mobile). */
+.world .hero3__seek { width: fit-content; max-width: min(44ch, 100%); margin-inline-start: -0.85rem; padding: 0.55rem 0.85rem; border-radius: 12px; background: color-mix(in srgb, var(--dk-bg) 76%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .world .hero3__cta { margin-top: 1.2rem; }
 .world .hero3__cta .btn:not(.btn--solid) { min-width: 44px; padding-inline: 1.2rem; border-color: var(--dk-line); background: color-mix(in srgb, var(--dk-bg) 62%, transparent); color: var(--dk-text); }
 

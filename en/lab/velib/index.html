@@ -32,7 +32,7 @@
     <a class="wordmark" href="../../../en/"><span class="wordmark__mark" aria-hidden="true">IH</span><span class="wordmark__name">Idriss Haroussi</span><span class="sr-only">, home</span></a>
     
     <nav class="site-nav" aria-label="Main navigation">
-      <ul><li><a href="../../../en/projects/" aria-current="page">Projects</a></li><li><a href="../../../en/about/">Background</a></li><li><a href="../../../en/services/">Services</a></li><li><a href="../../../en/contact/">Contact</a></li></ul>
+      <ul><li><a href="../../../en/projects/" aria-current="page">Projects</a></li><li><a href="../../../en/about/">Background</a></li><li><a href="../../../en/services/">What I bring</a></li><li><a href="../../../en/contact/">Contact</a></li></ul>
     </nav>
     <div class="head-tools">
       <a class="head-cv" href="../../../en/cv/">CV</a>
@@ -41,7 +41,7 @@
       <details class="menu" data-menu>
         <summary class="icon-btn" aria-label="Menu"><svg class="icon " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
         <div class="menu__panel">
-          <ul><li><a href="../../../en/projects/" aria-current="page">Projects</a></li><li><a href="../../../en/about/">Background</a></li><li><a href="../../../en/services/">Services</a></li><li><a href="../../../en/contact/">Contact</a></li><li><a href="../../../en/lab/">Lab</a></li><li><a href="../../../en/education/">Education</a></li><li><a href="../../../en/cv/">CV</a></li></ul>
+          <ul><li class="menu__dup"><a href="../../../en/projects/" aria-current="page">Projects</a></li><li class="menu__dup"><a href="../../../en/about/">Background</a></li><li class="menu__dup"><a href="../../../en/services/">What I bring</a></li><li class="menu__dup"><a href="../../../en/contact/">Contact</a></li><li><a href="../../../en/lab/">Lab</a></li><li><a href="../../../en/education/">Education</a></li><li class="menu__dup"><a href="../../../en/cv/">CV</a></li></ul>
         </div>
       </details>
     </div>
@@ -60,6 +60,7 @@
       
       <a class="btn btn--solid" href="#demo">Watch the demo<svg class="icon icon--arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       
+      <a class="btn" href="https://github.com/idrisshrs/Velib-Graph-Network-Optimizer" rel="noopener">Public repository on GitHub<svg class="icon icon--out" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
     </p>
   </div></header>
   <div class="container"><figure class="case2__cover" style="view-transition-name:vt-velib;view-transition-class:vt-case">
@@ -77,6 +78,19 @@
       <section class="case2__sec case2__sec--skills" data-reveal><h2>What this project exercised</h2><p>Graph structures, reference comparison and mapping.</p></section>
     </div>
   </div>
+  <section class="case-facts case-facts--brief" aria-label="Key figures"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">1 471</span><span class="fact__label">stations in the public repository’s dataset, converted into the vertices of a graph</span></li><li class="fact"><span class="fact__value">1</span><span class="fact__label">spanning-tree algorithm coded: Jarník–Prim, which the public repository’s script does not apply to the stations</span></li><li class="fact"><span class="fact__value">8</span><span class="fact__label">unit tests passing on an unpublished local working branch, with the spanning tree on the 1,471 stations</span></li></ul></div></section><section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
+    <div class="container">
+      <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limits</h2></div></header>
+      <div class="limits">
+        <div class="limits__panel limits__panel--un"><ul><li>Every edge of the graph weighs 1: the stations are not linked by a real distance. The public repository’s script shows the triangulation, not a spanning tree.</li><li>Capacity is 0 for 1,366 of the 1,471 stations in the snapshot: its term is neutralised in the distribution index.</li></ul></div>
+      </div>
+      <details class="more"><summary>All limits (4)</summary>
+        <div class="more__body limits">
+          <div class="limits__panel limits__panel--un"><ul><li>The 8 tests and the spanning-tree map come from unpublished local work; the distances of that tree are straight-line.</li><li>The data is a snapshot of March 2025, not updated: the project uses no real-time data.</li></ul></div>
+          
+        </div></details>
+    </div>
+  </section>
   
   
   <section class="block case2__media" id="visuels" aria-labelledby="visuels-title"><div class="container">
@@ -91,11 +105,11 @@
   <div class="container case2__proof">
     <details class="learned__proof" id="sources"><summary>Evidence and sources</summary>
       <p>The archive still has to be completed to attribute the graph class and the maps.</p>
-      <p class="learned__sources">Archived exercise and replay on open data.</p>
+      <p class="learned__sources">Sources: Archived exercise and replay on open data.</p>
       
     </details>
   </div>
-  <div class="container"><details class="annex-wrap" data-annex><summary>Technical details</summary><section class="case-facts" aria-label="Key figures"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">1 471</span><span class="fact__label">stations in the repository’s dataset, converted into the vertices of a graph</span></li><li class="fact"><span class="fact__value">1</span><span class="fact__label">spanning-tree algorithm coded: Jarník–Prim. The README announces Kruskal, which is not in the code</span></li><li class="fact"><span class="fact__value">8</span><span class="fact__label">unit tests passing on a working branch, with the spanning tree on the 1,471 stations</span></li></ul></div></section><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
+  <div class="container"><details class="annex-wrap" data-annex><summary>Technical details</summary><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-probleme">The problem</p>
         <p class="statement">How do you describe a network of several hundred stations so you can reason about it? The course project asks to model the stations as a graph, then study a connection that minimises the total distance while keeping the network connected.</p>
@@ -115,7 +129,7 @@
     </section><section class="chapter chapter--gallery" id="galerie" aria-labelledby="h-galerie">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">03</span><div><h2 class="chapter__title" id="h-galerie">The minimum spanning tree over the 1,471 stations</h2></div></header>
-        <p class="chapter__lead chapter__lead--wide" data-gallery-intro="full">A video and two captures of maps produced by the project’s code on its frozen dataset (Vélib&#39; open data): the minimum spanning tree links the 1,471 stations for 482.7 km in total, as the crow flies, then the Delaunay triangulation of the same stations. The tree map comes from a demonstration script added later, which calls the original Jarník–Prim method. No real-time data. University work whose team size is still to be confirmed: it is not presented as a personal project.</p>
+        <p class="chapter__lead chapter__lead--wide" data-gallery-intro="full">A video and two captures of maps produced by the project’s code on its frozen dataset (Vélib&#39; open data): the minimum spanning tree links the 1,471 stations for 482.7 km in total, as the crow flies, then the Delaunay triangulation of the same stations. The tree map comes from a demonstration script added in a local piece of work, not published in the repository, which calls the original Jarník–Prim method. No real-time data.</p>
         <div class="gal gal--video" data-count="1"><figure class="gfig gfig--video" data-media-kind="video">
     <div class="gfig__slates"><span class="gfig__meta" data-lb-meta><span class="stamp stamp--flat" data-kind="real" title="A recording or capture of a real run of a project&#39;s code (tests, scripts or the relaunched application) on real, public data: a dataset frozen in the repository, public documents or a local copy of a database."><span class="stamp__mark" aria-hidden="true"></span>Real run</span> <span class="gfig__date">19 November 2026</span> </span></div>
     <div class="vid" style="--ar:1280/720">
@@ -127,19 +141,19 @@
     <p class="vid__facts">Duration 39.9 s · no soundtrack · hints in French (subtitle track)</p>
   </div>
     <figcaption class="gfig__cap">
-      <span class="gfig__text" data-lb-cap>Minimum spanning tree computed by the project on the 1,471 stations (frozen open data): 482.7 km in total, then the Delaunay triangulation.</span><details class="proof"><summary>Evidence sheet</summary><dl><div><dt>Nature</dt><dd><b>Real run</b> That this code runs on this data on the given date, and what it produces. <span class="proof__no">Does not prove : An individual share in a team project, behaviour on other data, or a quality measured beyond the figures shown.</span></dd></div><div><dt>Source</dt><dd>Maps produced by the Vélib&#39; project’s code on the 1,471 stations of the repository’s dataset (frozen open data): minimum spanning tree of 482.7 km in total, from a demonstration script added later that calls the original Jarník–Prim method, then the Delaunay triangulation of the original script. Walkthrough recorded in the browser, without sound.</dd></div><div><dt>Capture date</dt><dd>19 November 2026</dd></div><div><dt>Source commit</dt><dd><code>de092fae</code></dd></div><div><dt>Publication right</dt><dd>Approved</dd></div><div><dt>Note</dt><dd>Walkthrough recorded in the browser at 1920 by 1080, reduced to 1280 by 720 for the web, without sound; short hints as an optional caption track, nothing burned in. One wait for the second map to load is cut. HTML maps produced by the project’s code on the repository’s dataset (frozen Vélib&#39; open data): the tree map comes from a demonstration script added later that calls the original Jarník–Prim method, the triangulation comes from the original script. Straight-line distances, no real-time data. University work whose team size is still to be confirmed.</dd></div></dl></details>
+      <span class="gfig__text" data-lb-cap>Minimum spanning tree computed by the project on the 1,471 stations (frozen open data): 482.7 km in total, then the Delaunay triangulation.</span><details class="proof"><summary>Evidence sheet</summary><dl><div><dt>Nature</dt><dd><b>Real run</b> That this code runs on this data on the given date, and what it produces. <span class="proof__no">Does not prove : An individual share in a team project, behaviour on other data, or a quality measured beyond the figures shown.</span></dd></div><div><dt>Source</dt><dd>Maps produced by the Vélib&#39; project’s code on the 1,471 stations of the repository’s dataset (frozen open data): minimum spanning tree of 482.7 km in total, from a demonstration script added later that calls the original Jarník–Prim method, then the Delaunay triangulation of the original script. Walkthrough recorded in the browser, without sound.</dd></div><div><dt>Capture date</dt><dd>19 November 2026</dd></div><div><dt>Publication right</dt><dd>Approved</dd></div><div><dt>Note</dt><dd>Walkthrough recorded in the browser at 1920 by 1080, reduced to 1280 by 720 for the web, without sound; short hints as an optional caption track, nothing burned in. One wait for the second map to load is cut. HTML maps produced by the project’s code on the repository’s dataset (frozen Vélib&#39; open data): the tree map comes from a demonstration script added later that calls the original Jarník–Prim method, the triangulation comes from the original script. Straight-line distances, no real-time data.</dd></div></dl></details>
     </figcaption>
   </figure></div><div class="gal gal--shot" data-count="2"><figure class="gfig gfig--shot" data-media-kind="screenshot">
     <div class="gfig__slates"><span class="gfig__meta" data-lb-meta><span class="stamp stamp--flat" data-kind="real" title="A recording or capture of a real run of a project&#39;s code (tests, scripts or the relaunched application) on real, public data: a dataset frozen in the repository, public documents or a local copy of a database."><span class="stamp__mark" aria-hidden="true"></span>Real run</span> <span class="gfig__date">19 November 2026</span> </span></div>
     <img class="gfig__img" src="../../../media/VEL-P-S-01-1400.webp" srcset="../../../media/VEL-P-S-01-640.webp 640w, ../../../media/VEL-P-S-01-1000.webp 1000w, ../../../media/VEL-P-S-01-1400.webp 1400w" sizes="(min-width: 900px) 440px, 94vw" width="1400" height="788" alt="OpenStreetMap map of central Paris: the red segments of the minimum spanning tree link neighbouring Vélib&#39; stations on both banks of the Seine." loading="lazy" decoding="async" data-media="VEL-P-S-01" data-zoom data-gallery="galerie" style="background-color:#d4ccc1;">
     <figcaption class="gfig__cap">
-      <details class="proof"><summary>Caption and evidence sheet</summary><p class="gfig__text" data-lb-cap>Zoom on central Paris: each red segment of the tree links two neighbouring stations.</p><dl><div><dt>Nature</dt><dd><b>Real run</b> That this code runs on this data on the given date, and what it produces. <span class="proof__no">Does not prove : An individual share in a team project, behaviour on other data, or a quality measured beyond the figures shown.</span></dd></div><div><dt>Source</dt><dd>Maps produced by the Vélib&#39; project’s code on the 1,471 stations of the repository’s dataset (frozen open data): minimum spanning tree of 482.7 km in total, from a demonstration script added later that calls the original Jarník–Prim method, then the Delaunay triangulation of the original script. Walkthrough recorded in the browser, without sound.</dd></div><div><dt>Capture date</dt><dd>19 November 2026</dd></div><div><dt>Source commit</dt><dd><code>de092fae</code></dd></div><div><dt>Publication right</dt><dd>Approved</dd></div><div><dt>Note</dt><dd>Screenshot at 1920 by 1080. HTML maps produced by the project’s code on the repository’s dataset (frozen Vélib&#39; open data): the tree map comes from a demonstration script added later that calls the original Jarník–Prim method, the triangulation comes from the original script. Straight-line distances, no real-time data. University work whose team size is still to be confirmed.</dd></div></dl></details>
+      <details class="proof"><summary>Caption and evidence sheet</summary><p class="gfig__text" data-lb-cap>Zoom on central Paris: each red segment of the tree links two neighbouring stations.</p><dl><div><dt>Nature</dt><dd><b>Real run</b> That this code runs on this data on the given date, and what it produces. <span class="proof__no">Does not prove : An individual share in a team project, behaviour on other data, or a quality measured beyond the figures shown.</span></dd></div><div><dt>Source</dt><dd>Maps produced by the Vélib&#39; project’s code on the 1,471 stations of the repository’s dataset (frozen open data): minimum spanning tree of 482.7 km in total, from a demonstration script added later that calls the original Jarník–Prim method, then the Delaunay triangulation of the original script. Walkthrough recorded in the browser, without sound.</dd></div><div><dt>Capture date</dt><dd>19 November 2026</dd></div><div><dt>Publication right</dt><dd>Approved</dd></div><div><dt>Note</dt><dd>Screenshot at 1920 by 1080. HTML maps produced by the project’s code on the repository’s dataset (frozen Vélib&#39; open data): the tree map comes from a demonstration script added later that calls the original Jarník–Prim method, the triangulation comes from the original script. Straight-line distances, no real-time data.</dd></div></dl></details>
     </figcaption>
   </figure><figure class="gfig gfig--shot" data-media-kind="screenshot">
     <div class="gfig__slates"><span class="gfig__meta" data-lb-meta><span class="stamp stamp--flat" data-kind="real" title="A recording or capture of a real run of a project&#39;s code (tests, scripts or the relaunched application) on real, public data: a dataset frozen in the repository, public documents or a local copy of a database."><span class="stamp__mark" aria-hidden="true"></span>Real run</span> <span class="gfig__date">19 November 2026</span> </span></div>
     <img class="gfig__img" src="../../../media/VEL-P-S-02-1400.webp" srcset="../../../media/VEL-P-S-02-640.webp 640w, ../../../media/VEL-P-S-02-1000.webp 1000w, ../../../media/VEL-P-S-02-1400.webp 1400w" sizes="(min-width: 900px) 440px, 94vw" width="1400" height="788" alt="Map of central Paris: the blue markers of the Vélib&#39; stations are linked by the red triangles of the Delaunay triangulation." loading="lazy" decoding="async" data-media="VEL-P-S-02" data-zoom data-gallery="galerie" style="background-color:#cabfbb;">
     <figcaption class="gfig__cap">
-      <details class="proof"><summary>Caption and evidence sheet</summary><p class="gfig__text" data-lb-cap>Delaunay triangulation of the same stations, produced by the project’s original script.</p><dl><div><dt>Nature</dt><dd><b>Real run</b> That this code runs on this data on the given date, and what it produces. <span class="proof__no">Does not prove : An individual share in a team project, behaviour on other data, or a quality measured beyond the figures shown.</span></dd></div><div><dt>Source</dt><dd>Maps produced by the Vélib&#39; project’s code on the 1,471 stations of the repository’s dataset (frozen open data): minimum spanning tree of 482.7 km in total, from a demonstration script added later that calls the original Jarník–Prim method, then the Delaunay triangulation of the original script. Walkthrough recorded in the browser, without sound.</dd></div><div><dt>Capture date</dt><dd>19 November 2026</dd></div><div><dt>Source commit</dt><dd><code>de092fae</code></dd></div><div><dt>Publication right</dt><dd>Approved</dd></div><div><dt>Note</dt><dd>Screenshot at 1920 by 1080. HTML maps produced by the project’s code on the repository’s dataset (frozen Vélib&#39; open data): the tree map comes from a demonstration script added later that calls the original Jarník–Prim method, the triangulation comes from the original script. Straight-line distances, no real-time data. University work whose team size is still to be confirmed.</dd></div></dl></details>
+      <details class="proof"><summary>Caption and evidence sheet</summary><p class="gfig__text" data-lb-cap>Delaunay triangulation of the same stations, produced by the project’s original script.</p><dl><div><dt>Nature</dt><dd><b>Real run</b> That this code runs on this data on the given date, and what it produces. <span class="proof__no">Does not prove : An individual share in a team project, behaviour on other data, or a quality measured beyond the figures shown.</span></dd></div><div><dt>Source</dt><dd>Maps produced by the Vélib&#39; project’s code on the 1,471 stations of the repository’s dataset (frozen open data): minimum spanning tree of 482.7 km in total, from a demonstration script added later that calls the original Jarník–Prim method, then the Delaunay triangulation of the original script. Walkthrough recorded in the browser, without sound.</dd></div><div><dt>Capture date</dt><dd>19 November 2026</dd></div><div><dt>Publication right</dt><dd>Approved</dd></div><div><dt>Note</dt><dd>Screenshot at 1920 by 1080. HTML maps produced by the project’s code on the repository’s dataset (frozen Vélib&#39; open data): the tree map comes from a demonstration script added later that calls the original Jarník–Prim method, the triangulation comes from the original script. Straight-line distances, no real-time data.</dd></div></dl></details>
     </figcaption>
   </figure></div>
         
@@ -189,31 +203,31 @@
     </tr><tr data-state="code">
       <th scope="row">Minimum spanning tree (Jarník–Prim)</th>
       <td><span class="state" data-state="code" title="The code exists and has been read; this site does not establish that it works."><i aria-hidden="true"></i>Code present</span></td>
-      <td><span class="caps__note">Applied since November 2026 to the 1,471 stations by a demonstration script added on a working branch: 1,470 edges, 482.682 km, identical to SciPy. In the public repository read on 16/10/2026, it was only tried on a small example in a comment, never on the stations.</span><sup class="fn" aria-label="Sources 1, 2">[1, 2]</sup></td>
+      <td><span class="caps__note">Applied since November 2026 to the 1,471 stations by a demonstration script added on an unpublished local working branch: 1,470 edges, 482.682 km, identical to SciPy. In the public repository, it is only tried on small examples left in comments, never on the stations.</span><sup class="fn" aria-label="Sources 1, 2">[1, 2]</sup></td>
     </tr><tr data-state="demonstrated">
       <th scope="row">Delaunay triangulation and station map</th>
       <td><span class="state" data-state="demonstrated" title="A test, a run or a dated result establishes it, within the limits written next to it."><i aria-hidden="true"></i>Demonstrated</span></td>
       <td><span class="caps__note">A generated HTML map is present in the repository.</span><sup class="fn" aria-label="Sources 1">[1]</sup></td>
     </tr><tr data-state="demonstrated">
-      <th scope="row">Real run on a working branch (November 2026): tests and Jarník–Prim on the 1,471 stations</th>
+      <th scope="row">Run of 19/11/2026 on an unpublished local working branch: tests and Jarník–Prim on the 1,471 stations</th>
       <td><span class="state" data-state="demonstrated" title="A test, a run or a dated result establishes it, within the limits written next to it."><i aria-hidden="true"></i>Demonstrated</span></td>
-      <td><span class="caps__note">8 tests passed; a tree of 1,470 edges for 482.682 km, identical to SciPy within 1.71e-13 km. Straight-line distances. The public repository does not contain these additions.</span><sup class="fn" aria-label="Sources 2">[2]</sup></td>
+      <td><span class="caps__note">8 tests passed; a tree of 1,470 edges for 482.682 km, identical to SciPy within 1.71e-13 km. Straight-line distances. These additions come from local work: the public repository does not contain them.</span><sup class="fn" aria-label="Sources 2">[2]</sup></td>
     </tr><tr data-state="demonstrated">
       <th scope="row">Automated tests</th>
       <td><span class="state" data-state="demonstrated" title="A test, a run or a dated result establishes it, within the limits written next to it."><i aria-hidden="true"></i>Demonstrated</span></td>
-      <td><span class="caps__note">8 unit tests passed on a working branch (November 2026). The public repository read on 16/10/2026 contains none.</span><sup class="fn" aria-label="Sources 2">[2]</sup></td>
+      <td><span class="caps__note">8 unit tests passed on a local working branch (November 2026), unpublished. The public repository contains none.</span><sup class="fn" aria-label="Sources 2">[2]</sup></td>
     </tr></tbody>
   </table></div>
-  <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> Public repository (code, README, dataset of 1,471 stations, history) reread on 16/10/2026; nothing executed.</li><li><span class="fn-list__n">[2]</span> Run of 19/11/2026 of the Vélib&#39; project on a local working branch (mission/consolidation-2026-11-17, commit de092fa) where tests and a demonstration script were added on 17 and 18/11/2026: 8 tests passed, Jarník–Prim on the 1,471 stations of the repository’s dataset (1,470 edges, 482.682 km), gap to SciPy of 1.71e-13 km, maps of the tree and of the triangulation.</li></ol>
+  <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> Public repository (code, README, dataset of 1,471 stations, history) reread on 16/10/2026.</li><li><span class="fn-list__n">[2]</span> Run of 19/11/2026 of the Vélib&#39; project on a local working branch where tests and a demonstration script were added on 17 and 18/11/2026: 8 tests passed, Jarník–Prim on the 1,471 stations of the repository’s dataset (1,470 edges, 482.682 km), gap to SciPy of 1.71e-13 km, maps of the tree and of the triangulation.</li></ol>
         
       </div>
     </section></div></details><details class="annex" data-annex><summary><span class="annex__title">My contribution</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-contribution">My contribution</h2></div></header>
         <div class="team">
-    <p class="team__context">The public repository is under my account (4 commits). It does not say whether the course project was individual or in a team.</p>
+    <p class="team__context">The public repository is under my account: its 5 commits carry my identity, the latest dated 18/12/2026.</p>
     <div class="team__cols">
-      <section class="team__col team__col--yes" aria-labelledby="tm-y-contribution"><h3 id="tm-y-contribution">What I can establish</h3><ul><li>The public repository is mine; in August 2026 I clarified its scope in the README (academic work, not a system operated by Vélib&#39; or the City of Paris).</li></ul></section>
+      <section class="team__col team__col--yes" aria-labelledby="tm-y-contribution"><h3 id="tm-y-contribution">What I can establish</h3><ul><li>The public repository is mine; in August 2026 I clarified its scope in the README (academic work, not a system operated by Vélib&#39; or the City of Paris), then rewrote it on 18/12/2026 (relative path, dependencies).</li></ul></section>
       
     </div>
     
@@ -235,8 +249,8 @@
       <ul class="site-footer__social"><li><a href="https://github.com/idrisshrs" rel="me noopener">GitHub <svg class="icon icon--out" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li><li><a href="https://www.linkedin.com/in/idriss-haroussi/" rel="me noopener">LinkedIn <svg class="icon icon--out" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li></ul>
     </div>
     <nav aria-label="Footer"><ul class="site-footer__nav">
-      <li><a href="../../../en/projects/">Projects</a></li><li><a href="../../../en/about/">Background</a></li><li><a href="../../../en/services/">Services</a></li><li><a href="../../../en/lab/">Lab</a></li><li><a href="../../../en/education/">Education</a></li><li><a href="../../../en/cv/">CV</a></li><li><a href="../../../en/contact/">Contact</a></li>
-      <li><a href="#sources">Read this page&#39;s evidence</a></li>
+      <li><a href="../../../en/projects/">Projects</a></li><li><a href="../../../en/about/">Background</a></li><li><a href="../../../en/services/">What I bring</a></li><li><a href="../../../en/lab/">Lab</a></li><li><a href="../../../en/education/">Education</a></li><li><a href="../../../en/cv/">CV</a></li><li><a href="../../../en/contact/">Contact</a></li>
+      <li><a href="#sources">Read this page’s evidence</a></li>
     </ul></nav>
   </div>
   <div class="container"></div>

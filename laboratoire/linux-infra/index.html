@@ -32,7 +32,7 @@
     <a class="wordmark" href="../../"><span class="wordmark__mark" aria-hidden="true">IH</span><span class="wordmark__name">Idriss Haroussi</span><span class="sr-only">, accueil</span></a>
     
     <nav class="site-nav" aria-label="Navigation principale">
-      <ul><li><a href="../../projets/" aria-current="page">Projets</a></li><li><a href="../../a-propos/">Parcours</a></li><li><a href="../../services/">Services</a></li><li><a href="../../contact/">Contact</a></li></ul>
+      <ul><li><a href="../../projets/" aria-current="page">Projets</a></li><li><a href="../../a-propos/">Parcours</a></li><li><a href="../../services/">Ce que j’apporte</a></li><li><a href="../../contact/">Contact</a></li></ul>
     </nav>
     <div class="head-tools">
       <a class="head-cv" href="../../cv/">CV</a>
@@ -41,7 +41,7 @@
       <details class="menu" data-menu>
         <summary class="icon-btn" aria-label="Menu"><svg class="icon " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
         <div class="menu__panel">
-          <ul><li><a href="../../projets/" aria-current="page">Projets</a></li><li><a href="../../a-propos/">Parcours</a></li><li><a href="../../services/">Services</a></li><li><a href="../../contact/">Contact</a></li><li><a href="../../laboratoire/">Laboratoire</a></li><li><a href="../../formation/">Formation</a></li><li><a href="../../cv/">CV</a></li></ul>
+          <ul><li class="menu__dup"><a href="../../projets/" aria-current="page">Projets</a></li><li class="menu__dup"><a href="../../a-propos/">Parcours</a></li><li class="menu__dup"><a href="../../services/">Ce que j’apporte</a></li><li class="menu__dup"><a href="../../contact/">Contact</a></li><li><a href="../../laboratoire/">Laboratoire</a></li><li><a href="../../formation/">Formation</a></li><li class="menu__dup"><a href="../../cv/">CV</a></li></ul>
         </div>
       </details>
     </div>
@@ -65,13 +65,13 @@
       </div>
       <p class="page-head__actions">
         
-        
+        <a class="btn btn--ghost" href="#limites">Voir les limites</a>
         
       </p>
     </div>
   </header>
   <div class="container entry-identity" aria-label="Fiche d&#39;identité du projet"><dl class="identity"><div><dt>Cadre</dt><dd>SAÉ 1.03 (BUT 1, semestre 1, rapport d’octobre 2024) et SAÉ 2.03 « Installation de services réseau » (BUT 1, semestre 2)</dd></div><div><dt>Environnement</dt><dd>VirtualBox ; Ubuntu (graphique et serveur) et Debian en ligne de commande</dd></div><div><dt>Services</dt><dd>SAÉ 1.03 : SSH, vsftpd, SFTP. SAÉ 2.03, dépôt : ISC DHCP Server, Bind9, Apache2. SAÉ 2.03, énoncé et plan : dnsmasq, bastion SSH, Web, FTP et SFTP</dd></div><div><dt>Dépôt</dt><dd>Public : un rapport technique, un script Bash de 806 octets, un README</dd></div></dl></div>
-<section class="case-facts" aria-label="Chiffres clés"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">3</span><span class="fact__label">services installés par le script : Apache2, Bind9 et ISC DHCP Server</span></li><li class="fact"><span class="fact__value">5</span><span class="fact__label">machines dans le plan de la SAÉ 2.03 : serveurs DHCP, SSH (bastion), Web, FTP et SFTP, et un poste de travail</span></li><li class="fact"><span class="fact__value">0</span><span class="fact__label">fichier de configuration dans le dépôt : DNS et DHCP sont configurés à la main, le script s’arrête sur un « TODO »</span></li></ul></div></section>
+<section class="case-facts" aria-label="Chiffres clés"><div class="container"><ul class="facts"><li class="fact"><span class="fact__value">3</span><span class="fact__label">services installés par le script : Apache2, Bind9 et ISC DHCP Server</span></li><li class="fact"><span class="fact__value">5</span><span class="fact__label">machines dans le plan de la SAÉ 2.03 : serveurs DHCP, SSH (bastion), Web, FTP et SFTP, et un poste de travail</span></li><li class="fact"><span class="fact__value">0</span><span class="fact__label">fichier de configuration dans le dépôt : le script installe les paquets et affiche un rappel « TODO » ; DNS et DHCP restent à configurer à la main</span></li></ul></div></section>
 <section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-probleme">Le problème</p>
@@ -90,7 +90,19 @@
         
       </div>
     </section>
-
+<section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
+    <div class="container">
+      <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limites</h2></div></header>
+      <div class="limits">
+        <div class="limits__panel limits__panel--un"><ul><li>Le dépôt contient l’installation des paquets : la configuration du DHCP, des zones DNS et des sites Apache est décrite dans le rapport, mais ces fichiers ne sont pas versionnés.</li><li>Le script ne configure aucun service ; isc-dhcp-server peut ne pas démarrer tant que son fichier de configuration n’est pas renseigné.</li></ul></div>
+      </div>
+      <details class="more"><summary>Toutes les limites (4)</summary>
+        <div class="more__body limits">
+          <div class="limits__panel limits__panel--un"><ul><li>Laboratoire pédagogique prévu pour une machine virtuelle : le script fait une mise à jour complète du système.</li><li>Le plan de la maquette avec bastion est un plan : sa mise en place n’est pas établie.</li></ul></div>
+          
+        </div></details>
+    </div>
+  </section>
 <section class="annexes" id="annexes" aria-labelledby="annexes-title">
   <div class="container">
     <h2 class="annexes__title" id="annexes-title">Détails</h2>
@@ -119,7 +131,7 @@
     </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Fonctionnalités</span></summary><div class="annex__body"><section class="chapter chapter--caps" id="capacites" aria-labelledby="h-capacites">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-capacites">Fonctionnalités</h2></div></header>
-        <p class="chapter__lead chapter__lead--wide">Rien n’est démontré par ce site : le rapport de la SAÉ 1.03 est un récit, le dépôt de la SAÉ 2.03 contient un script, le plan est un plan.</p>
+        <p class="chapter__lead chapter__lead--wide">Le rapport de la SAÉ 1.03 est un récit, le dépôt de la SAÉ 2.03 contient un script d’installation, le plan est un plan : aucune de ces pièces ne montre une maquette en fonctionnement.</p>
         <div class="caps-wrap"><table class="caps">
     <caption class="sr-only">Fonctionnalités</caption>
     <thead><tr><th scope="col">Capacité</th><th scope="col">État</th><th scope="col">Précision</th></tr></thead>
@@ -128,7 +140,7 @@
       <td><span class="state" data-state="unverified" title="Décrit dans le rapport, le dépôt ou le plan du projet."><i aria-hidden="true"></i>Décrit</span></td>
       <td><sup class="fn" aria-label="Sources 1">[1]</sup></td>
     </tr><tr data-state="code">
-      <th scope="row">Script d’installation d’Apache2, Bind9 et ISC DHCP Server (droits root vérifiés, mise à jour préalable)</th>
+      <th scope="row">Script d’installation d’Apache2 (activé et démarré), de Bind9 et d’ISC DHCP Server (droits root vérifiés, mise à jour préalable du système)</th>
       <td><span class="state" data-state="code" title="Le code existe et a été lu ; son bon fonctionnement n&#39;est pas établi par ce site."><i aria-hidden="true"></i>Code présent</span></td>
       <td><sup class="fn" aria-label="Sources 2">[2]</sup></td>
     </tr><tr data-state="unverified">
@@ -141,7 +153,7 @@
       <td><sup class="fn" aria-label="Sources 3">[3]</sup></td>
     </tr></tbody>
   </table></div>
-  <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> Rapport de la SAÉ 1.03 (virtualisation, Ubuntu et Debian, réseau, SSH, FTP et SFTP, clonage), rédigé à trois ; relu le 16/10/2026, non rejoué.</li><li><span class="fn-list__n">[2]</span> Dépôt public (rapport technique, script d’installation, README, historique) relu le 16/10/2026 ; rien installé ni exécuté.</li><li><span class="fn-list__n">[3]</span> Document de plan de configuration de la maquette de la SAÉ 2.03 (étapes, plan d’adressage, schéma) ; relu le 16/10/2026. Un plan, pas un compte rendu d’exécution : aucune capture, aucun journal.</li></ol>
+  <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> Rapport de la SAÉ 1.03 (virtualisation, Ubuntu et Debian, réseau, SSH, FTP et SFTP, clonage), rédigé à trois ; relu le 16/10/2026.</li><li><span class="fn-list__n">[2]</span> Dépôt public (rapport technique, script d’installation, README, historique) relu le 16/10/2026.</li><li><span class="fn-list__n">[3]</span> Document de plan de configuration de la maquette de la SAÉ 2.03 (étapes, plan d’adressage, schéma) ; relu le 16/10/2026. Un plan, pas un compte rendu d’exécution : aucune capture, aucun journal.</li></ol>
         
       </div>
     </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Ma contribution</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
@@ -174,12 +186,12 @@
   <div class="container site-footer__grid">
     <div class="site-footer__id">
       <p class="site-footer__name">Idriss Haroussi</p>
-      <p class="site-footer__line">Développeur logiciel | Backend, IA appliquée (agents, RAG) et automatisation</p>
+      <p class="site-footer__line">Développeur | Backend, IA appliquée (agents, RAG) et automatisation</p>
       <p class="site-footer__mail"><a href="mailto:idriss.haroussi.pro@gmail.com">Me contacter par e-mail</a></p>
       <ul class="site-footer__social"><li><a href="https://github.com/idrisshrs" rel="me noopener">GitHub <svg class="icon icon--out" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li><li><a href="https://www.linkedin.com/in/idriss-haroussi/" rel="me noopener">LinkedIn <svg class="icon icon--out" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li></ul>
     </div>
     <nav aria-label="Pied de page"><ul class="site-footer__nav">
-      <li><a href="../../projets/">Projets</a></li><li><a href="../../a-propos/">Parcours</a></li><li><a href="../../services/">Services</a></li><li><a href="../../laboratoire/">Laboratoire</a></li><li><a href="../../formation/">Formation</a></li><li><a href="../../cv/">CV</a></li><li><a href="../../contact/">Contact</a></li>
+      <li><a href="../../projets/">Projets</a></li><li><a href="../../a-propos/">Parcours</a></li><li><a href="../../services/">Ce que j’apporte</a></li><li><a href="../../laboratoire/">Laboratoire</a></li><li><a href="../../formation/">Formation</a></li><li><a href="../../cv/">CV</a></li><li><a href="../../contact/">Contact</a></li>
       <li><a href="#capacites">Lire les preuves de la fiche</a></li>
     </ul></nav>
   </div>

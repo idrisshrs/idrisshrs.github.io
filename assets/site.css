@@ -1360,10 +1360,10 @@ main { position: relative; }
 .arow__thumb { display: block; width: 7rem; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 8px; border: 1px solid var(--line-2); background: var(--surface); }
 .arow__thumb picture, .arow__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
 @media (max-width: 1000px) {
-  .arow.arow--thumb a { grid-template-columns: 5.5rem minmax(0, 1fr) auto; align-items: start; }
-  .arow.arow--thumb .arow__thumb { grid-column: 1; grid-row: 1 / span 3; width: 5.5rem; }
-  .arow.arow--thumb .arow__kind, .arow.arow--thumb .arow__title, .arow.arow--thumb .arow__lead { grid-column: 2; }
-  .arow.arow--thumb a > svg { grid-column: 3; grid-row: 1 / span 3; align-self: center; }
+  .arows:not(.arows--home) .arow.arow--thumb a { grid-template-columns: 5.5rem minmax(0, 1fr) auto; align-items: start; }
+  .arows:not(.arows--home) .arow.arow--thumb .arow__thumb { grid-column: 1; grid-row: 1 / span 3; width: 5.5rem; }
+  .arows:not(.arows--home) .arow.arow--thumb .arow__kind, .arows:not(.arows--home) .arow.arow--thumb .arow__title, .arows:not(.arows--home) .arow.arow--thumb .arow__lead { grid-column: 2; }
+  .arows:not(.arows--home) .arow.arow--thumb a > svg { grid-column: 3; grid-row: 1 / span 3; align-self: center; }
 }
 
 /* ---------- Fiche ---------- */
@@ -1446,7 +1446,7 @@ main { position: relative; }
 .others { padding-block: var(--space-section); }
 .others__all { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .sec-head__lead { margin-top: 0.5rem; color: var(--text-2); max-width: 46ch; }
-.arows--home { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 1rem; }
+.arows--home { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 1.25rem; }
 .arows--home .arow a, .arows--home .arow--thumb a { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; height: 100%; padding: 0 0 1.2rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden; transition: transform 0.25s var(--ease-enter, ease), border-color 0.25s; }
 .arows--home .arow a:hover { padding-inline: 0; background: var(--surface); transform: translateY(-3px); border-color: var(--line-strong, var(--line)); }
 .arows--home .arow__thumb { display: block; width: 100%; aspect-ratio: 16 / 10; margin-bottom: 0.5rem; overflow: hidden; }
@@ -1454,7 +1454,7 @@ main { position: relative; }
 .arows--home .arow__kind, .arows--home .arow__title, .arows--home .arow__lead { padding-inline: 1.2rem; }
 .arows--home .arow__lead { font-size: 0.92rem; }
 .arows--home .arow svg { display: none; }
-.arows--home { align-items: start; }
+.arows--home { align-items: stretch; }
 .arows--home .arow:not(.arow--thumb) a { padding-top: 1.2rem; }
 
 /* motion.css */
@@ -1961,7 +1961,7 @@ html:not(.js) .world__step { display: none; }
 }
 
 /* ---------- Ordinateur : la capture en grand d'un côté, le texte de l'autre, en alternance ---------- */
-@media (min-width: 1000px) and (min-height: 600px) {
+@media (min-width: 901px) and (min-height: 600px) {
   .world__station:not(.world__finale) { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); align-items: center; column-gap: clamp(2.5rem, 5vw, 6rem); width: min(1320px, calc(100% - 2 * var(--gutter))); margin-inline: auto; padding-inline: 0; padding-block: 5.6rem 3rem; }
   .world__station:not(.world__finale):nth-of-type(even) { grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr); }
   .world__station:not(.world__finale) .world__shots { grid-column: 2; grid-row: 1; width: 100%; margin: 0; }
@@ -1977,7 +1977,7 @@ html:not(.js) .world__step { display: none; }
   .fil, .world__line { max-width: 30rem; }
 }
 
-@media (min-width: 1000px) and (min-height: 600px) {
+@media (min-width: 901px) and (min-height: 600px) {
   .world__station:not(.world__finale) .world__card.container { position: relative; z-index: 1; }
   .world__station:not(.world__finale) .world__card.container::before { content: ""; position: absolute; inset: -3rem -2rem -3rem -4rem; z-index: -1; background: radial-gradient(closest-side, rgba(7, 8, 10, .82), rgba(7, 8, 10, 0)); pointer-events: none; }
 }

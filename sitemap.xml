@@ -10,7 +10,6 @@
   <url><loc>https://idrisshrs.github.io/services/</loc><xhtml:link rel="alternate" hreflang="en" href="https://idrisshrs.github.io/en/services/"/></url>
   <url><loc>https://idrisshrs.github.io/cv/</loc><xhtml:link rel="alternate" hreflang="en" href="https://idrisshrs.github.io/en/cv/"/></url>
   <url><loc>https://idrisshrs.github.io/contact/</loc><xhtml:link rel="alternate" hreflang="en" href="https://idrisshrs.github.io/en/contact/"/></url>
-  <url><loc>https://idrisshrs.github.io/laboratoire/ai-bench/</loc><xhtml:link rel="alternate" hreflang="en" href="https://idrisshrs.github.io/en/lab/ai-bench/"/></url>
   <url><loc>https://idrisshrs.github.io/projets/aubaine/</loc><xhtml:link rel="alternate" hreflang="en" href="https://idrisshrs.github.io/en/projects/aubaine/"/></url>
   <url><loc>https://idrisshrs.github.io/projets/career-os/</loc><xhtml:link rel="alternate" hreflang="en" href="https://idrisshrs.github.io/en/projects/career-os/"/></url>
   <url><loc>https://idrisshrs.github.io/laboratoire/chatbot-iam/</loc><xhtml:link rel="alternate" hreflang="en" href="https://idrisshrs.github.io/en/lab/chatbot-iam/"/></url>
@@ -23,7 +22,6 @@
   <url><loc>https://idrisshrs.github.io/laboratoire/local-llm-infra/</loc><xhtml:link rel="alternate" hreflang="en" href="https://idrisshrs.github.io/en/lab/local-llm-infra/"/></url>
   <url><loc>https://idrisshrs.github.io/laboratoire/oceanview/</loc><xhtml:link rel="alternate" hreflang="en" href="https://idrisshrs.github.io/en/lab/oceanview/"/></url>
   <url><loc>https://idrisshrs.github.io/laboratoire/osint-v8/</loc><xhtml:link rel="alternate" hreflang="en" href="https://idrisshrs.github.io/en/lab/osint-v8/"/></url>
-  <url><loc>https://idrisshrs.github.io/laboratoire/pipeline-transcription/</loc><xhtml:link rel="alternate" hreflang="en" href="https://idrisshrs.github.io/en/lab/pipeline-transcription/"/></url>
   <url><loc>https://idrisshrs.github.io/laboratoire/velib/</loc><xhtml:link rel="alternate" hreflang="en" href="https://idrisshrs.github.io/en/lab/velib/"/></url>
   <url><loc>https://idrisshrs.github.io/en/</loc></url>
   <url><loc>https://idrisshrs.github.io/en/projects/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://idrisshrs.github.io/projets/"/></url>
@@ -35,7 +33,6 @@
   <url><loc>https://idrisshrs.github.io/en/services/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://idrisshrs.github.io/services/"/></url>
   <url><loc>https://idrisshrs.github.io/en/cv/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://idrisshrs.github.io/cv/"/></url>
   <url><loc>https://idrisshrs.github.io/en/contact/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://idrisshrs.github.io/contact/"/></url>
-  <url><loc>https://idrisshrs.github.io/en/lab/ai-bench/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://idrisshrs.github.io/laboratoire/ai-bench/"/></url>
   <url><loc>https://idrisshrs.github.io/en/projects/aubaine/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://idrisshrs.github.io/projets/aubaine/"/></url>
   <url><loc>https://idrisshrs.github.io/en/projects/career-os/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://idrisshrs.github.io/projets/career-os/"/></url>
   <url><loc>https://idrisshrs.github.io/en/lab/chatbot-iam/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://idrisshrs.github.io/laboratoire/chatbot-iam/"/></url>
@@ -48,6 +45,5 @@
   <url><loc>https://idrisshrs.github.io/en/lab/local-llm-infra/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://idrisshrs.github.io/laboratoire/local-llm-infra/"/></url>
   <url><loc>https://idrisshrs.github.io/en/lab/oceanview/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://idrisshrs.github.io/laboratoire/oceanview/"/></url>
   <url><loc>https://idrisshrs.github.io/en/lab/osint-v8/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://idrisshrs.github.io/laboratoire/osint-v8/"/></url>
-  <url><loc>https://idrisshrs.github.io/en/lab/pipeline-transcription/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://idrisshrs.github.io/laboratoire/pipeline-transcription/"/></url>
   <url><loc>https://idrisshrs.github.io/en/lab/velib/</loc><xhtml:link rel="alternate" hreflang="fr" href="https://idrisshrs.github.io/laboratoire/velib/"/></url>
 </urlset>

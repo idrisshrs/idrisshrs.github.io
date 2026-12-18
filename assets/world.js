@@ -17,6 +17,7 @@ const bar = world?.querySelector('.world__nav');
 if (bar) {
   const steps = [...bar.querySelectorAll('[data-world-step]')];
   const targets = [...world.querySelectorAll('[data-station], [data-finale]')];
+  const rail = [...(bar.parentElement.querySelector('[data-rail]')?.querySelectorAll('a') ?? [])];
   const menu = bar.querySelector('[data-index]');
   const now = bar.querySelector('[data-now]');
   const count = bar.querySelector('[data-count]');
@@ -30,6 +31,7 @@ if (bar) {
       const i = targets.indexOf(entry.target);
       const step = steps[i];
       steps.forEach((a) => (a === step ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')));
+      rail.forEach((a, k) => (k === i ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current')));
       now.textContent = step ? step.textContent : entry.target.querySelector('h2, h3').textContent;
       count.textContent = step ? `${i + 1}/${steps.length}` : '';
       bar.querySelector('[data-prev]').setAttribute('href', i > 0 ? `#${targets[i - 1].id}` : '#main');
@@ -40,11 +42,14 @@ if (bar) {
     }
   }, { rootMargin: '-50% 0px -50% 0px' });
   targets.forEach((el) => spy.observe(el));
-  // La barre n'apparaît qu'une fois arrivé aux projets ; la liste ne se referme qu'en quittant le parcours.
+  // La navigation n'apparaît qu'une fois arrivé aux projets et s'efface en les quittant ; la liste ne se referme qu'en quittant le parcours.
   const section = bar.parentElement;
+  const railList = bar.parentElement.querySelector('[data-rail]');
   const onScroll = () => {
     const box = section.getBoundingClientRect();
-    bar.classList.toggle('is-off', box.top >= innerHeight * 0.5);
+    const off = box.top >= innerHeight * 0.5 || box.bottom <= innerHeight * 0.5;
+    bar.classList.toggle('is-off', off);
+    railList?.classList.toggle('is-off', off);
     if (box.bottom < innerHeight * 0.8 || box.top >= innerHeight * 0.5) menu.open = false;
   };
   addEventListener('scroll', onScroll, { passive: true });

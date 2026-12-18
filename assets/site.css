@@ -1093,6 +1093,9 @@ html[data-motion="on"] .room { animation: sway 9s var(--ease-io) infinite altern
 .tour.is-static { min-height: 0; }
 .tour.is-static .tour__start { position: static; min-height: 0; padding-block: var(--space-5); background: none; }
 
+/* Dernière bande de la page (ex. disponibilités sur Contact) : ne colle plus au pied de page. */
+main > section.block--tight:last-child { padding-bottom: var(--space-8, 5rem); }
+
 /* finish.css */
 /* Finition : fond neutre en profondeur, rythme des sections, identité, bloc « Ingénierie IA ».
    Règle indicative : environ 80 % de fond neutre, 15 % de surfaces et de variations tonales, 5 % d'accent.
@@ -1998,4 +2001,12 @@ html:not(.js) .world__step { display: none; }
 /* Ordinateur : la capture de Chatbot IAM est large et vide à droite ; on cadre la conversation et son menu. */
 @media (min-width: 901px) {
   [data-k="iam"] .world__shots:not(.world__shots--phones) > * { --fx: 12%; --fy: 34%; --z: 1.3; }
+}
+
+/* Chaque étape reste épinglée à l'écran pendant que la route défile derrière : jamais de vide entre deux réalisations. */
+.world__pin { display: contents; }
+@media (min-width: 901px) and (min-height: 600px) {
+  .world.is-live .world__station:not(.world__finale) { --pin-h: min(74svh, 780px); display: block; min-height: calc(var(--pin-h) + 78svh); padding: 0; }
+  .world.is-live .world__station:not(.world__finale) .world__pin { position: sticky; top: calc((100svh + var(--header-h) + 52px - var(--pin-h)) / 2); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); align-items: center; column-gap: clamp(2.5rem, 5vw, 6rem); height: var(--pin-h); }
+  .world.is-live .world__station:not(.world__finale):nth-of-type(even) .world__pin { grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr); }
 }

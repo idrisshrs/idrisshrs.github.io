@@ -103,7 +103,7 @@ async function start() {
   const stops = [...world.querySelectorAll('[data-world-stop]')];
   const stations = [...world.querySelectorAll('[data-station]')];
   const finale = stops.findIndex((el) => el.matches('[data-finale]'));
-  const captions = stops.map((el) => [...el.querySelectorAll(':scope > .world__shots, .hero3__copy, .world__card')]);
+  const captions = stops.map((el) => [...el.querySelectorAll('.world__shots, .hero3__copy, .world__card')]);
   const length = (stations.length + 2) * SPACING;
   const wide = innerWidth / innerHeight > 1.05;
   const road = (z) => Math.sin(z / 15) * 2.6;

@@ -550,8 +550,8 @@ html[data-motion="off"] .step { transition: none; }
 .state[data-state="demonstrated"] { color: var(--ok); background: rgba(61, 220, 151, 0.1); }
 .state[data-state="demonstrated"] i { background: currentColor; }
 .state[data-state="code"] { color: #aab6ff; background: color-mix(in srgb, var(--accent) 7%, transparent); }
-.state[data-state="unverified"] { color: var(--fail); background: repeating-linear-gradient(135deg, rgba(184, 64, 46, 0.1) 0 4px, transparent 4px 8px); }
-.state[data-state="unverified"] i { border-style: dashed; }
+.state[data-state="unverified"], .state[data-state="unevaluated"] { color: var(--fail); background: repeating-linear-gradient(135deg, rgba(184, 64, 46, 0.1) 0 4px, transparent 4px 8px); }
+.state[data-state="unverified"] i, .state[data-state="unevaluated"] i { border-style: dashed; }
 .state[data-state="absent"] { color: #a9a398; border-style: dashed; }
 .state[data-state="absent"] i { border-radius: 2px; background: linear-gradient(45deg, transparent 40%, currentColor 40% 60%, transparent 60%); border-color: transparent; }
 .caps { width: 100%; border-collapse: collapse; }
@@ -883,6 +883,8 @@ html[data-motion="on"] .flow-line li::before { animation: node 4.5s var(--ease-i
 /* Fiches du laboratoire */
 .entry-intro { display: grid; gap: var(--space-3); justify-items: start; max-width: 70ch; margin-top: var(--space-4); color: var(--text-2); }
 .entry-intro__role { color: var(--text); font-size: var(--step--1); }
+.entry-intro__code { margin-top: 0.4rem; color: var(--text-2); font-size: var(--step--1); }
+.entry-intro__code strong { color: var(--text); font-weight: 600; }
 .entry-phone { width: min(280px, 70vw); margin-inline: auto; }
 .entry-identity { margin-top: var(--space-4); }
 .entry-identity dl { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); padding-block: var(--space-4); border-block: 1px solid var(--line); }
@@ -2013,4 +2015,10 @@ html:not(.js) .world__step { display: none; }
   .world.is-live .world__station:not(.world__finale) { --pin-h: min(74svh, 780px); display: block; min-height: calc(var(--pin-h) + 78svh); padding: 0; }
   .world.is-live .world__station:not(.world__finale) .world__pin { position: sticky; top: calc((100svh + var(--header-h) + 52px - var(--pin-h)) / 2); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); align-items: center; column-gap: clamp(2.5rem, 5vw, 6rem); height: var(--pin-h); }
   .world.is-live .world__station:not(.world__finale):nth-of-type(even) .world__pin { grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr); }
+}
+
+/* Téléphone : le paragraphe de présentation reçoit le même voile que la ligne « Je cherche », et les légendes restent lisibles (13 px au moins). */
+@media (max-width: 900px) {
+  .world .hero3__hook { width: fit-content; max-width: min(34ch, 100%); margin-inline-start: -0.85rem; padding: 0.55rem 0.85rem; border-radius: 12px; background: color-mix(in srgb, var(--dk-bg) 76%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .world__prov, .world__say .campus figcaption { font-size: 0.8125rem; line-height: 1.4; }
 }

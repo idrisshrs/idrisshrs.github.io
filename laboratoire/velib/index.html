@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vélib’ · Idriss Haroussi</title>
-<meta name="description" content="Relier les stations de vélo par un graphe de proximité et en visualiser l’arbre couvrant.">
+<meta name="description" content="Le graphe de proximité des stations (triangulation de Delaunay) est construit ; l’arbre couvrant minimal est codé et testé, sans être appliqué sur la carte publique.">
 <meta name="robots" content="index,follow">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0c0c0e">
@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://idrisshrs.github.io/laboratoire/velib/">
 <link rel="alternate" hreflang="fr" href="https://idrisshrs.github.io/laboratoire/velib/"><link rel="alternate" hreflang="en" href="https://idrisshrs.github.io/en/lab/velib/"><link rel="alternate" hreflang="x-default" href="https://idrisshrs.github.io/laboratoire/velib/">
 <meta property="og:title" content="Vélib’ · Idriss Haroussi">
-<meta property="og:description" content="Relier les stations de vélo par un graphe de proximité et en visualiser l’arbre couvrant.">
+<meta property="og:description" content="Le graphe de proximité des stations (triangulation de Delaunay) est construit ; l’arbre couvrant minimal est codé et testé, sans être appliqué sur la carte publique.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Idriss Haroussi">
@@ -54,7 +54,7 @@
     <a class="back" href="../../projets/"><svg class="icon " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Tous les projets</a>
     <p class="eyebrow">Algorithmique et carte</p>
     <h1 data-scramble>Vélib’</h1>
-    <p class="case2__lead">Relier les stations de vélo par un graphe de proximité et en visualiser l’arbre couvrant.</p>
+    <p class="case2__lead">Le graphe de proximité des stations (triangulation de Delaunay) est construit ; l’arbre couvrant minimal est codé et testé, sans être appliqué sur la carte publique.</p>
     <dl class="case2__facts"><div><dt>Domaine</dt><dd>Algorithmique &amp; carte</dd></div><div><dt>Année</dt><dd>BUT 1</dd></div><div><dt>Cadre</dt><dd>SAÉ 2.02 · BUT 1, semestre 2</dd></div><div><dt>Technologies</dt><dd>Python · SciPy · Folium</dd></div></dl>
     <p class="case2__actions">
       
@@ -74,7 +74,7 @@
       <li><a href="#sources">Preuves et limites</a></li>
     </ol></nav>
     <div class="case2__body">
-      <section class="case2__sec" id="contexte" data-reveal><span class="case2__n" aria-hidden="true">01</span><h2 data-scramble>Le contexte</h2><p>Projet d’algorithmique de première année sur les données ouvertes des stations Vélib’.</p><p>Modéliser les distances et tester la triangulation puis un arbre couvrant minimal.</p></section><section class="case2__sec" id="apport" data-reveal><span class="case2__n" aria-hidden="true">02</span><h2 data-scramble>Ce que j’ai fait</h2><p>Projet réalisé pendant ma première année de BUT.</p></section><section class="case2__sec" id="resultat" data-reveal><span class="case2__n" aria-hidden="true">03</span><h2 data-scramble>Le résultat</h2><p>Appliqué aux 1 471 stations, l’algorithme de Jarník-Prim obtient le même poids total que SciPy, la bibliothèque de référence.</p></section>
+      <section class="case2__sec" id="contexte" data-reveal><span class="case2__n" aria-hidden="true">01</span><h2 data-scramble>Le contexte</h2><p>Projet d’algorithmique de première année sur les données ouvertes des stations Vélib’.</p><p>Modéliser les distances et tester la triangulation puis un arbre couvrant minimal.</p></section><section class="case2__sec" id="apport" data-reveal><span class="case2__n" aria-hidden="true">02</span><h2 data-scramble>Ce que j’ai fait</h2><p>Projet réalisé pendant ma première année de BUT.</p></section><section class="case2__sec" id="resultat" data-reveal><span class="case2__n" aria-hidden="true">03</span><h2 data-scramble>Le résultat</h2><p>Dans mon travail local non publié, appliqué aux 1 471 stations, l’algorithme de Jarník-Prim obtient le même poids total que SciPy, la bibliothèque de référence.</p></section>
       <section class="case2__sec case2__sec--skills" data-reveal><h2>Ce que ce projet m’a fait travailler</h2><p>Structures de graphe, comparaison à une implémentation de référence et cartographie.</p></section>
     </div>
   </div>
@@ -109,7 +109,7 @@
       
     </details>
   </div>
-  <div class="container"><details class="annex-wrap" data-annex><summary>Détails techniques</summary><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
+  <div class="container"><details class="annex-wrap" data-annex open><summary>Détails techniques</summary><section class="chapter chapter--problem" id="probleme" aria-labelledby="h-probleme">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-probleme">Le problème</p>
         <p class="statement">Comment décrire un réseau de plusieurs centaines de stations pour pouvoir raisonner dessus ? La SAÉ demande de modéliser les stations sous forme de graphe, puis d’étudier un raccordement qui minimise la distance totale en gardant le réseau connecté.</p>
@@ -218,14 +218,14 @@
       <td><span class="caps__note">8 tests unitaires réussis sur une branche de travail locale (novembre 2026), non publiée. Le dépôt public n’en contient pas.</span><sup class="fn" aria-label="Sources 2">[2]</sup></td>
     </tr></tbody>
   </table></div>
-  <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> Dépôt public (code, README, jeu de données de 1 471 stations, historique) relu le 16/10/2026.</li><li><span class="fn-list__n">[2]</span> Exécution du 19/11/2026 du projet Vélib&#39; sur une branche de travail locale où des tests et un script de démonstration ont été ajoutés les 17 et 18/11/2026 : 8 tests réussis, Jarník–Prim sur les 1 471 stations du jeu de données du dépôt (1 470 arêtes, 482,682 km), écart à SciPy de 1,71e-13 km, cartes de l’arbre et de la triangulation.</li></ol>
+  <ol class="fn-list" aria-label="Sources"><li><span class="fn-list__n">[1]</span> Dépôt public (code, README, jeu de données de 1 471 stations, historique) relu le 18/12/2026.</li><li><span class="fn-list__n">[2]</span> Exécution du 19/11/2026 du projet Vélib&#39; sur une branche de travail locale où des tests et un script de démonstration ont été ajoutés les 17 et 18/11/2026 : 8 tests réussis, Jarník–Prim sur les 1 471 stations du jeu de données du dépôt (1 470 arêtes, 482,682 km), écart à SciPy de 1,71e-13 km, cartes de l’arbre et de la triangulation.</li></ol>
         
       </div>
-    </section></div></details><details class="annex" data-annex><summary><span class="annex__title">Ma contribution</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
+    </section></div></details><details class="annex" data-annex open><summary><span class="annex__title">Ma contribution</span></summary><div class="annex__body"><section class="chapter chapter--team" id="contribution" aria-labelledby="h-contribution">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-contribution">Ma contribution</h2></div></header>
         <div class="team">
-    <p class="team__context">Le dépôt public est sous mon compte : ses 5 commits portent mon identité, le dernier date du 18/12/2026.</p>
+    <p class="team__context">Le dépôt public est sous mon compte et ses commits portent mon identité ; le dernier date du 18/12/2026.</p>
     <div class="team__cols">
       <section class="team__col team__col--yes" aria-labelledby="tm-y-contribution"><h3 id="tm-y-contribution">Ce que je peux établir</h3><ul><li>Le dépôt public est le mien ; en août 2026 j’en ai précisé le périmètre dans le README (travail académique, pas un système exploité par Vélib&#39; ou la Ville de Paris), puis je l’ai réécrit le 18/12/2026 (chemin relatif, dépendances).</li></ul></section>
       

@@ -1775,10 +1775,7 @@ h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.06; letter
 
 /* Sur petit écran, on montre la partie qui parle de chaque capture, pas l'écran entier réduit. */
 @media (max-width: 900px) {
-  [data-k="local"] .world__shots { --fx: 64%; --fy: 36%; --z: 1.35; }
   [data-k="career"] .world__shots { --fx: 6%; --fy: 30%; --z: 1.22; }
-  [data-k="iam"] .world__shots { --fx: 30%; --fy: 52%; --z: 1.4; }
-  [data-k="local"] .world__shots > * { filter: brightness(1.3); }
 }
 
 /* Les téléphones de côté sortent de derrière celui du milieu. */
@@ -2002,11 +1999,6 @@ html:not(.js) .world__step { display: none; }
   .world__dates dt { font-size: 1.1rem; }
   .world__dates dd { font-size: 2.6rem; }
   .world__dates dd span { font-size: 1rem; margin-top: 0.3rem; }
-}
-
-/* Ordinateur : la capture de Chatbot IAM est large et vide à droite ; on cadre la conversation et son menu. */
-@media (min-width: 901px) {
-  [data-k="iam"] .world__shots:not(.world__shots--phones) > * { --fx: 12%; --fy: 34%; --z: 1.3; }
 }
 
 /* Chaque étape reste épinglée à l'écran pendant que la route défile derrière : jamais de vide entre deux réalisations. */

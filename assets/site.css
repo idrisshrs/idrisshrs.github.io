@@ -2022,3 +2022,13 @@ html:not(.js) .world__step { display: none; }
   .world .hero3__hook { width: fit-content; max-width: min(34ch, 100%); margin-inline-start: -0.85rem; padding: 0.55rem 0.85rem; border-radius: 12px; background: color-mix(in srgb, var(--dk-bg) 76%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
   .world__prov, .world__say .campus figcaption { font-size: 0.8125rem; line-height: 1.4; }
 }
+
+/* Téléphone : plancher de 13 px pour les petits textes des fiches (tampons de provenance, dates et légendes de figure, libellés de tableaux et de fiches de preuve, numéros, pastilles d'état). Aucun libellé n'y passe sous 13 px, même replié dans un volet. */
+@media (max-width: 900px) {
+  .stamp, .btn__why, .gfig__date, .vid__facts, .trace__pre,
+  .proof dt, .case2__facts dt, .meta dt, .identity dt, .entry-identity dt, .service dt, .avail__list dt, .xp-roles dt,
+  .diagram__legend, .diagram__n, .state, .fn, .fn-list__n, .caps thead th, .data thead th,
+  .trials-big__n small, .filter span, .annex-group__title, .languages dd, .flow-line figcaption,
+  .timeline__when, .skill__level, .skill__proof a, .ai__proofs a, .next__tier, .next__item .index__go,
+  .contact-links a span, .xp-split h3, .win__label { font-size: 0.8125rem; }
+}

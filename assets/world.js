@@ -50,6 +50,36 @@ if (world && !world.classList.contains('is-static')) {
   });
 }
 
+// Les flèches, la liste et les miniatures mènent à un projet en glissant : assez lentement pour que le décor ait le temps de suivre.
+{
+  let run = 0;
+  const stop = () => { run++; };
+  for (const type of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(type, stop, { passive: true });
+  addEventListener('click', (e) => {
+    const link = e.target instanceof Element ? e.target.closest('a[href^="#"]') : null;
+    const goal = link && link.hash.length > 1 ? document.getElementById(decodeURIComponent(link.hash.slice(1))) : null;
+    if (!goal || !world?.contains(goal) || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (root.dataset.motion !== 'on' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.preventDefault();
+    const from = scrollY;
+    goal.scrollIntoView({ behavior: 'instant', block: 'start' });
+    const to = scrollY;
+    scrollTo({ top: from, behavior: 'instant' });
+    history.pushState(null, '', link.hash);
+    const distance = Math.abs(to - from);
+    const ms = Math.min(2600, 1300 + (distance / innerHeight) * 160);
+    const mine = ++run;
+    const began = performance.now();
+    const step = (now) => {
+      if (mine !== run) return;
+      const t = Math.min(1, (now - began) / ms);
+      scrollTo({ top: from + (to - from) * (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2), behavior: 'instant' });
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
 // Barre du parcours : indépendante de la 3D.
 const bar = world?.querySelector('.world__nav');
 if (bar) {
@@ -393,7 +423,10 @@ async function start() {
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
     last = now;
     // Animations coupées : le décor reste fixe, il ne suit pas le défilement.
-    current = moving() ? current + (target - current) * (1 - Math.exp(-dt * 3.6)) : 0;
+    // Le décor suit le défilement avec une vitesse maximale : un saut d'un projet à l'autre reste une traversée, pas un éclair.
+    const gap = target - current;
+    const cap = dt * Math.max(0.9, Math.abs(gap) * 0.55);
+    current = moving() ? current + Math.max(-cap, Math.min(cap, gap * (1 - Math.exp(-dt * 3.6)))) : 0;
     place(now / 1000);
     play();
     renderer.render(scene, camera);

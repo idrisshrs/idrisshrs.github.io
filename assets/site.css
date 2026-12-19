@@ -1467,7 +1467,7 @@ main { position: relative; }
 /* motion.css */
 /* Une seule stratégie : tout ce qui bouge dépend de html[data-motion="on"] (système + interrupteur).
    Sans JavaScript, rien n'est masqué. */
-html.js[data-motion="on"]:not(.reveal-off) [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity 0.65s var(--ease-enter), transform 0.65s var(--ease-enter); transition-delay: var(--rd, 0s); }
+html.js[data-motion="on"]:not(.reveal-off) [data-reveal] { opacity: 0; transform: translateY(10px); transition: opacity 0.35s var(--ease-enter), transform 0.35s var(--ease-enter); transition-delay: var(--rd, 0s); }
 html.js[data-motion="on"]:not(.reveal-off) [data-reveal].is-in { opacity: 1; transform: none; }
 
 /* Entrée de l'accueil, jouée une fois en CSS : le texte reste dans le DOM et lisible tout de suite. */
@@ -1705,6 +1705,11 @@ h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.06; letter
 .level { font-size: 0.75rem; margin-left: 0.5em; }
 .proof dt, .case2__facts dt, .meta dt { font-size: 0.75rem; }
 .learned__proof summary, .proof summary { font-size: 0.8125rem; }
+
+/* Page Projets sur grand écran : le catalogue gardait 1240 px au centre d'un écran de 1920 px, les cartes paraissaient petites */
+@media (min-width: 1500px) {
+  main:has(.catalogue2) > .container, main:has(.catalogue2) .page-head > .container { max-width: calc(1560px + var(--gutter) * 2); }
+}
 
 /* world.css */
 /* Accueil en profondeur (16/12/2026). La scène est toujours sombre, dans les deux thèmes, comme la visite 3D. */
@@ -2068,3 +2073,10 @@ html[data-motion="off"] .world { --run: 1; }
 
 /* Téléphone en portrait : les maquettes d'Aubaine (trois téléphones) sont réduites pour que la scène tienne dans l'écran et soit épinglée comme les autres. */
 @media (max-width: 900px) and (orientation: portrait) and (min-height: 700px) { .world__shots--phones { height: min(32svh, 440px); } }
+
+/* Seuil avant le premier projet, téléphone : un écran presque vide où seul le décor avance, pour que l'introduction et KOBENZO ne se lisent pas comme un seul bloc. */
+.world__threshold { display: none; }
+@media (max-width: 900px) {
+  .world__threshold { display: flex; align-items: flex-end; gap: 0.6rem; min-height: 72svh; margin: 0; padding: 0 var(--gutter) 3.2rem; color: var(--dk-text-2); font: 500 1rem/1.2 var(--font-display); text-shadow: 0 1px 14px var(--dk-bg); }
+  .world__threshold-n { font-size: 3.4rem; line-height: 0.8; font-weight: 700; color: var(--dk-text); }
+}

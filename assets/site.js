@@ -142,113 +142,6 @@ setTimeout(function () { if (!window.ihRevealReady) root.classList.add('reveal-o
   });
 })();
 
-/* scramble.js */
-/* Déchiffrement des titres : le texte réel reste dans le DOM (lu tel quel par les lecteurs d'écran) ;
-   une couche aria-hidden le dessine de gauche à droite pendant moins d'une seconde, puis disparaît. */
-(function () {
-  var targets = Array.prototype.slice.call(document.querySelectorAll('[data-scramble]'));
-  if (!targets.length) return;
-  var UPPER = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
-  var LOWER = 'abcdefghkmnopqrstuvwxyz';
-  var running = new Map();
-
-  function words(el) {
-    if (el._words) return el._words;
-    var text = el.textContent;
-    el.textContent = '';
-    el._words = text.split(/(\s+)/).filter(Boolean).map(function (part) {
-      if (/^\s+$/.test(part)) { el.appendChild(document.createTextNode(part)); return null; }
-      var word = document.createElement('span');
-      word.className = 'sc-word';
-      var real = document.createElement('span');
-      real.className = 'sc-real';
-      real.textContent = part;
-      word.appendChild(real);
-      el.appendChild(word);
-      return word;
-    }).filter(Boolean);
-    return el._words;
-  }
-
-  function glyph(ch) {
-    if (!/[\p{L}\p{N}]/u.test(ch)) return ch;
-    var pool = ch === ch.toLowerCase() ? LOWER : UPPER;
-    return pool.charAt(Math.floor(Math.random() * pool.length));
-  }
-
-  function finish(el) {
-    var state = running.get(el);
-    if (!state) return;
-    cancelAnimationFrame(state.frame);
-    state.layers.forEach(function (layer) { layer.node.remove(); layer.word.classList.remove('is-scrambling'); });
-    running.delete(el);
-  }
-
-  function play(el) {
-    if (!motionOn() || running.has(el)) return;
-    var layers = words(el).map(function (word) {
-      var real = word.firstChild.firstChild;
-      var text = real.textContent;
-      var range = document.createRange();
-      var node = document.createElement('span');
-      node.className = 'sc-fx';
-      node.setAttribute('aria-hidden', 'true');
-      var cells = Array.from(text).map(function (ch, i) {
-        range.setStart(real, i);
-        range.setEnd(real, i + 1);
-        var cell = document.createElement('i');
-        cell.style.width = range.getBoundingClientRect().width + 'px';
-        node.appendChild(cell);
-        return { cell: cell, ch: ch };
-      });
-      word.appendChild(node);
-      word.classList.add('is-scrambling');
-      return { word: word, node: node, cells: cells };
-    });
-    var total = layers.reduce(function (n, l) { return n + l.cells.length; }, 0);
-    var duration = Math.max(350, Math.min(900, total * 18));
-    var started = null;
-    var lastSwap = 0;
-    var state = { layers: layers, frame: 0 };
-    running.set(el, state);
-    function tick(now) {
-      if (started === null) started = now;
-      var done = Math.floor(((now - started) / duration) * (total + 3));
-      var swap = now - lastSwap > 45;
-      if (swap) lastSwap = now;
-      var index = 0;
-      layers.forEach(function (layer) {
-        layer.cells.forEach(function (c) {
-          var pending = index++ >= done;
-          if (!pending) { c.cell.textContent = c.ch; c.cell.removeAttribute('data-pending'); }
-          else if (swap || !c.cell.textContent) { c.cell.textContent = glyph(c.ch); c.cell.setAttribute('data-pending', ''); }
-        });
-      });
-      if (done < total) state.frame = requestAnimationFrame(tick);
-      else finish(el);
-    }
-    state.frame = requestAnimationFrame(tick);
-  }
-
-  var seen = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { seen.unobserve(e.target); play(e.target); }
-    });
-  }, { threshold: 0.6 }) : null;
-
-  function arm() {
-    // Un titre principal et deux titres de section au plus : l'effet reste une signature, pas un bruit de fond.
-    var sections = 0;
-    targets.forEach(function (el) {
-      if (el.tagName === 'H1') play(el);
-      else if (seen && sections < 2 && el.textContent.length <= 40) { sections++; seen.observe(el); }
-    });
-  }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(arm); else arm();
-
-  document.addEventListener('ih:motion', function (e) { if (!e.detail.on) Array.from(running.keys()).forEach(finish); });
-})();
-
 /* reveal.js */
 /* Révélations au défilement. Le CSS ne masque que si JavaScript et les animations sont actifs. */
 (function () {
@@ -264,11 +157,11 @@ setTimeout(function () { if (!window.ihRevealReady) root.classList.add('reveal-o
         if (e.boundingClientRect.top < 0) { show(e.target); io.unobserve(e.target); }
         return;
       }
-      e.target.style.setProperty('--rd', Math.min(delay++, 5) * 0.08 + 's');
+      e.target.style.setProperty('--rd', Math.min(delay++, 3) * 0.04 + 's');
       show(e.target);
       io.unobserve(e.target);
     });
-  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.15 });
+  }, { rootMargin: '0px 0px -4% 0px', threshold: 0.05 });
   items.forEach(function (el) {
     if (el.closest('details:not([open])')) show(el); // jamais masqué : il apparaît tel quel à l'ouverture
     else io.observe(el);

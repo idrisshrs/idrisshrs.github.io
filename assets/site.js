@@ -275,6 +275,11 @@ document.querySelectorAll('[data-showcase]').forEach(function (box) {
     if (auto && !auto.open) { auto.open = true; opened = true; }
     if (opened) el.scrollIntoView();
   }
+  // Sur téléphone, les détails techniques ouverts d'office faisaient à eux seuls 7 à 9 écrans : ils restent à un toucher.
+  if (window.matchMedia('(max-width: 700px)').matches) {
+    var wraps = document.querySelectorAll('.annex-wrap[open]');
+    for (var i = 0; i < wraps.length; i++) wraps[i].open = false;
+  }
   window.addEventListener('hashchange', openFor);
   openFor();
 })();

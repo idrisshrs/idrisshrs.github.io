@@ -25,7 +25,7 @@
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Idriss Haroussi","jobTitle":"Développeur | Python, API, IA appliquée, infrastructure et sécurité","description":"Étudiant en BUT 3 Informatique (Île-de-France). Projets d’API, d’IA locale, d’infrastructure et de sécurité. Stage en 2027, puis alternance dès septembre 2027.","knowsAbout":["Python (backend, scripts, traitements)","API REST avec FastAPI","PostgreSQL et SQL","TypeScript, React Native","Modèles locaux (LM Studio)","Power BI : Power Query, modèle de données, mesures DAX, visualisation","RAG : découpage, embeddings, Qdrant, recherche","Orchestration d’agents avec outils et vérification","Évaluation de modèles","Pipelines de traitement de données","Contrôle d’accès applicatif (rôles, jetons signés, journal d’audit)","Docker et Docker Compose","Déploiement sur plateformes managées (Render)","Intégration continue (GitHub Actions)","Durcissement des entrées (injections, SSRF, secrets)","Développement assisté par IA : cadrage, contexte, tests et revue (Claude Code, ChatGPT, Codex)","Préparer le contexte donné aux assistants de code","Tests automatisés et relecture de mes propres résultats","Chaîne RAG locale : transcription GPU, corpus versionné, AnythingLLM"],"sameAs":["https://github.com/idrisshrs","https://www.linkedin.com/in/idriss-haroussi/"]}</script>
 </head>
-<body data-page="home" data-zoom-open="Agrandir" data-zoom-close="Fermer" data-zoom-prev="Image précédente" data-zoom-next="Image suivante" data-zoom-count="{i} sur {n}">
+<body data-page="home" class="home3d-page" data-zoom-open="Agrandir" data-zoom-close="Fermer" data-zoom-prev="Image précédente" data-zoom-next="Image suivante" data-zoom-count="{i} sur {n}">
 <a class="skip-link" href="#main">Aller au contenu</a>
 <header class="site-header">
   <div class="site-header__bar">
@@ -50,28 +50,45 @@
 </header>
 <main id="main" tabindex="-1">
 
-<section class="vhero" aria-labelledby="hero-name"><div class="container"><div class="hero3__copy vhero__copy">
-    <p class="vhero__seek"><span class="pulse" aria-hidden="true"></span><span><strong>Je cherche :</strong> stage backend 8 mars au 11 juin 2027, puis alternance backend dès septembre 2027.</span></p>
-    <h1 id="hero-name" class="vhero__name"><span>Idriss</span><span>Haroussi</span></h1>
-    <p class="vhero__role">Python, API, IA appliquée, infrastructure et sécurité</p>
-    <p class="vhero__hook">Étudiant en BUT 3 Informatique à l’IUT de Créteil-Vitry, en Île-de-France. Je transforme des besoins concrets en logiciels qui tournent.</p>
-    <div class="hero3__cta">
-      <a class="btn btn--solid" href="#realisations">Voir ce que j’ai construit</a>
-      <a class="btn" href="./cv/">CV</a>
-      <a class="btn" href="./contact/">Contact</a>
+<section class="xhero" aria-labelledby="hero-name"><div class="container xhero__grid">
+    <div class="xhero__top">
+      <p class="xhero__eyebrow" data-dec>Développeur</p>
+      <h1 id="hero-name" class="xhero__name"><span data-dec>Idriss</span> <span data-dec>Haroussi</span></h1>
+      <p class="xhero__role">Python, API, IA appliquée, infrastructure et sécurité</p>
     </div>
-    
-  </div></div></section>
-<section class="vstage" aria-label="Une réalisation en vrai"><div class="container">
-    <a class="vstage__frame" href="./projets/local-ai/">
-      <span class="vstage__bar" aria-hidden="true"><i></i><i></i><i></i><b>LOCAL AI</b></span>
-      <img class="" src="./media/LAI-N-S-02-1400.webp" srcset="./media/LAI-N-S-02-640.webp 640w, ./media/LAI-N-S-02-1000.webp 1000w, ./media/LAI-N-S-02-1400.webp 1400w" sizes="(min-width: 1300px) 1160px, 94vw" width="1400" height="788" alt="LOCAL AI : la requête est saisie dans la zone de texte, « Je dois ranger ces fichiers dans trois dossiers : Documents, Tableurs et Images », avec la liste des six fichiers, juste avant l&#39;envoi." loading="eager" fetchpriority="high" decoding="async" data-media="LAI-N-S-02" style="background-color:#141616;">
-    </a>
-    <p class="vstage__cap"><b>LOCAL AI</b><span>La requête saisie : six fichiers à ranger dans trois dossiers, avant l’envoi.</span><a href="./projets/local-ai/">Voir le projet</a></p>
+    <div class="xstage xstage--ring" data-stage="ring" data-cap="52" role="group" aria-label="Aperçu des réalisations">
+      <div class="xstage__fallback"><img src="./studio-media/cover-kobenzo-800.webp" alt="" width="800" height="500" fetchpriority="high" decoding="async"></div>
+      <p class="xstage__cap"><span class="xstage__n" data-ring-n>01</span><b data-ring-title>KOBENZO</b><a data-ring-open href="./experience/kobenzo/">Voir le projet</a>
+        <span class="xstage__nav"><button type="button" data-ring-prev aria-label="Projet précédent"><svg class="icon " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-ring-next aria-label="Projet suivant"><svg class="icon " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></span>
+        <span class="xstage__hint">Cliquer une carte pour changer de projet</span></p>
+    </div>
+    <div class="xhero__rest">
+      <p class="xhero__hook">Étudiant en BUT 3 Informatique à l’IUT de Créteil-Vitry, en Île-de-France. Je transforme des besoins concrets en logiciels qui tournent.</p>
+      <div class="xhero__cta">
+        <a class="btn btn--solid" href="#realisations">Voir les réalisations</a>
+        <a class="btn" href="./cv/">CV</a>
+        <a class="btn" href="./contact/">Contact</a>
+      </div>
+      <dl class="xhero__stats"><div><dt>BUT 3</dt><dd>IUT de Créteil-Vitry</dd></div><div><dt>8 sem.</dt><dd>chez KOBENZO</dd></div><div><dt>9</dt><dd>réalisations documentées</dd></div></dl>
+      <p class="xhero__avail"><span class="pulse" aria-hidden="true"></span><span><strong>Je cherche :</strong> stage backend 8 mars au 11 juin 2027, puis alternance backend dès septembre 2027.</span></p>
+      
+    </div>
   </div></section>
-<section class="vwork" id="realisations" aria-labelledby="work-title"><div class="container">
-    <header class="vwork__head"><h2 id="work-title">Réalisations</h2><p>Pour chaque projet : <b>ce qu’il fait</b>, <b>où il s’arrête</b> et <b>comment le vérifier</b>.</p></header>
-    <article class="vcase" id="projet-kobenzo" data-case>
+<section class="xprof" id="profil" aria-labelledby="prof-title"><div class="container xprof__grid">
+    <div><h2 id="prof-title" class="xlabel" data-dec>Profil</h2><p class="xprof__big">Je développe des API, des applications et des outils qui automatisent des tâches concrètes. Je m’intéresse à ce qui se passe entre la demande et le résultat : comment le système agit, où il s’arrête et comment vérifier ce qu’il a fait.</p></div>
+    <div class="xterm"><div class="xterm__bar" aria-hidden="true"><i></i><i></i><i></i><span>profil.txt</span></div>
+      <div class="xterm__body"><p class="xterm__c">&gt; whoami</p><p class="xterm__o">Idriss Haroussi, étudiant en BUT 3 Informatique, IUT de Créteil-Vitry, UPEC</p><p class="xterm__c">&gt; cat kobenzo.txt</p><p class="xterm__o">Un service d’analyse de marché ajouté à une application mobile existante, et ses services remis en ligne sur Render.</p><p class="xterm__c">&gt; cat preuves.txt</p><p class="xterm__o">Chaque projet dit ce qu’il fait, où il s’arrête et comment le vérifier.</p><p class="xterm__c">&gt; status</p><p class="xterm__o">Je cherche : stage backend 8 mars au 11 juin 2027, puis alternance backend dès septembre 2027</p></div></div>
+  </div></section>
+<section class="xproj" id="realisations" aria-labelledby="work-title"><div class="container">
+    <header class="vwork__head"><h2 id="work-title" class="xh2">Réalisations</h2><p>Pour chaque projet : <b>ce qu’il fait</b>, <b>où il s’arrête</b> et <b>comment le vérifier</b>.</p></header>
+    <div class="xproj__grid">
+      <ol class="xrows"><li><a class="xrow" href="#projet-kobenzo" data-i="0"><span class="xrow__n">01</span><span class="xrow__t">KOBENZO</span><span class="xrow__s">Python, FastAPI</span></a></li><li><a class="xrow" href="#projet-aubaine" data-i="1"><span class="xrow__n">02</span><span class="xrow__t">Aubaine</span><span class="xrow__s">React Native, Python</span></a></li><li><a class="xrow" href="./projets/local-ai/" data-i="2"><span class="xrow__n">03</span><span class="xrow__t">LOCAL AI</span><span class="xrow__s">Python, orchestration</span></a></li><li><a class="xrow" href="./laboratoire/influ-ia/" data-i="3"><span class="xrow__n">04</span><span class="xrow__t">INFLU IA</span><span class="xrow__s">Python, application web locale</span></a></li><li><a class="xrow" href="#projet-career" data-i="4"><span class="xrow__n">05</span><span class="xrow__t">CAREER OS</span><span class="xrow__s">Python, automatisation</span></a></li><li><a class="xrow" href="#projet-iam" data-i="5"><span class="xrow__n">06</span><span class="xrow__t">Chatbot IAM</span><span class="xrow__s">Python, MidPoint</span></a></li><li><a class="xrow" href="./projets/media-ip-lab/" data-i="6"><span class="xrow__n">07</span><span class="xrow__t">MEDIA IP LAB</span><span class="xrow__s">TypeScript, Remotion</span></a></li><li><a class="xrow" href="./laboratoire/osint-v8/" data-i="7"><span class="xrow__n">08</span><span class="xrow__t">OSINT Command Center</span><span class="xrow__s">Python, sources publiques</span></a></li><li><a class="xrow" href="./laboratoire/local-llm-infra/" data-i="8"><span class="xrow__n">09</span><span class="xrow__t">Infrastructure LLM locale</span><span class="xrow__s">Docker, Ollama</span></a></li><li><a class="xrow xrow--all" href="./projets/"><span class="xrow__n"></span><span class="xrow__t">Tous les projets</span><span class="xrow__s">avec leurs fiches</span></a></li></ol>
+      <div class="xproj__side">
+        <div class="xstage xstage--cloud" data-stage="cloud" aria-hidden="true"><div class="xstage__fallback"><img class="xstage__still" src="./studio-media/cover-kobenzo-800.webp" alt="" width="800" height="500" loading="lazy" decoding="async"></div></div>
+        <div class="xcard" aria-live="polite"><p class="xcard__kind">Expérience professionnelle</p><h3 class="xcard__title">KOBENZO</h3><p class="xcard__text">Mon service Python et FastAPI d’analyse de marché répond en JSON au backend Rails. J’ai ajouté l’historique des analyses.</p><p class="xcard__prov">Illustration d’après mon rapport de stage</p><a class="xcard__open" href="./experience/kobenzo/">Voir le projet</a></div>
+      </div>
+    </div>
+    <h3 class="xproj__sub">Les principales, en détail</h3><article class="vcase" id="projet-kobenzo" data-case>
     <a class="vcase__link" href="./experience/kobenzo/" aria-label="KOBENZO" tabindex="-1" aria-hidden="true"><div class="vcase__shot"><img src="./studio-media/cover-kobenzo.webp" srcset="./studio-media/cover-kobenzo-800.webp 800w, ./studio-media/cover-kobenzo.webp 1600w" sizes="(min-width: 900px) 640px, 94vw" alt="" width="1600" height="1000" loading="lazy" decoding="async"></div></a>
     <div class="vcase__body">
       <p class="vcase__kind">Expérience professionnelle</p>
@@ -112,7 +129,6 @@
       <p class="vcase__foot"><a class="vcase__more" href="./laboratoire/chatbot-iam/">Voir le projet</a><span class="vcase__prov">Vidéo : environnement de démonstration</span></p>
     </div>
   </article>
-    <ul class="vmini-list"><li><a class="vmini" href="./projets/local-ai/" id="projet-local"><span class="vmini__shot"><img src="./studio-media/cover-local.webp" srcset="./studio-media/cover-local-800.webp 800w, ./studio-media/cover-local.webp 1600w" sizes="(min-width: 1100px) 280px, (min-width: 640px) 46vw, 94vw" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span><span class="vmini__body"><b>LOCAL AI</b><span>Des modèles sur mon PC et des agents à qui je confie des missions.</span></span></a></li><li><a class="vmini" href="./laboratoire/influ-ia/" id="projet-influ-ia"><span class="vmini__shot"><img src="./studio-media/cover-influ.webp" srcset="./studio-media/cover-influ-800.webp 800w, ./studio-media/cover-influ.webp 1600w" sizes="(min-width: 1100px) 280px, (min-width: 640px) 46vw, 94vw" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span><span class="vmini__body"><b>INFLU IA</b><span>Mon atelier d’influenceurs IA : je choisis un personnage et une méthode, l’application fabrique la vidéo et garde l’origine de chaque rendu.</span></span></a></li><li><a class="vmini" href="./projets/media-ip-lab/" id="projet-media"><span class="vmini__shot"><img src="./studio-media/cover-media.webp" srcset="./studio-media/cover-media-800.webp 800w, ./studio-media/cover-media.webp 1600w" sizes="(min-width: 1100px) 280px, (min-width: 640px) 46vw, 94vw" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span><span class="vmini__body"><b>MEDIA IP LAB</b><span>Une chaîne de production de vidéos que je dirige : images, narration, dialogues et musique assemblés de façon reproductible.</span></span></a></li><li><a class="vmini" href="./laboratoire/osint-v8/" id="projet-osint-v8"><span class="vmini__shot"><img src="./studio-media/cover-osint.webp" srcset="./studio-media/cover-osint-800.webp 800w, ./studio-media/cover-osint.webp 1600w" sizes="(min-width: 1100px) 280px, (min-width: 640px) 46vw, 94vw" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span><span class="vmini__body"><b>OSINT Command Center</b><span>Enquête sur des sources publiques : chaque constat porte sa source, sa date de collecte et une empreinte.</span></span></a></li><li><a class="vmini" href="./laboratoire/local-llm-infra/" id="projet-local-llm-infra"><span class="vmini__shot"><img src="./studio-media/cover-llm.webp" srcset="./studio-media/cover-llm-800.webp 800w, ./studio-media/cover-llm.webp 1600w" sizes="(min-width: 1100px) 280px, (min-width: 640px) 46vw, 94vw" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span><span class="vmini__body"><b>Infrastructure LLM locale</b><span>Un environnement d’inférence locale décrit en code : Ollama sert les modèles (GPU NVIDIA en option), Open WebUI sert d’interface.</span></span></a></li><li><a class="vmini vmini--all" href="./projets/"><span class="vmini__body"><b>Tous les projets</b><span>Réalisations universitaires, outils et expérimentations : chacune a sa fiche.</span></span></a></li></ul>
   </div></section>
 <section class="vpath" id="parcours" aria-labelledby="path-title"><div class="container">
     <header class="vwork__head"><h2 id="path-title">Mon parcours</h2><p>BUT Informatique, IUT de Créteil-Vitry, UPEC. <a class="vpath__full" href="./a-propos/">Parcours complet</a></p></header>
@@ -154,6 +170,7 @@
       </div>
     </div>
   </section>
+<script type="application/json" id="home-data">{"cards":[{"id":"kobenzo","title":"KOBENZO","kind":"Expérience professionnelle","does":"Mon service Python et FastAPI d’analyse de marché répond en JSON au backend Rails. J’ai ajouté l’historique des analyses.","prov":"Illustration d’après mon rapport de stage","url":"./experience/kobenzo/","src":"./studio-media/cover-kobenzo-800.webp"},{"id":"aubaine","title":"Aubaine","kind":"Application Android","does":"Estimait la revente d’un objet et sa marge avant l’achat (captures d’août 2026). Dans la version actuelle, l’estimation échoue faute de fournisseur de prix.","prov":"Captures d’août 2026, version antérieure de l’application","url":"./projets/aubaine/","src":"./studio-media/cover-aubaine-800.webp"},{"id":"local","title":"LOCAL AI","kind":"Agents et modèles locaux","does":"Des modèles sur mon PC et des agents à qui je confie des missions.","prov":"Vidéo : vrai modèle local, attente accélérée","url":"./projets/local-ai/","src":"./studio-media/cover-local-800.webp"},{"id":"influ-ia","title":"INFLU IA","kind":"Laboratoire personnel","does":"Mon atelier d’influenceurs IA : je choisis un personnage et une méthode, l’application fabrique la vidéo et garde l’origine de chaque rendu.","prov":"Rendus approuvés d’un personnage virtuel","url":"./laboratoire/influ-ia/","src":"./studio-media/cover-influ-800.webp"},{"id":"career","title":"CAREER OS","kind":"Automatisation","does":"Collecte des offres et prépare les dossiers de candidature.","prov":"Captures","url":"./projets/career-os/","src":"./studio-media/cover-career-800.webp"},{"id":"iam","title":"Chatbot IAM","kind":"Interface conversationnelle","does":"Répond en langage naturel à la question : qui a accès à quoi ?","prov":"Vidéo : environnement de démonstration","url":"./laboratoire/chatbot-iam/","src":"./studio-media/cover-iam-800.webp"},{"id":"media","title":"MEDIA IP LAB","kind":"Production vidéo","does":"Une chaîne de production de vidéos que je dirige : images, narration, dialogues et musique assemblés de façon reproductible.","prov":"Rendus d’essai de la chaîne","url":"./projets/media-ip-lab/","src":"./studio-media/cover-media-800.webp"},{"id":"osint-v8","title":"OSINT Command Center","kind":"Laboratoire personnel · sécurité défensive","does":"Enquête sur des sources publiques : chaque constat porte sa source, sa date de collecte et une empreinte.","prov":"Enquête réelle sur un domaine public (insee.fr), sans personne visée","url":"./laboratoire/osint-v8/","src":"./studio-media/cover-osint-800.webp"},{"id":"local-llm-infra","title":"Infrastructure LLM locale","kind":"Laboratoire personnel","does":"Un environnement d’inférence locale décrit en code : Ollama sert les modèles (GPU NVIDIA en option), Open WebUI sert d’interface.","prov":"Schéma d’après le fichier Compose","url":"./laboratoire/local-llm-infra/","src":"./studio-media/cover-llm-800.webp"}]}</script>
 </main>
 <footer class="site-footer">
   <div class="container site-footer__grid">
@@ -173,6 +190,6 @@
 
 <script src="./assets/site.js" defer></script>
 
-
+<script type="module" src="./assets/home.js"></script>
 </body>
 </html>

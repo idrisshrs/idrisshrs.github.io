@@ -108,7 +108,8 @@ async function start() {
   root.classList.add('home3d');
 
   const mobile = () => innerWidth < 900;
-  const dprFor = () => Math.max(1, Math.min(devicePixelRatio, mobile() ? 1.25 : 1.5, Math.sqrt(2.6e6 / (innerWidth * innerHeight))));
+  const dprFor = () => Math.max(1, Math.min(devicePixelRatio, mobile() ? 1.25 : 2, Math.sqrt((mobile() ? 2.6e6 : 3.6e6) / (innerWidth * innerHeight))));
+  const maxAniso = R.capabilities.getMaxAnisotropy();
   R.setClearColor(0, 0);
   R.autoClear = false;
 
@@ -202,7 +203,7 @@ async function start() {
   const cards = items.map((c, i) => {
     const tex = loader.load(c.src);
     tex.colorSpace = THREE.SRGBColorSpace;
-    tex.anisotropy = 8;
+    tex.anisotropy = maxAniso;
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(CARD_W, CARD_H), cardMat(tex));
     mesh.userData.i = i;
     ring.add(mesh);
@@ -248,6 +249,27 @@ async function start() {
   const cloudObj = new THREE.Points(geo, pointMat);
   cloudObj.frustumCulled = false;
   scn.add(cloudObj);
+  /* Au repos, la capture s'affiche nette (image réelle en pleine définition) ; le nuage de points ne sert qu'à la transition entre deux projets. */
+  const crispCache = new Map();
+  const crisp = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), cardMat(null));
+  crisp.position.z = 0.02;
+  crisp.renderOrder = 5;
+  crisp.visible = false;
+  cloudObj.add(crisp);
+  let settle = 0;
+  const crispTex = (k) => {
+    let tx = crispCache.get(k);
+    if (!tx) {
+      tx = loader.load(items[k].big ?? items[k].src, (t) => { t.userData.ok = true; });
+      tx.colorSpace = THREE.SRGBColorSpace;
+      tx.anisotropy = maxAniso;
+      crispCache.set(k, tx);
+      if (crispCache.size > 4) {
+        for (const [key, old] of crispCache) if (key !== k && key !== cloud.cur) { old.dispose(); crispCache.delete(key); break; }
+      }
+    }
+    return tx;
+  };
   const cloud = {
     cur: -1, want: 0, data: null, loading: null,
     load() {
@@ -403,7 +425,15 @@ async function start() {
     cloudObj.rotation.x = still ? 0 : -my * 0.12;
     if (PU.uMix.value < 1) PU.uMix.value = Math.min(1, PU.uMix.value + 1 / 100);
     PU.uTime.value = still ? 0 : t;
-    PU.uAlpha.value = placements.cloud.g.a;
+    let want = 0;
+    if (cloud.cur >= 0 && PU.uMix.value >= 1) {
+      const tx = crispTex(cloud.cur);
+      if (tx.userData.ok) { crisp.material.uniforms.uTex.value = tx; want = 1; }
+    }
+    settle += (want - settle) * (still ? 1 : want ? 0.1 : 0.35);
+    crisp.visible = settle > 0.01;
+    crisp.material.uniforms.uAlpha.value = placements.cloud.g.a * settle;
+    PU.uAlpha.value = placements.cloud.g.a * (1 - settle);
     PU.uScale.value = R.getPixelRatio() * innerHeight / (2 * Math.tan((17.5 * Math.PI) / 180)) * placements.cloud.g.s;
     PU.uWorld.value = PW / GX * 1.12;
     PU.uPush.value = still ? 0 : 1;

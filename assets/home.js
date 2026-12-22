@@ -53,7 +53,8 @@ $$('[data-dec]').filter((el) => !onLoad.includes(el)).forEach((el) => reveal.obs
 
 /* ---------- Terminal : les lignes s'écrivent quand il apparaît ---------- */
 const term = $('.xterm__body');
-if (term) {
+// Les hauteurs se mesurent avec la vraie police : mesurées avant son arrivée, elles changeraient pendant la lecture.
+if (term) document.fonts.ready.then(() => {
   const lines = $$('p', term);
   const texts = lines.map((p) => p.textContent);
   // Les lignes restent vides (mais lisibles par les lecteurs d'écran) jusqu'à ce que le terminal apparaisse.
@@ -65,7 +66,7 @@ if (term) {
     io.disconnect();
     lines.forEach((p, i) => setTimeout(() => decrypt(p, texts[i], texts[i].length > 40 ? 600 : 350), calm() ? 0 : i * 220));
   }, { threshold: 0.35 }).observe(term);
-}
+});
 
 /* ---------- Grande capture du premier écran et ses vignettes ---------- */
 const items = payload?.cards ?? [];

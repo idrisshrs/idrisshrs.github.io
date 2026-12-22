@@ -122,7 +122,7 @@ async function start() {
   slot.setAttribute('aria-hidden', 'true');
   ringStage.prepend(slot);
   const ink = slot.getContext('2d');
-  const dprFor = () => Math.max(1, Math.min(devicePixelRatio, mobile() ? 1.25 : 2, Math.sqrt((mobile() ? 2.6e6 : 3.6e6) / (innerWidth * H))));
+  const dprFor = () => Math.max(1, Math.min(devicePixelRatio, mobile() ? 2.25 : 2, Math.sqrt((mobile() ? 2.6e6 : 3.6e6) / (innerWidth * H))));
   const maxAniso = R.capabilities.getMaxAnisotropy();
   R.setClearColor(0, 0);
   R.autoClear = false;
@@ -177,6 +177,7 @@ async function start() {
   const cardBg = { value: new THREE.Color() };
   const cardEdge = { value: new THREE.Color() };
 
+  let line = 0.1;
   function applyTheme() {
     const T = THEMES[root.dataset.theme === 'light' ? 'light' : 'dark'];
     for (const k of ['c0', 'c1', 'c2', 'c3', 'cl']) {
@@ -184,7 +185,7 @@ async function start() {
       if (!T.linear) bgU[k].value.convertLinearToSRGB();
     }
     bgU.uVig.value = T.vig;
-    bgU.uLine.value = T.linear ? 0.1 : 0.06;
+    line = T.linear ? 0.1 : 0.06;
     dustMat.color.set(T.cl);
     dustMat.blending = T.add ? THREE.AdditiveBlending : THREE.NormalBlending;
     dustMat.opacity = T.add ? 0.4 : 0.22;
@@ -227,6 +228,8 @@ async function start() {
   let goal = 0;
   let lastUser = -99;
   let hovered = -1;
+  // Largeur vue du mur, en unités de la scène : sur téléphone, moins de cartes mais plus grandes.
+  const ringSpan = () => (innerWidth < 700 ? 8.4 : 12);
   const wrap = (k) => ((k + N / 2) % N + N) % N - N / 2;
   const ringTo = (i) => { goal = pos + wrap(i - pos); };
   const step = (d) => { goal = Math.round(goal) + d; lastUser = clock.getElapsedTime(); };
@@ -335,6 +338,15 @@ async function start() {
     cloud: { obj: cloudObj, ids: ['cloud'], g: { x: 0, y: 0, s: 1, a: 0 }, t: { x: 0, y: 0, s: 1, a: 0 } },
   };
   const stages = $$('[data-stage]');
+  /* Téléphone : le fond est calculé à part, moins finement et une image sur deux. Le mur garde toute sa netteté sans vider la batterie. */
+  const back = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false });
+  const sheet = new THREE.Scene();
+  sheet.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+    uniforms: { t: { value: back.texture } }, depthTest: false, depthWrite: false,
+    vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = vec4(position.xy, 0., 1.); }',
+    fragmentShader: 'uniform sampler2D t; varying vec2 u; void main(){ gl_FragColor = vec4(texture2D(t, u).rgb, 1.); }',
+  })));
+  let stale = true;
   let width = 0;
   function size() {
     // Au doigt, la barre d'adresse change la hauteur à chaque geste : seule la largeur compte.
@@ -346,7 +358,10 @@ async function start() {
     cam.aspect = innerWidth / H;
     cam.updateProjectionMatrix();
     halfW = HALF_H * cam.aspect;
-    bgU.uRes.value.set(innerWidth * R.getPixelRatio(), H * R.getPixelRatio());
+    const soft = mobile() ? 1.25 : R.getPixelRatio();
+    bgU.uRes.value.set(innerWidth * soft, H * soft);
+    if (mobile()) back.setSize(Math.round(innerWidth * soft), Math.round(H * soft));
+    stale = true;
   }
   addEventListener('resize', size);
   function place(key, o) {
@@ -365,7 +380,7 @@ async function start() {
     const wh = ((r.height - cap) / H) * 2 * HALF_H;
     o.t.x = ((r.left + r.width / 2) / W - 0.5) * 2 * halfW;
     o.t.y = -((r.top + (r.height - cap) / 2) / H - 0.5) * 2 * HALF_H;
-    o.t.s = key === 'ring' ? Math.min(ww / 12, wh / 3.9) : Math.min(ww / 8.8, wh / 5.6);
+    o.t.s = key === 'ring' ? Math.min(ww / ringSpan(), wh / 3.9) : Math.min(ww / 8.8, wh / 5.6);
     o.t.a = 1;
   }
 
@@ -397,7 +412,7 @@ async function start() {
   const setCaption = (i) => {
     if (i === shown) return;
     shown = i;
-    if (capNum) capNum.textContent = `0${i + 1}`;
+    if (capNum) capNum.textContent = String(i + 1).padStart(2, '0');
     if (capTitle) decrypt(capTitle, items[i].title, 500);
     if (capOpen) capOpen.href = items[i].url;
   };
@@ -414,7 +429,7 @@ async function start() {
     const now = performance.now();
     hold.v = hold.v * 0.6 + ((p.clientX - hold.last) / Math.max(8, now - hold.at)) * 0.4;
     hold.last = p.clientX; hold.at = now;
-    pos = goal = hold.from - dx / (ringStage.offsetWidth * 0.36);
+    pos = goal = hold.from - dx / (ringStage.offsetWidth * 4.3 / ringSpan());
     lastUser = clock.getElapsedTime();
   }, { passive: true });
   const drop = () => {
@@ -522,8 +537,14 @@ async function start() {
     dust.rotation.y = still ? 0 : t * 0.012 + mx * 0.12;
     dust.position.set(still ? 0 : -mx * 1.2, scrollY * 0.006, 0);
     drawWall();
+    // Les lignes s'effacent un peu dès qu'on lit : elles ne gênent plus le texte.
+    bgU.uLine.value = line * (1 - (mobile() ? 0.6 : 0.35) * Math.min(1, scrollY / (H * 0.7)));
+    if (mobile()) {
+      if (stale) { R.setRenderTarget(back); R.render(bgScene, bgCam); R.setRenderTarget(null); }
+      stale = !stale;
+    }
     R.clear();
-    R.render(bgScene, bgCam);
+    R.render(mobile() ? sheet : bgScene, bgCam);
     R.render(scn, cam);
   }
   frame();

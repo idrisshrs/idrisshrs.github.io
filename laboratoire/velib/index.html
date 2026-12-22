@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vélib’ · Idriss Haroussi</title>
-<meta name="description" content="Graphe de proximité des stations (Delaunay) construit ; arbre couvrant minimal codé ; testé sur une branche locale non publiée, non appliqué sur la carte publique.">
+<meta name="description" content="Un graphe de proximité des stations de vélo, le réseau le plus court entre voisines, une carte et une API.">
 <meta name="robots" content="index,follow">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0c0c0e">
@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://idrisshrs.github.io/laboratoire/velib/">
 <link rel="alternate" hreflang="fr" href="https://idrisshrs.github.io/laboratoire/velib/"><link rel="alternate" hreflang="en" href="https://idrisshrs.github.io/en/lab/velib/"><link rel="alternate" hreflang="x-default" href="https://idrisshrs.github.io/laboratoire/velib/">
 <meta property="og:title" content="Vélib’ · Idriss Haroussi">
-<meta property="og:description" content="Graphe de proximité des stations (Delaunay) construit ; arbre couvrant minimal codé ; testé sur une branche locale non publiée, non appliqué sur la carte publique.">
+<meta property="og:description" content="Un graphe de proximité des stations de vélo, le réseau le plus court entre voisines, une carte et une API.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Idriss Haroussi">
@@ -21,7 +21,7 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../assets/fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=a9d402f4e4">
+<link rel="stylesheet" href="../../assets/site.css?v=4067669654">
 
 
 </head>
@@ -54,8 +54,8 @@
     <a class="back" href="../../projets/"><svg class="icon " viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Tous les projets</a>
     <p class="eyebrow">Algorithmique et carte</p>
     <h1 data-scramble>Vélib’</h1>
-    <p class="case2__lead">Graphe de proximité des stations (Delaunay) construit ; arbre couvrant minimal codé ; testé sur une branche locale non publiée, non appliqué sur la carte publique.</p>
-    <dl class="case2__facts"><div><dt>Domaine</dt><dd>Algorithmique &amp; carte</dd></div><div><dt>Année</dt><dd>BUT 1</dd></div><div><dt>Cadre</dt><dd>SAÉ 2.02 · BUT 1, semestre 2</dd></div><div><dt>Technologies</dt><dd>Python · SciPy · Folium</dd></div></dl>
+    <p class="case2__lead">Un graphe de proximité des stations de vélo, le réseau le plus court entre voisines, une carte et une API.</p>
+    <dl class="case2__facts"><div><dt>Domaine</dt><dd>Algorithmique &amp; carte</dd></div><div><dt>Année</dt><dd>BUT 1</dd></div><div><dt>Cadre</dt><dd>Projet universitaire</dd></div><div><dt>Technologies</dt><dd>Python · SciPy · Folium</dd></div></dl>
     <p class="case2__actions">
       
       <a class="btn btn--solid" href="#demo">Voir la démonstration<svg class="icon icon--arrow" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -74,7 +74,7 @@
       <li><a href="#sources">Preuves et limites</a></li>
     </ol></nav>
     <div class="case2__body">
-      <section class="case2__sec" id="contexte" data-reveal><span class="case2__n" aria-hidden="true">01</span><h2 data-scramble>Le contexte</h2><p>Projet d’algorithmique de première année sur les données ouvertes des stations Vélib’.</p><p>Modéliser les distances et tester la triangulation puis un arbre couvrant minimal.</p></section><section class="case2__sec" id="apport" data-reveal><span class="case2__n" aria-hidden="true">02</span><h2 data-scramble>Ce que j’ai fait</h2><p>Projet réalisé pendant ma première année de BUT.</p></section><section class="case2__sec" id="resultat" data-reveal><span class="case2__n" aria-hidden="true">03</span><h2 data-scramble>Le résultat</h2><p>Dans mon travail local non publié, appliqué aux 1 471 stations, l’algorithme de Jarník-Prim obtient le même poids total que SciPy, la bibliothèque de référence.</p></section>
+      <section class="case2__sec" id="contexte" data-reveal><span class="case2__n" aria-hidden="true">01</span><h2 data-scramble>Le contexte</h2><p>Projet d’algorithmique de première année sur les données ouvertes des stations Vélib’.</p><p>Modéliser les distances et tester la triangulation puis un arbre couvrant minimal.</p></section><section class="case2__sec" id="apport" data-reveal><span class="case2__n" aria-hidden="true">02</span><h2 data-scramble>Ce que j’ai fait</h2><p>Projet réalisé pendant ma première année de BUT.</p></section><section class="case2__sec" id="resultat" data-reveal><span class="case2__n" aria-hidden="true">03</span><h2 data-scramble>Le résultat</h2><p>Appliqué aux 1 471 stations, l’algorithme de Jarník-Prim obtient le même poids total que SciPy, la bibliothèque de référence.</p></section>
       <section class="case2__sec case2__sec--skills" data-reveal><h2>Ce que ce projet m’a fait travailler</h2><p>Structures de graphe, comparaison à une implémentation de référence et cartographie.</p></section>
     </div>
   </div>
@@ -244,7 +244,7 @@
   <div class="container site-footer__grid">
     <div class="site-footer__id">
       <p class="site-footer__name">Idriss Haroussi</p>
-      <p class="site-footer__line">Développeur backend | Python, API, PostgreSQL et IA appliquée</p>
+      <p class="site-footer__line">Développeur Python, IA et automatisation</p>
       <p class="site-footer__mail"><a href="mailto:idriss.haroussi.pro@gmail.com">Me contacter par e-mail</a></p>
       <ul class="site-footer__social"><li><a href="https://github.com/idrisshrs" rel="me noopener">GitHub <svg class="icon icon--out" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li><li><a href="https://www.linkedin.com/in/idriss-haroussi/" rel="me noopener">LinkedIn <svg class="icon icon--out" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li></ul>
     </div>

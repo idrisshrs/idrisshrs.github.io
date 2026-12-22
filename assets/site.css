@@ -1754,6 +1754,12 @@ h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.06; letter
 
 /* Parcours */
 .vpath { padding-block: clamp(3.5rem, 2rem + 6vw, 7rem) 0; }
+/* Photo de l’IUT à droite du titre, remise à la demande d’Idriss le 22/12/2026 : ne plus la retirer. */
+.vpath__head { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 210px); grid-template-rows: 1fr auto; column-gap: clamp(1.5rem, 4vw, 3rem); }
+.vpath__head > h2, .vpath__head > p { grid-column: 1; align-self: end; }
+.vpath__campus { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+.vpath__campus img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--line-2); }
+.vpath__campus figcaption { margin-top: 0.5rem; color: var(--text-3); font-size: var(--step--1); }
 .vpath__list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(1.4rem, 3vw, 2.4rem); margin: 0; padding: 0; list-style: none; }
 .vpath__item { padding-top: 1rem; border-top: 1px solid var(--line-2); }
 .vpath__item--work { grid-column: span 2; border-top: 2px solid var(--text); }
@@ -1774,6 +1780,8 @@ h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.06; letter
   .vpath__item--work { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
+  .vpath__head { grid-template: none / minmax(0, 1fr); }
+  .vpath__campus { grid-column: 1; grid-row: auto; margin-top: 1rem; max-width: 190px; }
   .vpath__list { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -1936,7 +1944,7 @@ h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.06; letter
 /* Téléphone : tout l'essentiel dans le premier écran, un mur plus grand, un projet par écran. */
 @media (max-width: 700px) {
   .xhero { padding-top: 0.8rem; }
-  .xhero__eyebrow { margin-bottom: 0.7rem; }
+  .xhero__eyebrow { margin-bottom: 0.7rem; letter-spacing: 0.06em; }
   .xhero__name { margin-bottom: 0.7rem; font-size: 3.35rem; }
   .xhero__role { margin-bottom: 0.3rem; font-size: 1.22rem; }
   .xstage--ring { min-height: 222px; margin-block: 0 0.7rem; }

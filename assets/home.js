@@ -57,7 +57,7 @@ if (term) {
   const lines = $$('p', term);
   const texts = lines.map((p) => p.textContent);
   // Les lignes restent vides (mais lisibles par les lecteurs d'écran) jusqu'à ce que le terminal apparaisse.
-  if (!calm()) lines.forEach((p, i) => { decrypt(p, texts[i], 1); p._token++; p._shown.textContent = ''; });
+  if (!calm()) lines.forEach((p, i) => { const h = p.getBoundingClientRect().height; decrypt(p, texts[i], 1); p._token++; p._shown.textContent = ''; p.style.height = `${h}px`; });
   let typed = false;
   new IntersectionObserver((entries, io) => {
     if (typed || !entries[0].isIntersecting) return;

@@ -1879,7 +1879,7 @@ h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.06; letter
 .xstep__prov { color: var(--text-3); font-size: var(--step--1); }
 .xstep__pause { min-height: 44px; padding: 0 0.9rem; border: 1px solid var(--line-2); border-radius: 6px; background: none; color: var(--text-2); font: inherit; font-size: var(--step--1); cursor: pointer; }
 /* La place du bouton est gardée quand il est masqué : sinon la page se décale pendant le défilement. */
-.home3d .xstep__pause[hidden] { display: inline-block !important; visibility: hidden; }
+.home3d-page .xstep__pause[hidden] { display: inline-block !important; visibility: hidden; }
 .xstep__pause[aria-pressed="true"] { border-color: var(--text); color: var(--text); }
 .xstep__shot { position: relative; }
 .xstep__shot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; opacity: 0; transition: opacity 0.4s; }
@@ -1953,10 +1953,11 @@ h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.06; letter
   .xshow__thumbs { gap: 0.25rem; }
 }
 
-/* Écran tactile : les captures sont de vraies images. Le relief suit le doigt grâce au navigateur lui-même, sans script, donc sans à-coup. */
-.home3d-flow .xstep__text { margin-top: 1.3rem; }
+/* Écran tactile : les captures sont de vraies images. Le relief suit le doigt grâce au navigateur lui-même, sans script, donc sans à-coup.
+   Ce qui change la hauteur dépend du seul type d'écran, pas du chargement de la 3D : la page ne se remet pas en place après son ouverture. */
+@media (pointer: coarse) { .home3d-page .xstep__text { margin-top: 1.3rem; } }
 /* La première réalisation est déjà affichée en grand juste au-dessus. */
-.home3d-flow .xstep:first-child .xstep__shot { display: none; }
+@media (pointer: coarse) { .home3d-page .xstep:first-child .xstep__shot { display: none; } }
 .home3d-flow .xstep__shot { perspective: 900px; }
 .home3d-flow .xstep__shot img { box-shadow: 0 24px 60px -18px rgb(0 0 0 / 0.7); }
 @supports (animation-timeline: view()) {

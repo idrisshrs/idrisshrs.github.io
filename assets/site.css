@@ -1817,8 +1817,8 @@ h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.06; letter
 :root { --font-newsreader: "Newsreader", Georgia, "Times New Roman", serif; }
 
 /* Premier écran */
-.xhero { padding-block: clamp(1.4rem, 1rem + 2vw, 2.6rem) clamp(2rem, 4vw, 3.5rem); }
-.xhero__grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); grid-template-areas: "top stage" "rest stage"; grid-template-rows: auto auto; align-content: center; column-gap: clamp(1.5rem, 3vw, 3rem); min-height: min(44rem, calc(100svh - var(--header-h) - 3rem)); }
+.xhero { padding-block: clamp(1.2rem, 0.8rem + 1.4vw, 2rem) clamp(1.2rem, 2vw, 1.8rem); }
+.xhero__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); grid-template-areas: "top stage" "rest stage"; grid-template-rows: auto auto; align-content: center; column-gap: clamp(1.5rem, 3vw, 3rem); min-height: min(38rem, calc(100svh - var(--header-h) - 3rem)); }
 .xhero__top, .xhero__rest { display: flex; flex-direction: column; align-items: flex-start; }
 .xhero__top { grid-area: top; align-self: end; }
 .xhero__rest { grid-area: rest; align-self: start; }
@@ -1832,7 +1832,7 @@ h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.06; letter
 .xhero__cta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0 1.3rem; }
 .xhero__cta .btn { flex: 1 1 auto; justify-content: center; min-height: 48px; padding-inline: 0.95rem; }
 /* Colonne étroite : le bouton principal sur sa ligne, les quatre autres dessous, jamais un seul isolé. */
-@media (min-width: 1101px) and (max-width: 1480px) { .xhero__cta { width: 100%; max-width: 29rem; } .xhero__cta .btn--solid { flex-basis: 100%; } }
+@media (min-width: 1101px) { .xhero__cta { width: 100%; max-width: 29rem; } .xhero__cta .btn--solid { flex-basis: 100%; } }
 .xhero__stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 1.2rem clamp(1.2rem, 3vw, 2.6rem); margin: 1.6rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--line); }
 .xhero__stats dt { font: 400 clamp(1.6rem, 1.3rem + 1vw, 2.1rem)/1 var(--font-newsreader); white-space: nowrap; }
 .xhero__stats dd { margin: 0.35rem 0 0; color: var(--text-3); font-size: var(--step--1); }
@@ -1840,6 +1840,9 @@ h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.06; letter
 .xhero__avail strong { color: var(--text); font-weight: 600; }
 .xhero__avail .pulse { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--text); transform: translateY(-1px); }
 .xhero .ui-note { margin-top: 0.8rem; }
+
+/* Écran d'ordinateur courant : le premier écran le remplit, le profil commence juste dessous au lieu d'être coupé à moitié. Plus haut, les deux se voient ensemble. */
+@media (min-width: 1101px) and (max-height: 980px) { .xhero__grid { min-height: calc(100svh - var(--header-h) - clamp(1.2rem, 0.8rem + 1.4vw, 2rem) - clamp(1.2rem, 2vw, 1.8rem)); } }
 
 /* Emplacements de la scène : la galerie (premier écran) et la capture reconstituée (index) */
 .xstage { position: relative; }
@@ -1849,7 +1852,10 @@ h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.06; letter
 .xstage__fallback img { display: block; width: 100%; height: auto; max-height: 100%; object-fit: contain; border: 1px solid var(--line-2); border-radius: 12px; }
 .xstage--cloud .xstage__fallback { inset: 0; }
 .home3d .xstage__fallback { opacity: 0; pointer-events: none; }
-.xstage__cap { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 0.9rem; height: 52px; margin: 0; border-top: 1px solid var(--line); font-size: var(--step--1); }
+/* Points en place : la vraie image prend le relais, au pixel près. */
+.home3d .xstage--cloud .xstage__fallback { transition-duration: 0.12s; }
+.home3d .xstage--cloud.is-net .xstage__fallback { opacity: 1; transition-duration: 0.35s; }
+.xstage__cap { max-width: none; position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 0.9rem; height: 52px; margin: 0; border-top: 1px solid var(--line); font-size: var(--step--1); }
 .xstage__n { color: var(--text-3); font-variant-numeric: tabular-nums; }
 .xstage__cap b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }
 .xstage__cap a { white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; color: var(--text-2); border-bottom: 1px solid var(--line-2); }
@@ -1861,10 +1867,10 @@ h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.06; letter
 .no-js .xstage__nav { display: none; }
 .xstage__hint { flex: 1 1 0; min-width: 0; margin-inline-start: auto; overflow: hidden; text-align: end; text-overflow: ellipsis; white-space: nowrap; color: var(--text-3); }
 
-/* Profil */
-.xprof { padding-block: clamp(3.5rem, 2rem + 6vw, 7rem) 0; scroll-margin-top: var(--header-h); }
-.xprof__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(1.6rem, 4vw, 4rem); align-items: start; }
-.xprof__big { max-width: 24ch; margin: 0; font: 400 clamp(1.7rem, 1.1rem + 2.3vw, 2.9rem)/1.18 var(--font-newsreader); letter-spacing: -0.008em; }
+/* Profil : la suite directe du premier écran, séparée par un simple filet. */
+.xprof { padding-block: 0; scroll-margin-top: var(--header-h); }
+.xprof__grid { padding-top: clamp(1.4rem, 2.4vw, 2.2rem); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(1.6rem, 4vw, 4rem); align-items: start; }
+.xprof__big { max-width: 34ch; text-wrap: balance; margin: 0; font: 400 clamp(1.5rem, 1.1rem + 1.15vw, 2.1rem)/1.28 var(--font-newsreader); letter-spacing: -0.008em; }
 .xterm { border: 1px solid var(--line-2); border-radius: 10px; background: color-mix(in srgb, var(--bg) 78%, transparent); overflow: hidden; }
 .xterm__bar { display: flex; align-items: center; gap: 7px; padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--line); color: var(--text-3); font: 0.78rem var(--font-code); }
 .xterm__bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-2); }
@@ -1876,7 +1882,7 @@ h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.06; letter
 .xterm__o { color: var(--text); }
 
 /* Index des réalisations */
-.xproj { padding-block: clamp(3.5rem, 2rem + 6vw, 7rem) 0; scroll-margin-top: var(--header-h); }
+.xproj { padding-block: clamp(3rem, 2rem + 3.4vw, 5rem) 0; scroll-margin-top: var(--header-h); }
 .xproj__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.6rem, 4vw, 4.5rem); align-items: start; }
 .xrows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .xrow { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; align-items: baseline; gap: 0.4rem 0.8rem; padding: 0.95rem 0.2rem; min-height: 56px; border-bottom: 1px solid var(--line); color: var(--text-3); text-decoration: none; transition: color var(--t-fast), padding var(--t-med) var(--ease-out), border-color var(--t-fast); }
@@ -1905,7 +1911,7 @@ h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.06; letter
   .xhero__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "stage" "rest"; min-height: 0; }
   .xhero__hook, .xhero__avail { max-width: none; }
   .xhero__stats { margin-top: 1.4rem; }
-  .xstage--ring { min-height: 320px; margin-block: 0.4rem 1.2rem; }
+  .xstage--ring { min-height: 400px; margin-block: 0.4rem 1.2rem; }
   .xstage__hint { display: none; }
 }
 @media (max-width: 900px) {
@@ -1916,6 +1922,10 @@ h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.06; letter
   .xhero__stats { grid-template-columns: repeat(3, minmax(0, auto)); gap: 1rem; }
   .xhero__stats dd { font-size: 0.8rem; }
 }
+
+/* Le plateau de métal sous la capture a sa place réservée : la page ne bouge pas quand il arrive. */
+.home3d-page .vcase__link { position: relative; z-index: 0; padding-bottom: clamp(4.6rem, 11.5vw, 10.5rem); }
+.home3d-page .vcase__shot { position: relative; box-shadow: 0 30px 50px -30px rgb(0 0 0 / 0.75); }
 
 /* Une réalisation : ce qu'elle fait d'abord ; ma part, les limites et les preuves s'ouvrent à la demande. */
 .vcase__fold { margin: 0 0 0.9rem; }

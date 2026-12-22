@@ -74,26 +74,45 @@ const showFrame = $('.xshow__frame');
 const thumbs = $$('[data-thumb]');
 let shown = 0;
 let scene = null;
-function pick(i) {
-  if (i === shown || !items[i]) return;
-  shown = i;
-  $('[data-show-img]').src = items[i].big;
-  $('[data-show-title]').textContent = items[i].title;
-  $$('[data-show-link]').forEach((a) => { a.href = items[i].url; });
-  thumbs.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+function pick(i, byUser = true) {
+  if (byUser) scene?.hold();
+  if (!items[i]) return;
+  if (i !== shown) {
+    shown = i;
+    $('[data-show-img]').src = items[i].big;
+    $('[data-show-title]').textContent = items[i].title;
+    $$('[data-show-link]').forEach((a) => { a.href = items[i].url; });
+    thumbs.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+  }
   scene?.show(i);
 }
+const neighbour = (d) => (shown + d + items.length) % items.length;
 thumbs.forEach((b, i) => b.addEventListener('click', () => pick(i)));
 if (showFrame) {
-  // Un balayage horizontal change de capture ; le balayage vertical reste le défilement de la page.
+  // Le mur suit le doigt à l'horizontale ; le geste vertical reste le défilement de la page.
+  const wall = showFrame.parentElement;
   let from = null;
-  showFrame.addEventListener('touchstart', (e) => { from = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }, { passive: true });
-  showFrame.addEventListener('touchend', (e) => {
+  wall.addEventListener('touchstart', (e) => { from = { x: e.touches[0].clientX, y: e.touches[0].clientY, side: false }; scene?.hold(); }, { passive: true });
+  wall.addEventListener('touchmove', (e) => {
     if (!from) return;
-    const dx = e.changedTouches[0].clientX - from.x; const dy = e.changedTouches[0].clientY - from.y;
-    from = null;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) pick((shown + (dx < 0 ? 1 : items.length - 1)) % items.length);
+    const dx = e.touches[0].clientX - from.x; const dy = e.touches[0].clientY - from.y;
+    if (!from.side && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.3) from.side = true;
+    if (from.side) scene?.drag(dx);
   }, { passive: true });
+  const end = (e) => {
+    if (!from) return;
+    const dx = (e.changedTouches[0]?.clientX ?? from.x) - from.x; const { side } = from;
+    from = null;
+    if (side) pick(Math.abs(dx) > 40 ? neighbour(dx < 0 ? 1 : -1) : shown);
+  };
+  wall.addEventListener('touchend', end, { passive: true });
+  wall.addEventListener('touchcancel', end, { passive: true });
+  // Un clic sur l'écran de gauche ou de droite l'amène au centre.
+  wall.addEventListener('click', (e) => {
+    if (e.target !== wall) return;
+    const r = showFrame.getBoundingClientRect();
+    if (e.clientY < r.bottom) pick(neighbour(e.clientX > r.left + r.width / 2 ? 1 : -1));
+  });
 }
 
 /* ---------- Les tuiles arrivent du fond quand on les atteint ---------- */
@@ -110,31 +129,6 @@ if (!calm() && tiles.length) {
 /* ---------- Scène 3D ---------- */
 if (items.length && showFrame && !navigator.connection?.saveData) start().catch(() => { root.classList.remove('home3d', 'intro'); $$('.is-3d').forEach((el) => el.classList.remove('is-3d')); scene = null; });
 
-/* Écran tactile : la vidéo d'un projet joue dans sa vraie image, seulement quand elle est au centre de l'écran. */
-function inlineFilms() {
-  if (calm()) return;
-  const watch = new IntersectionObserver((entries) => entries.forEach(({ target: shot, isIntersecting: near }) => {
-    const button = $(`[data-pause="${shot.dataset.screen}"]`);
-    let film = $('video', shot);
-    if (near && !film) {
-      film = Object.assign(document.createElement('video'), { src: shot.dataset.video, muted: true, loop: true, playsInline: true, preload: 'auto' });
-      film.setAttribute('playsinline', '');
-      film.setAttribute('aria-hidden', 'true');
-      film.addEventListener('playing', () => film.classList.add('is-on'), { once: true });
-      shot.append(film);
-      button?.addEventListener('click', () => {
-        const held = button.getAttribute('aria-pressed') !== 'true';
-        button.setAttribute('aria-pressed', String(held));
-        if (held) film.pause(); else film.play().catch(() => {});
-      });
-    }
-    if (button) button.hidden = !near;
-    if (near && button?.getAttribute('aria-pressed') !== 'true') film.play().catch(() => {});
-    else film?.pause();
-  }), { rootMargin: '-25% 0px -25% 0px' });
-  $$('.xstep__shot[data-video]').forEach((shot) => watch.observe(shot));
-}
-
 async function start() {
   const THREE = await import('./three.module.min.js');
   const canvas = Object.assign(document.createElement('canvas'), { className: 'home3d__canvas' });
@@ -142,13 +136,13 @@ async function start() {
   const R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   document.body.prepend(canvas);
   root.classList.add('home3d');
-  /* Au doigt, le navigateur fait glisser la page avant que le script puisse suivre : une scène fixe calée sur les captures rebondit.
-     Sur écran tactile, la scène est donc posée dans le premier écran et défile avec lui ; plus bas, les captures sont de vraies images. */
+  /* Au doigt, le navigateur fait glisser la page avant que le script puisse suivre : un écran 3D dessiné dans une toile fixe rebondit.
+     Sur écran tactile, chaque écran est donc recopié dans une petite toile posée dans la page : elle défile avec elle, au pixel près.
+     La toile fixe ne garde que le fond, qui n'est calé sur rien. */
   const flow = matchMedia('(pointer: coarse)').matches;
   root.classList.toggle('home3d-flow', flow);
-  const heroBox = $('.xhero');
-  const viewH = () => (flow ? Math.round(heroBox.getBoundingClientRect().bottom + scrollY) : innerHeight);
-  const viewY = () => (flow ? scrollY : 0);
+  // Hauteur de la fenêtre barre d'adresse repliée : elle ne change pas pendant le défilement.
+  let H = innerHeight;
   /* iOS peut retirer le contexte 3D (mémoire, retour d'arrière-plan) : les captures HTML doivent alors réapparaître, puis s'effacer à son retour. */
   let screens = [];
   canvas.addEventListener('webglcontextlost', (e) => {
@@ -166,7 +160,7 @@ async function start() {
 
   const mobile = () => innerWidth < 900;
   const coarse = matchMedia('(pointer: coarse)').matches;
-  const dprFor = () => Math.max(1, Math.min(devicePixelRatio, mobile() ? 1.75 : 2, Math.sqrt((mobile() ? 1.9e6 : 3.8e6) / (innerWidth * viewH()))));
+  const dprFor = () => Math.max(1, Math.min(devicePixelRatio, mobile() ? 1.75 : 2, Math.sqrt((mobile() ? 1.6e6 : 3.8e6) / (innerWidth * H))));
   const maxAniso = R.capabilities.getMaxAnisotropy();
   R.setClearColor(0, 0);
   R.autoClear = false;
@@ -278,7 +272,7 @@ async function start() {
     group.add(body, face);
     group.visible = false;
     scn.add(group);
-    return { el, i, group, face, ready: false, flip: 1, z: 0 };
+    return { el, i, group, face, ready: false };
   }
 
   const plateGeo = extrude(8, 8, 0.6, 0.3);
@@ -316,10 +310,9 @@ async function start() {
     return { group, top };
   }
 
-  const hero = makeScreen(showFrame, 0);
+  const wall = items.map((_, i) => makeScreen(showFrame, i));
   const heroStack = items.map((_, i) => makePlate(i + 1, i === 0));
-  if (flow) inlineFilms();
-  const steps = flow ? [] : $$('.xstep__shot').map((el) => makeScreen(el, +el.dataset.screen));
+  const steps = $$('.xstep__shot').map((el) => makeScreen(el, +el.dataset.screen));
   /* Les vraies vidéos des projets jouent sur leur écran quand l'étage est au centre ; chargées à ce moment-là seulement, muettes. */
   for (const s of steps) {
     if (!s.el.dataset.video || calm()) continue;
@@ -354,7 +347,7 @@ async function start() {
     if (f.button) f.button.hidden = !near;
   }
   const plates = steps.map((s) => makePlate(s.i + 11));
-  screens = [hero, ...steps];
+  screens = [...wall, ...steps];
   const wire = new THREE.Line(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array((steps.length + 1) * 3), 3)), wireMat);
   wire.frustumCulled = false;
   scn.add(wire);
@@ -365,13 +358,25 @@ async function start() {
 
   /* La capture HTML reste en place (lien, lecteurs d'écran) et s'efface seulement quand son écran 3D est prêt. */
   const ready = (s, i) => texture(i, () => { s.face.material.map = texture(i); s.face.material.needsUpdate = true; s.ready = true; s.el.classList.add('is-3d'); });
-  ready(hero, 0);
+  ready(wall[0], 0);
+  const N = items.length;
+  const wrap = (k) => ((k + N / 2) % N + N) % N - N / 2;
+  let pos = 0; let goal = 0; let speed = 0; let held = null; let auto = !calm(); let turn = 5;
   scene = {
-    show(i) {
-      hero.i = i;
-      texture(i, () => { if (hero.i !== i) return; hero.face.material.map = texture(i); hero.face.material.needsUpdate = true; hero.flip = calm() ? 1 : 0; });
-    },
+    show(i) { held = null; goal = Math.round(pos + wrap(i - pos)); if (calm()) { pos = goal; speed = 0; } },
+    drag(dx) { held ??= pos; pos = held - Math.max(-1, Math.min(1, dx / (showFrame.offsetWidth * 0.8))); speed = 0; },
+    hold() { auto = false; },
   };
+  showFrame.parentElement.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') auto = false; });
+  showFrame.parentElement.addEventListener('focusin', () => { auto = false; });
+
+  /* Petites toiles posées dans la page (écran tactile seulement). */
+  const slots = !flow ? [] : [[showFrame, wall, heroStack, 0.16, 0.95], ...steps.map((x, i) => [x.el, [x], [plates[i]], 0.14, 0.34])].map(([el, own, base, up, down]) => {
+    const c = Object.assign(document.createElement('canvas'), { className: 'home3d__slot' });
+    c.setAttribute('aria-hidden', 'true');
+    el.append(c);
+    return { el, own, base, up, down, c, g: c.getContext('2d') };
+  });
 
   const applyTheme = () => {
     const T = THEMES[root.dataset.theme === 'light' ? 'light' : 'dark'];
@@ -389,18 +394,20 @@ async function start() {
   };
   new MutationObserver(applyTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
+  let width = 0;
   function size() {
+    // Au doigt, la barre d'adresse change la hauteur à chaque geste : seule la largeur compte.
+    if (flow && width === innerWidth) return;
+    width = innerWidth;
+    H = flow ? canvas.clientHeight || innerHeight : innerHeight;
     R.setPixelRatio(dprFor());
-    const H = viewH();
-    if (flow) canvas.style.height = `${H}px`;
     R.setSize(innerWidth, H, false);
     cam.aspect = innerWidth / H;
     cam.updateProjectionMatrix();
     halfW = HALF_H * cam.aspect;
     bgU.uRes.value.set(innerWidth * R.getPixelRatio(), H * R.getPixelRatio());
   }
-  // Sur téléphone, la barre d'adresse change la hauteur de la fenêtre à chaque geste : seule la taille du bloc compte.
-  if (flow) new ResizeObserver(size).observe(heroBox); else addEventListener('resize', size);
+  addEventListener('resize', size);
 
   // Seule la souris incline la scène : au doigt, elle suivrait le défilement et ondulerait.
   let mx = 0; let my = 0;
@@ -430,13 +437,13 @@ async function start() {
     const data = g.getImageData(0, 0, cv.width, cv.height).data;
     const gap = 2;
     const pts = [];
-    for (let y = 0; y < cv.height; y += gap) for (let x = 0; x < cv.width; x += gap) if (data[(y * cv.width + x) * 4 + 3] > 120) pts.push(x, y + box.top + viewY() - 20);
+    for (let y = 0; y < cv.height; y += gap) for (let x = 0; x < cv.width; x += gap) if (data[(y * cv.width + x) * 4 + 3] > 120) pts.push(x, y + box.top - 20);
     const n = pts.length / 2;
     if (!n) return release();
     const to = new Float32Array(n * 3); const from = new Float32Array(n * 3); const seed = new Float32Array(n);
-    const unit = (2 * HALF_H) / viewH();
+    const unit = (2 * HALF_H) / H;
     for (let i = 0; i < n; i++) {
-      to.set([(pts[i * 2] - innerWidth / 2) * unit, -(pts[i * 2 + 1] - viewH() / 2) * unit, 0], i * 3);
+      to.set([(pts[i * 2] - innerWidth / 2) * unit, -(pts[i * 2 + 1] - H / 2) * unit, 0], i * 3);
       const a = Math.random() * 6.283; const d = 4 + Math.random() * 14;
       from.set([Math.cos(a) * d, Math.sin(a) * d * 0.8, -18 + Math.random() * 30], i * 3);
       seed[i] = Math.random();
@@ -471,28 +478,28 @@ async function start() {
   document.addEventListener('visibilitychange', () => { hiddenTab = document.hidden; });
 
   const smooth = (x) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
-  /** Pose un écran sur le rectangle de sa capture HTML ; loin du centre, il bascule et recule. */
-  function place(s, still, t) {
-    const box = s.el.getBoundingClientRect();
-    const r = { left: box.left, width: box.width, height: box.height, top: box.top + viewY(), bottom: box.bottom + viewY() };
-    const H = viewH();
+  /** Pose un écran sur le rectangle de sa capture HTML ; loin du centre, il bascule et recule. `turnBy` : son rang dans le mur (0 = au centre). */
+  function place(s, still, t, turnBy = 0) {
+    const r = s.el.getBoundingClientRect();
     const on = r.bottom > -H * 0.5 && r.top < H * 1.5 && r.width > 0;
-    s.group.visible = on && s.ready;
+    const far = Math.abs(turnBy);
+    s.group.visible = on && s.ready && far < 2.2;
     if (!on) return { on: false };
-    if (!s.ready) ready(s, s.i);
-    s.group.visible = s.ready;
+    if (!s.ready && far < 2.2) ready(s, s.i);
     const unit = (2 * HALF_H) / H;
     const cx = (r.left + r.width / 2 - innerWidth / 2) * unit;
     const cy = -(r.top + r.height / 2 - H / 2) * unit;
-    const scale = (r.width * unit) / 8.3;
-    const off = flow ? 0 : Math.max(-1.2, Math.min(1.2, (r.top + r.height / 2 - H * 0.5) / H));
-    const k = still ? 0 : smooth((Math.abs(off) - 0.08) / 0.8);
+    const w = r.width * unit;
+    const off = Math.max(-1.2, Math.min(1.2, (r.top + r.height / 2 - H * 0.5) / H));
+    // Au doigt, la bascule est plus douce.
+    const k = still ? 0 : smooth((Math.abs(off) - 0.08) / 0.8) * (flow ? 0.6 : 1);
     const side = cx > 0.5 ? -1 : 1;
-    s.group.position.set(cx, cy, -k * 5);
-    s.group.scale.setScalar(scale);
-    s.group.rotation.set(still ? 0 : Math.sign(off) * k * 0.55 - my * 0.12, still ? 0 : side * (0.1 + k * 0.6) + mx * 0.22 + (coarse ? Math.sin(t * 0.7 + s.i) * 0.05 : 0), 0);
-    if (s.flip < 1) { s.flip = Math.min(1, s.flip + 0.035); s.group.rotation.y += (1 - smooth(s.flip)) * Math.PI * 2 * 0.5; }
-    return { on: true, cx, cy, h: r.height * unit, w: r.width * unit, off };
+    const near = Math.min(far, 1);
+    s.group.position.set(cx + Math.sign(turnBy) * w * (mobile() ? near * 0.56 + Math.max(0, far - 1) * 0.2 : near * 0.33 + Math.max(0, far - 1) * 0.05), cy, -k * 5 - far * w * 0.24);
+    s.group.scale.setScalar(w / 8.3);
+    s.group.rotation.set(still ? 0 : Math.sign(off) * k * 0.55 - my * 0.12, (still ? 0 : side * (0.1 + k * 0.6) * (1 - near) + mx * 0.22 + (coarse ? Math.sin(t * 0.7 + s.i) * 0.05 : 0)) - Math.max(-1, Math.min(1, turnBy)) * 0.72, 0);
+    s.face.material.color.setScalar(1 - near * 0.5);
+    return { on: true, cx, cy, h: r.height * unit, w, off };
   }
   function placePlate(p, x, y, width, off, still, t, z = -1.5) {
     p.group.visible = true;
@@ -503,21 +510,67 @@ async function start() {
     p.group.rotation.set(tilt, Math.PI / 4 + (still ? 0 : off * (mobile() ? 0.5 : 1.1) + Math.sin(t * 0.3) * 0.06 + mx * 0.25), 0);
   }
 
+  /** Dessine chaque écran visible dans un coin de la toile WebGL, puis le recopie dans sa toile de page ; il reste ensuite le fond seul. */
+  function drawSlots() {
+    const all = [...screens, ...heroStack, ...plates];
+    const seen = new Map(all.map((x) => [x, x.group.visible]));
+    const dpr = R.getPixelRatio();
+    dust.visible = false;
+    if (intro) intro.points.visible = false;
+    all.forEach((x) => { x.group.visible = false; });
+    R.setScissorTest(true);
+    for (const s of slots) {
+      const r = s.el.getBoundingClientRect();
+      const x = s.el === showFrame ? Math.max(0, r.left - r.width * 0.5) : Math.max(0, r.left - r.width * 0.1);
+      const w = Math.round(Math.min(innerWidth, r.right + r.left - x) - x);
+      const top = r.width * s.up; const h = Math.round(Math.min(H, r.height + top + r.width * s.down));
+      if (r.top - top > H || r.top - top + h < 0 || !w) continue;
+      if (s.w !== w || s.h !== h) {
+        s.w = w; s.h = h;
+        s.c.width = Math.round(w * dpr); s.c.height = Math.round(h * dpr);
+        Object.assign(s.c.style, { width: `${w}px`, height: `${h}px`, left: `${x - r.left}px`, top: `${-top}px` });
+      }
+      const mine = [...s.own, ...s.base];
+      mine.forEach((x2) => { x2.group.visible = seen.get(x2); });
+      cam.setViewOffset(innerWidth, H, x, r.top - top, w, h);
+      R.setViewport(0, H - h, w, h); R.setScissor(0, H - h, w, h);
+      R.clear();
+      R.render(scn, cam);
+      s.g.clearRect(0, 0, s.c.width, s.c.height);
+      s.g.drawImage(canvas, 0, 0, s.c.width, s.c.height, 0, 0, s.c.width, s.c.height);
+      mine.forEach((x2) => { x2.group.visible = false; });
+    }
+    R.setScissorTest(false);
+    R.setViewport(0, 0, innerWidth, H);
+    cam.clearViewOffset();
+    dust.visible = true;
+    if (intro) intro.points.visible = true;
+  }
+
+  let before = 0;
   function frame() {
     requestAnimationFrame(frame);
-    // Hors du premier écran, la scène tactile n'est plus dessinée : la page reste légère et la batterie aussi.
-    if (hiddenTab || (flow && scrollY > viewH())) return;
+    if (hiddenTab) return;
     const t = clock.getElapsedTime();
+    const dt = Math.min(0.033, t - before);
+    before = t;
     const still = calm();
-    const unit = (2 * HALF_H) / viewH();
+    const unit = (2 * HALF_H) / H;
 
-    // Premier écran : la grande capture et, dessous, la pile compacte des couches.
-    const h = place(hero, still, t);
+    // Le mur : un ressort à peine élastique ramène l'écran choisi au centre.
+    if (held === null) {
+      if (auto && !still && !intro && t > turn) { turn = t + 4.5; if (scrollY < H * 0.6) pick(neighbour(1), false); }
+      for (let i = 0; i < 2; i++) { speed += ((goal - pos) * 85 - speed * 13.5) * (dt / 2); pos += speed * (dt / 2); }
+      if (still) { pos = goal; speed = 0; }
+    }
+    let h = { on: false };
+    wall.forEach((x, i) => { const at = place(x, still, t, wrap(i - pos)); if (at.on) h = at; });
     heroStack.forEach((p, i) => {
       // Téléphone : trois couches qui ne s'écartent pas, pour rester sous les vignettes sans toucher le texte.
       if (!h.on || (mobile() && i > 2)) { p.group.visible = false; return; }
-      const open = still || mobile() || flow ? 0 : smooth(scrollY / (innerHeight * 0.7));
-      placePlate(p, h.cx, h.cy - h.h / 2 - h.w * (flow ? 0.52 : mobile() ? 0.42 : 0.4) - i * h.w * (0.028 + 0.05 * open), h.w * (mobile() ? 0.66 : 0.74), h.off + i * 0.03 * open, still, t, -2 - i * 0.02);
+      const open = still || mobile() ? 0 : smooth(scrollY / (innerHeight * 0.7));
+      const full = showFrame.parentElement.offsetWidth * unit;
+      placePlate(p, h.cx, h.cy - h.h / 2 - full * (mobile() ? 0.48 : 0.4) - i * full * (0.028 + 0.05 * open), full * (mobile() ? 0.66 : 0.74), h.off + i * 0.03 * open, still, t, -2 - i * 0.02);
       p.group.scale.multiplyScalar(1 - i * 0.012);
     });
 
@@ -527,7 +580,7 @@ async function start() {
       const at = place(s, still, t);
       const p = plates[i];
       if (s.ready) roll(s, at.on && Math.abs(at.off) < 0.42);
-      if (!at.on) { p.group.visible = false; const r = s.el.getBoundingClientRect(); anchors.push([(r.left + r.width / 2 - innerWidth / 2) * unit, -(r.top + r.height * 0.9 - innerHeight / 2) * unit]); return; }
+      if (!at.on) { p.group.visible = false; const r = s.el.getBoundingClientRect(); anchors.push([(r.left + r.width / 2 - innerWidth / 2) * unit, -(r.top + r.height * 0.9 - H / 2) * unit]); return; }
       const y = at.cy - at.h / 2 - at.w * 0.07;
       placePlate(p, at.cx, y, at.w * (mobile() ? 0.9 : 1.18), at.off, still, t);
       p.top.material.opacity = 0.28 + 0.5 * (1 - Math.min(1, Math.abs(at.off) * 2));
@@ -547,7 +600,7 @@ async function start() {
     }
     // Sur une colonne étroite le fil et la requête traverseraient les paragraphes.
     wire.visible = !mobile() && !flow;
-    packet.visible = px !== null && !still && !mobile();
+    packet.visible = px !== null && !still && !mobile() && !flow;
     trail.forEach((s) => { s.visible = packet.visible; });
     if (packet.visible) {
       const bob = Math.sin(t * 3) * 0.08;
@@ -562,14 +615,15 @@ async function start() {
       intro.U.uSize.value = R.getPixelRatio() * (mobile() ? 3.1 : 2.4);
       if (h.on) intro.U.uTo.value.set(h.cx, h.cy, 0);
       if (e > 1.8) intro.release();
-      if (e > 2.95 || scrollY > innerHeight * 0.5) { intro.release(); scn.remove(intro.points); intro.points.geometry.dispose(); intro = null; }
+      if (e > 2.95 || scrollY > (flow ? 24 : innerHeight * 0.5)) { intro.release(); scn.remove(intro.points); intro.points.geometry.dispose(); intro = null; }
     }
     bgU.uTime.value = still ? 0 : t;
     bgU.uMouse.value.set(mx, -my);
-    dust.position.set(still ? 0 : -mx * 1.4, flow ? 0 : ((scrollY * unit * 0.25 + 17) % 34) - 17, 0);
+    dust.position.set(still ? 0 : -mx * 1.4, ((scrollY * unit * 0.25 + 17) % 34) - 17, 0);
     dust.rotation.y = still ? 0 : Math.sin(t * 0.05) * 0.12 + mx * 0.12;
+    if (flow) drawSlots();
     R.clear();
-    if (!flow) R.render(bgScene, bgCam);
+    R.render(bgScene, bgCam);
     R.render(scn, cam);
   }
   frame();

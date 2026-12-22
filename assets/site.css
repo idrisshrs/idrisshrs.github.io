@@ -1803,7 +1803,11 @@ h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.06; letter
    La scène WebGL est un ajout : sans elle, les captures HTML s'affichent et la page est complète. */
 
 .home3d__canvas { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
-.home3d-flow .home3d__canvas { position: absolute; inset: 0 0 auto; height: auto; }
+.home3d-flow .home3d__canvas { inset: 0 0 auto; height: 100vh; height: 100lvh; }
+/* Au doigt : chaque écran 3D a sa toile dans la page, donc il défile avec elle sans jamais rebondir. */
+.home3d__slot { position: absolute; max-width: none; pointer-events: none; }
+.xhero__cta, .xshow__cap, .xshow__thumbs, .xstep__text { position: relative; z-index: 1; }
+@media (pointer: coarse) { .xshow .xshow__cap { margin-top: 1.2rem; } }
 .home3d-page main, .home3d-page .site-footer { position: relative; z-index: 1; }
 .home3d-page .site-footer { background: color-mix(in srgb, var(--bg) 80%, transparent); }
 .home3d-page .cta-band { background: color-mix(in srgb, var(--bg-2) 72%, transparent); }
@@ -1844,8 +1848,10 @@ h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.06; letter
 .xshow__frame, .xstep__shot { display: block; aspect-ratio: 16 / 10; border-radius: 12px; }
 .xshow__frame img, .xstep__shot img { display: block; width: 100%; height: 100%; object-fit: cover; border: 1px solid var(--line-2); border-radius: 12px; transition: opacity 0.5s; }
 .home3d .is-3d img { opacity: 0; }
-.xshow__frame { touch-action: pan-y; }
-.xshow__cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; margin: 0.7rem 0 0; }
+/* Le mur : l'écran du centre, ses voisins de chaque côté. */
+.xshow { touch-action: pan-y; }
+.xshow__frame { position: relative; width: 80%; margin-inline: auto; }
+.xshow__cap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; max-width: none; margin: 0.7rem 0 0; }
 .xshow__cap b { font: 400 clamp(1.3rem, 1.1rem + 0.6vw, 1.6rem)/1.2 var(--font-newsreader); }
 .xshow__cap a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: var(--step--1); border-bottom: 1px solid var(--line-2); text-decoration: none; }
 .xshow__thumbs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.4rem; margin-top: 0.5rem; }
@@ -1882,8 +1888,6 @@ h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.06; letter
 .home3d-page .xstep__pause[hidden] { display: inline-block !important; visibility: hidden; }
 .xstep__pause[aria-pressed="true"] { border-color: var(--text); color: var(--text); }
 .xstep__shot { position: relative; }
-.xstep__shot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; opacity: 0; transition: opacity 0.4s; }
-.xstep__shot video.is-on { opacity: 1; }
 .home3d__film { position: fixed; left: 0; bottom: 0; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
 
 /* Tous les autres projets */
@@ -1951,18 +1955,4 @@ h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.06; letter
   .xhero__stats { grid-template-columns: repeat(3, minmax(0, auto)); gap: 1rem; }
   .xhero__stats dd { font-size: 0.8rem; }
   .xshow__thumbs { gap: 0.25rem; }
-}
-
-/* Écran tactile : les captures sont de vraies images. Le relief suit le doigt grâce au navigateur lui-même, sans script, donc sans à-coup.
-   Ce qui change la hauteur dépend du seul type d'écran, pas du chargement de la 3D : la page ne se remet pas en place après son ouverture. */
-@media (pointer: coarse) { .home3d-page .xstep__text { margin-top: 1.3rem; } }
-/* La première réalisation est déjà affichée en grand juste au-dessus. */
-@media (pointer: coarse) { .home3d-page .xstep:first-child .xstep__shot { display: none; } }
-.home3d-flow .xstep__shot { perspective: 900px; }
-.home3d-flow .xstep__shot img { box-shadow: 0 24px 60px -18px rgb(0 0 0 / 0.7); }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .home3d-flow:not([data-motion="off"]) .xstep__shot > * { animation: xlean linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
-    @keyframes xlean { from { transform: rotateX(16deg) scale(0.92); } to { transform: none; } }
-  }
 }

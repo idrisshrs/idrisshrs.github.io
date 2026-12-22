@@ -109,6 +109,9 @@ async function start() {
   const R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   document.body.prepend(canvas);
   root.classList.add('home3d');
+  // iOS peut retirer la 3D quand on change d'application : l'image fixe réapparaît, puis la scène reprend d'elle-même.
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); root.classList.remove('home3d'); });
+  canvas.addEventListener('webglcontextrestored', () => root.classList.add('home3d'));
 
   const mobile = () => innerWidth < 900;
   const coarse = matchMedia('(pointer: coarse)').matches;
@@ -398,6 +401,34 @@ async function start() {
     if (capTitle) decrypt(capTitle, items[i].title, 500);
     if (capOpen) capOpen.href = items[i].url;
   };
+  /* Au doigt : le mur suit le geste, puis se pose sans rebond sur le projet le plus proche. */
+  let hold = null;
+  ringStage.addEventListener('touchstart', (e) => { const p = e.touches[0]; hold = { x: p.clientX, y: p.clientY, from: pos, last: p.clientX, at: performance.now(), v: 0, side: false }; }, { passive: true });
+  ringStage.addEventListener('touchmove', (e) => {
+    if (!hold) return;
+    const p = e.touches[0]; const dx = p.clientX - hold.x;
+    if (!hold.side) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(p.clientY - hold.y) * 1.2) return;
+      hold.side = true;
+    }
+    const now = performance.now();
+    hold.v = hold.v * 0.6 + ((p.clientX - hold.last) / Math.max(8, now - hold.at)) * 0.4;
+    hold.last = p.clientX; hold.at = now;
+    pos = goal = hold.from - dx / (ringStage.offsetWidth * 0.36);
+    lastUser = clock.getElapsedTime();
+  }, { passive: true });
+  const drop = () => {
+    if (hold?.side) {
+      const moved = pos - hold.from;
+      // Un petit geste vif suffit pour passer au projet suivant.
+      goal = Math.round(pos - (performance.now() - hold.at < 80 ? hold.v * 0.3 : 0));
+      if (goal === Math.round(hold.from) && Math.abs(moved) > 0.2) goal += Math.sign(moved);
+      lastUser = clock.getElapsedTime();
+    }
+    hold = null;
+  };
+  ringStage.addEventListener('touchend', drop, { passive: true });
+  ringStage.addEventListener('touchcancel', drop, { passive: true });
   $('[data-ring-prev]')?.addEventListener('click', () => step(-1));
   $('[data-ring-next]')?.addEventListener('click', () => step(1));
 

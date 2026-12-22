@@ -1841,7 +1841,8 @@ h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.06; letter
 
 /* Emplacements de la scène : la galerie (premier écran) et la capture reconstituée (index) */
 .xstage { position: relative; }
-.xstage--ring { min-height: clamp(300px, 34vw, 470px); align-self: stretch; }
+/* Le geste vertical fait défiler la page ; le geste horizontal est pour le mur. */
+.xstage--ring { min-height: clamp(300px, 34vw, 470px); align-self: stretch; touch-action: pan-y; }
 .xstage__fallback { position: absolute; inset: 0 0 52px; display: grid; place-items: center; transition: opacity var(--t-slow); }
 .xstage__fallback img { display: block; width: 100%; height: auto; max-height: 100%; object-fit: contain; border: 1px solid var(--line-2); border-radius: 12px; }
 .xstage--cloud .xstage__fallback { inset: 0; }

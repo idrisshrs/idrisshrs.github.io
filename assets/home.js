@@ -11,6 +11,8 @@ const payload = JSON.parse(document.getElementById('home-data')?.textContent ?? 
 const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+<>/=';
 function decrypt(el, text = el._real ?? el.textContent, duration = 900, delay = 0) {
   if (!el._shown) {
+    // La hauteur du vrai texte est gardée pendant l'animation : la page ne bouge pas sous le doigt.
+    if (!calm()) el.style.height = `${el.getBoundingClientRect().height}px`;
     el.textContent = '';
     el._real = text;
     el._read = Object.assign(document.createElement('span'), { className: 'sr-only' });
@@ -21,7 +23,7 @@ function decrypt(el, text = el._real ?? el.textContent, duration = 900, delay = 
   el._real = text;
   el._read.textContent = text;
   const token = (el._token = (el._token ?? 0) + 1);
-  if (calm()) { el._shown.textContent = text; return; }
+  if (calm()) { el._shown.textContent = text; el.style.height = ''; return; }
   const n = text.length;
   const settle = [...text].map((_, i) => delay + (i / n) * duration * 0.65 + Math.random() * duration * 0.35);
   const start = performance.now();
@@ -35,7 +37,7 @@ function decrypt(el, text = el._real ?? el.textContent, duration = 900, delay = 
       else { done = false; out += CHARS[(Math.random() * CHARS.length) | 0]; }
     }
     el._shown.textContent = out;
-    if (!done) requestAnimationFrame(step);
+    if (!done) requestAnimationFrame(step); else el.style.height = '';
   })();
 }
 
@@ -107,6 +109,31 @@ if (!calm() && tiles.length) {
 /* ---------- Scène 3D ---------- */
 if (items.length && showFrame && !navigator.connection?.saveData) start().catch(() => { root.classList.remove('home3d', 'intro'); $$('.is-3d').forEach((el) => el.classList.remove('is-3d')); scene = null; });
 
+/* Écran tactile : la vidéo d'un projet joue dans sa vraie image, seulement quand elle est au centre de l'écran. */
+function inlineFilms() {
+  if (calm()) return;
+  const watch = new IntersectionObserver((entries) => entries.forEach(({ target: shot, isIntersecting: near }) => {
+    const button = $(`[data-pause="${shot.dataset.screen}"]`);
+    let film = $('video', shot);
+    if (near && !film) {
+      film = Object.assign(document.createElement('video'), { src: shot.dataset.video, muted: true, loop: true, playsInline: true, preload: 'auto' });
+      film.setAttribute('playsinline', '');
+      film.setAttribute('aria-hidden', 'true');
+      film.addEventListener('playing', () => film.classList.add('is-on'), { once: true });
+      shot.append(film);
+      button?.addEventListener('click', () => {
+        const held = button.getAttribute('aria-pressed') !== 'true';
+        button.setAttribute('aria-pressed', String(held));
+        if (held) film.pause(); else film.play().catch(() => {});
+      });
+    }
+    if (button) button.hidden = !near;
+    if (near && button?.getAttribute('aria-pressed') !== 'true') film.play().catch(() => {});
+    else film?.pause();
+  }), { rootMargin: '-25% 0px -25% 0px' });
+  $$('.xstep__shot[data-video]').forEach((shot) => watch.observe(shot));
+}
+
 async function start() {
   const THREE = await import('./three.module.min.js');
   const canvas = Object.assign(document.createElement('canvas'), { className: 'home3d__canvas' });
@@ -114,6 +141,13 @@ async function start() {
   const R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   document.body.prepend(canvas);
   root.classList.add('home3d');
+  /* Au doigt, le navigateur fait glisser la page avant que le script puisse suivre : une scène fixe calée sur les captures rebondit.
+     Sur écran tactile, la scène est donc posée dans le premier écran et défile avec lui ; plus bas, les captures sont de vraies images. */
+  const flow = matchMedia('(pointer: coarse)').matches;
+  root.classList.toggle('home3d-flow', flow);
+  const heroBox = $('.xhero');
+  const viewH = () => (flow ? Math.round(heroBox.getBoundingClientRect().bottom + scrollY) : innerHeight);
+  const viewY = () => (flow ? scrollY : 0);
   /* iOS peut retirer le contexte 3D (mémoire, retour d'arrière-plan) : les captures HTML doivent alors réapparaître, puis s'effacer à son retour. */
   let screens = [];
   canvas.addEventListener('webglcontextlost', (e) => {
@@ -131,7 +165,7 @@ async function start() {
 
   const mobile = () => innerWidth < 900;
   const coarse = matchMedia('(pointer: coarse)').matches;
-  const dprFor = () => Math.max(1, Math.min(devicePixelRatio, mobile() ? 1.75 : 2, Math.sqrt((mobile() ? 1.6e6 : 3.8e6) / (innerWidth * innerHeight))));
+  const dprFor = () => Math.max(1, Math.min(devicePixelRatio, mobile() ? 1.75 : 2, Math.sqrt((mobile() ? 1.9e6 : 3.8e6) / (innerWidth * viewH()))));
   const maxAniso = R.capabilities.getMaxAnisotropy();
   R.setClearColor(0, 0);
   R.autoClear = false;
@@ -283,7 +317,8 @@ async function start() {
 
   const hero = makeScreen(showFrame, 0);
   const heroStack = items.map((_, i) => makePlate(i + 1, i === 0));
-  const steps = $$('.xstep__shot').map((el) => makeScreen(el, +el.dataset.screen));
+  if (flow) inlineFilms();
+  const steps = flow ? [] : $$('.xstep__shot').map((el) => makeScreen(el, +el.dataset.screen));
   /* Les vraies vidéos des projets jouent sur leur écran quand l'étage est au centre ; chargées à ce moment-là seulement, muettes. */
   for (const s of steps) {
     if (!s.el.dataset.video || calm()) continue;
@@ -355,13 +390,16 @@ async function start() {
 
   function size() {
     R.setPixelRatio(dprFor());
-    R.setSize(innerWidth, innerHeight, false);
-    cam.aspect = innerWidth / innerHeight;
+    const H = viewH();
+    if (flow) canvas.style.height = `${H}px`;
+    R.setSize(innerWidth, H, false);
+    cam.aspect = innerWidth / H;
     cam.updateProjectionMatrix();
     halfW = HALF_H * cam.aspect;
-    bgU.uRes.value.set(innerWidth * R.getPixelRatio(), innerHeight * R.getPixelRatio());
+    bgU.uRes.value.set(innerWidth * R.getPixelRatio(), H * R.getPixelRatio());
   }
-  addEventListener('resize', size);
+  // Sur téléphone, la barre d'adresse change la hauteur de la fenêtre à chaque geste : seule la taille du bloc compte.
+  if (flow) new ResizeObserver(size).observe(heroBox); else addEventListener('resize', size);
 
   // Seule la souris incline la scène : au doigt, elle suivrait le défilement et ondulerait.
   let mx = 0; let my = 0;
@@ -391,13 +429,13 @@ async function start() {
     const data = g.getImageData(0, 0, cv.width, cv.height).data;
     const gap = 2;
     const pts = [];
-    for (let y = 0; y < cv.height; y += gap) for (let x = 0; x < cv.width; x += gap) if (data[(y * cv.width + x) * 4 + 3] > 120) pts.push(x, y + box.top - 20);
+    for (let y = 0; y < cv.height; y += gap) for (let x = 0; x < cv.width; x += gap) if (data[(y * cv.width + x) * 4 + 3] > 120) pts.push(x, y + box.top + viewY() - 20);
     const n = pts.length / 2;
     if (!n) return release();
     const to = new Float32Array(n * 3); const from = new Float32Array(n * 3); const seed = new Float32Array(n);
-    const unit = (2 * HALF_H) / innerHeight;
+    const unit = (2 * HALF_H) / viewH();
     for (let i = 0; i < n; i++) {
-      to.set([(pts[i * 2] - innerWidth / 2) * unit, -(pts[i * 2 + 1] - innerHeight / 2) * unit, 0], i * 3);
+      to.set([(pts[i * 2] - innerWidth / 2) * unit, -(pts[i * 2 + 1] - viewH() / 2) * unit, 0], i * 3);
       const a = Math.random() * 6.283; const d = 4 + Math.random() * 14;
       from.set([Math.cos(a) * d, Math.sin(a) * d * 0.8, -18 + Math.random() * 30], i * 3);
       seed[i] = Math.random();
@@ -434,8 +472,9 @@ async function start() {
   const smooth = (x) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
   /** Pose un écran sur le rectangle de sa capture HTML ; loin du centre, il bascule et recule. */
   function place(s, still, t) {
-    const r = s.el.getBoundingClientRect();
-    const H = innerHeight;
+    const box = s.el.getBoundingClientRect();
+    const r = { left: box.left, width: box.width, height: box.height, top: box.top + viewY(), bottom: box.bottom + viewY() };
+    const H = viewH();
     const on = r.bottom > -H * 0.5 && r.top < H * 1.5 && r.width > 0;
     s.group.visible = on && s.ready;
     if (!on) return { on: false };
@@ -445,7 +484,7 @@ async function start() {
     const cx = (r.left + r.width / 2 - innerWidth / 2) * unit;
     const cy = -(r.top + r.height / 2 - H / 2) * unit;
     const scale = (r.width * unit) / 8.3;
-    const off = Math.max(-1.2, Math.min(1.2, (r.top + r.height / 2 - H * 0.5) / H));
+    const off = flow ? 0 : Math.max(-1.2, Math.min(1.2, (r.top + r.height / 2 - H * 0.5) / H));
     const k = still ? 0 : smooth((Math.abs(off) - 0.08) / 0.8);
     const side = cx > 0.5 ? -1 : 1;
     s.group.position.set(cx, cy, -k * 5);
@@ -465,18 +504,19 @@ async function start() {
 
   function frame() {
     requestAnimationFrame(frame);
-    if (hiddenTab) return;
+    // Hors du premier écran, la scène tactile n'est plus dessinée : la page reste légère et la batterie aussi.
+    if (hiddenTab || (flow && scrollY > viewH())) return;
     const t = clock.getElapsedTime();
     const still = calm();
-    const unit = (2 * HALF_H) / innerHeight;
+    const unit = (2 * HALF_H) / viewH();
 
     // Premier écran : la grande capture et, dessous, la pile compacte des couches.
     const h = place(hero, still, t);
     heroStack.forEach((p, i) => {
       // Téléphone : trois couches qui ne s'écartent pas, pour rester sous les vignettes sans toucher le texte.
       if (!h.on || (mobile() && i > 2)) { p.group.visible = false; return; }
-      const open = still || mobile() ? 0 : smooth(scrollY / (innerHeight * 0.7));
-      placePlate(p, h.cx, h.cy - h.h / 2 - h.w * (mobile() ? 0.42 : 0.4) - i * h.w * (0.028 + 0.05 * open), h.w * (mobile() ? 0.66 : 0.74), h.off + i * 0.03 * open, still, t, -2 - i * 0.02);
+      const open = still || mobile() || flow ? 0 : smooth(scrollY / (innerHeight * 0.7));
+      placePlate(p, h.cx, h.cy - h.h / 2 - h.w * (flow ? 0.52 : mobile() ? 0.42 : 0.4) - i * h.w * (0.028 + 0.05 * open), h.w * (mobile() ? 0.66 : 0.74), h.off + i * 0.03 * open, still, t, -2 - i * 0.02);
       p.group.scale.multiplyScalar(1 - i * 0.012);
     });
 
@@ -505,7 +545,7 @@ async function start() {
       if (a[1] >= aim && b[1] <= aim) { const k = smooth((a[1] - aim) / Math.max(0.001, a[1] - b[1])); px = a[0] + (b[0] - a[0]) * k; break; }
     }
     // Sur une colonne étroite le fil et la requête traverseraient les paragraphes.
-    wire.visible = !mobile();
+    wire.visible = !mobile() && !flow;
     packet.visible = px !== null && !still && !mobile();
     trail.forEach((s) => { s.visible = packet.visible; });
     if (packet.visible) {
@@ -525,10 +565,10 @@ async function start() {
     }
     bgU.uTime.value = still ? 0 : t;
     bgU.uMouse.value.set(mx, -my);
-    dust.position.set(still ? 0 : -mx * 1.4, ((scrollY * unit * 0.25 + 17) % 34) - 17, 0);
+    dust.position.set(still ? 0 : -mx * 1.4, flow ? 0 : ((scrollY * unit * 0.25 + 17) % 34) - 17, 0);
     dust.rotation.y = still ? 0 : Math.sin(t * 0.05) * 0.12 + mx * 0.12;
     R.clear();
-    R.render(bgScene, bgCam);
+    if (!flow) R.render(bgScene, bgCam);
     R.render(scn, cam);
   }
   frame();

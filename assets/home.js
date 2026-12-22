@@ -7,6 +7,20 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const calm = () => root.dataset.motion === 'off';
 const payload = JSON.parse(document.getElementById('home-data')?.textContent ?? 'null');
 
+/* « Réalisations » ne doit pas dépasser à moitié en bas du premier écran : si le titre tombe sur le bord, la section commence juste après. */
+const suite = document.getElementById('realisations');
+let largeurCalee = 0;
+function caler() {
+  if (!suite || innerWidth === largeurCalee) return; // la hauteur change toute seule sur téléphone (barre d'adresse) : on ne bouge pas
+  largeurCalee = innerWidth;
+  suite.style.marginTop = '';
+  const titre = suite.getBoundingClientRect().top + scrollY + parseFloat(getComputedStyle(suite).paddingTop);
+  if (titre < innerHeight && titre > innerHeight - 180) suite.style.marginTop = `${Math.ceil(innerHeight - titre) + 8}px`;
+}
+caler();
+document.fonts?.ready.then(() => { largeurCalee = 0; caler(); });
+addEventListener('resize', caler);
+
 /* ---------- Texte déchiffré : le vrai texte reste dans le DOM pour les lecteurs d'écran ---------- */
 const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+<>/=';
 function decrypt(el, text = el._real ?? el.textContent, duration = 900, delay = 0) {

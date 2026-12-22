@@ -78,11 +78,11 @@
       <section class="case2__sec case2__sec--skills" data-reveal><h2>Ce que ce projet m’a fait travailler</h2><p>Structures de graphe, comparaison à une implémentation de référence et cartographie.</p></section>
     </div>
   </div>
-  <section class="case-facts case-facts--brief" aria-label="Chiffres clés"><div class="container"><ul class="facts" tabindex="0" aria-label="Chiffres clés"><li class="fact"><span class="fact__value">1 471</span><span class="fact__label">stations dans le jeu de données du dépôt public, converties en sommets d’un graphe</span></li><li class="fact"><span class="fact__value">1</span><span class="fact__label">algorithme d’arbre couvrant codé : Jarník–Prim, que le script du dépôt public n’applique pas aux stations</span></li><li class="fact"><span class="fact__value">8</span><span class="fact__label">tests unitaires réussis sur une branche de travail locale non publiée, avec l’arbre couvrant sur les 1 471 stations</span></li></ul></div></section><section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
+  <section class="case-facts case-facts--brief" aria-label="Chiffres clés"><div class="container"><ul class="facts" tabindex="0" aria-label="Chiffres clés"><li class="fact"><span class="fact__value">1 471</span><span class="fact__label">stations dans le jeu de données du dépôt public, converties en sommets d’un graphe</span></li><li class="fact"><span class="fact__value">1</span><span class="fact__label">algorithme d’arbre couvrant codé : Jarník–Prim, appliqué aux stations proches d’un point par l’API de démonstration</span></li><li class="fact"><span class="fact__value">8</span><span class="fact__label">tests unitaires réussis sur une branche de travail locale non publiée, avec l’arbre couvrant sur les 1 471 stations</span></li></ul></div></section><section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
     <div class="container">
       <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limites</h2></div></header>
       <div class="limits">
-        <div class="limits__panel limits__panel--un"><ul><li>Toutes les arêtes du graphe pèsent 1 : les stations ne sont pas reliées par une distance réelle. Le script du dépôt public affiche la triangulation, pas un arbre couvrant.</li><li>La capacité vaut 0 pour 1 366 stations sur 1 471 dans l’instantané : son terme est neutralisé dans l’indice de répartition.</li></ul></div>
+        <div class="limits__panel limits__panel--un"><ul><li>Dans le script de la SAÉ, toutes les arêtes pèsent 1 et la carte affiche la triangulation, pas un arbre couvrant. L’API de démonstration pèse les arêtes par la distance à vol d’oiseau.</li><li>La capacité vaut 0 pour 1 366 stations sur 1 471 dans l’instantané : son terme est neutralisé dans l’indice de répartition.</li></ul></div>
       </div>
       <details class="more"><summary>Toutes les limites (4)</summary>
         <div class="more__body limits">
@@ -203,7 +203,7 @@
     </tr><tr data-state="code">
       <th scope="row">Arbre couvrant de poids minimal (Jarník–Prim)</th>
       <td><span class="state" data-state="code" title="Le code existe et a été lu ; son bon fonctionnement n&#39;est pas établi par ce site."><i aria-hidden="true"></i>Code présent</span></td>
-      <td><span class="caps__note">Appliqué depuis novembre 2026 aux 1 471 stations par un script de démonstration ajouté sur une branche de travail locale non publiée : 1 470 arêtes, 482,682 km, identique à SciPy. Dans le dépôt public, il n’est essayé que sur de petits exemples laissés en commentaire, jamais sur les stations.</span><sup class="fn" aria-label="Sources 1, 2">[1, 2]</sup></td>
+      <td><span class="caps__note">Appliqué depuis novembre 2026 aux 1 471 stations par un script de démonstration ajouté sur une branche de travail locale non publiée : 1 470 arêtes, 482,682 km, identique à SciPy. Dans le dépôt public, l’API de démonstration (dossier demo-api, décembre 2026, 5 tests) l’applique aux 2 à 30 stations les plus proches d’un point ; le script de la SAÉ, lui, ne l’applique pas.</span><sup class="fn" aria-label="Sources 1, 2">[1, 2]</sup></td>
     </tr><tr data-state="demonstrated">
       <th scope="row">Triangulation de Delaunay et carte des stations</th>
       <td><span class="state" data-state="demonstrated" title="Un test, une exécution ou un résultat daté l&#39;établit, dans les limites écrites à côté."><i aria-hidden="true"></i>Démontré</span></td>
@@ -225,7 +225,7 @@
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-contribution">Ma contribution</h2></div></header>
         <div class="team">
-    <p class="team__context">Le dépôt public est sous mon compte et ses commits portent mon identité ; le dernier date du 18/12/2026.</p>
+    <p class="team__context">Le dépôt public est sous mon compte et ses commits portent mon identité ; l’API de démonstration y a été ajoutée en décembre 2026, avec un assistant de code.</p>
     <div class="team__cols">
       <section class="team__col team__col--yes" aria-labelledby="tm-y-contribution"><h3 id="tm-y-contribution">Ce que je peux établir</h3><ul><li>Le dépôt public est le mien ; en août 2026 j’en ai précisé le périmètre dans le README (travail académique, pas un système exploité par Vélib&#39; ou la Ville de Paris), puis je l’ai réécrit le 18/12/2026 (chemin relatif, dépendances).</li></ul></section>
       

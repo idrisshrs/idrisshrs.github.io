@@ -78,11 +78,11 @@
       <section class="case2__sec case2__sec--skills" data-reveal><h2>What this project exercised</h2><p>Graph structures, reference comparison and mapping.</p></section>
     </div>
   </div>
-  <section class="case-facts case-facts--brief" aria-label="Key figures"><div class="container"><ul class="facts" tabindex="0" aria-label="Key figures"><li class="fact"><span class="fact__value">1 471</span><span class="fact__label">stations in the public repository’s dataset, converted into the vertices of a graph</span></li><li class="fact"><span class="fact__value">1</span><span class="fact__label">spanning-tree algorithm coded: Jarník–Prim, which the public repository’s script does not apply to the stations</span></li><li class="fact"><span class="fact__value">8</span><span class="fact__label">unit tests passing on an unpublished local working branch, with the spanning tree on the 1,471 stations</span></li></ul></div></section><section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
+  <section class="case-facts case-facts--brief" aria-label="Key figures"><div class="container"><ul class="facts" tabindex="0" aria-label="Key figures"><li class="fact"><span class="fact__value">1 471</span><span class="fact__label">stations in the public repository’s dataset, converted into the vertices of a graph</span></li><li class="fact"><span class="fact__value">1</span><span class="fact__label">spanning-tree algorithm coded: Jarník–Prim, applied to the stations around a point by the demo API</span></li><li class="fact"><span class="fact__value">8</span><span class="fact__label">unit tests passing on an unpublished local working branch, with the spanning tree on the 1,471 stations</span></li></ul></div></section><section class="chapter chapter--limits" id="limites" aria-labelledby="h-limites">
     <div class="container">
       <header class="chapter__head"><div><h2 class="chapter__title" id="h-limites">Limits</h2></div></header>
       <div class="limits">
-        <div class="limits__panel limits__panel--un"><ul><li>Every edge of the graph weighs 1: the stations are not linked by a real distance. The public repository’s script shows the triangulation, not a spanning tree.</li><li>Capacity is 0 for 1,366 of the 1,471 stations in the snapshot: its term is neutralised in the distribution index.</li></ul></div>
+        <div class="limits__panel limits__panel--un"><ul><li>In the coursework script every edge weighs 1 and the map shows the triangulation, not a spanning tree. The demo API weighs edges by straight-line distance.</li><li>Capacity is 0 for 1,366 of the 1,471 stations in the snapshot: its term is neutralised in the distribution index.</li></ul></div>
       </div>
       <details class="more"><summary>All limits (4)</summary>
         <div class="more__body limits">
@@ -203,7 +203,7 @@
     </tr><tr data-state="code">
       <th scope="row">Minimum spanning tree (Jarník–Prim)</th>
       <td><span class="state" data-state="code" title="The code exists and has been read; this site does not establish that it works."><i aria-hidden="true"></i>Code present</span></td>
-      <td><span class="caps__note">Applied since November 2026 to the 1,471 stations by a demonstration script added on an unpublished local working branch: 1,470 edges, 482.682 km, identical to SciPy. In the public repository, it is only tried on small examples left in comments, never on the stations.</span><sup class="fn" aria-label="Sources 1, 2">[1, 2]</sup></td>
+      <td><span class="caps__note">Applied since November 2026 to the 1,471 stations by a demonstration script added on an unpublished local working branch: 1,470 edges, 482.682 km, identical to SciPy. In the public repository, the demo API (demo-api folder, December 2026, 5 tests) applies it to the 2 to 30 stations closest to a point; the coursework script does not.</span><sup class="fn" aria-label="Sources 1, 2">[1, 2]</sup></td>
     </tr><tr data-state="demonstrated">
       <th scope="row">Delaunay triangulation and station map</th>
       <td><span class="state" data-state="demonstrated" title="A test, a run or a dated result establishes it, within the limits written next to it."><i aria-hidden="true"></i>Demonstrated</span></td>
@@ -225,7 +225,7 @@
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-contribution">My contribution</h2></div></header>
         <div class="team">
-    <p class="team__context">The public repository is under my account and its commits carry my identity; the latest dates from 18/12/2026.</p>
+    <p class="team__context">The public repository is under my account and its commits carry my identity; the demo API was added there in December 2026, with a coding assistant.</p>
     <div class="team__cols">
       <section class="team__col team__col--yes" aria-labelledby="tm-y-contribution"><h3 id="tm-y-contribution">What I can establish</h3><ul><li>The public repository is mine; in August 2026 I clarified its scope in the README (academic work, not a system operated by Vélib&#39; or the City of Paris), then rewrote it on 18/12/2026 (relative path, dependencies).</li></ul></section>
       

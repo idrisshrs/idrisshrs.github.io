@@ -113,7 +113,9 @@ rows.forEach((r) => {
 
 let scene = null;
 const wantsScene = items.length > 1 && ringStage && !navigator.connection?.saveData;
-if (wantsScene) start().catch(() => { root.classList.remove('home3d'); scene = null; });
+// Sans 3D (refusée ou en échec) : l'image de secours s'affiche tout de suite, sans attendre.
+const sans3d = () => { root.classList.remove('home3d'); root.classList.add('sans3d'); };
+if (wantsScene) start().catch(() => { sans3d(); scene = null; }); else sans3d();
 if (cloudStage && items.length) showCard(0);
 
 async function start() {
@@ -124,7 +126,7 @@ async function start() {
   document.body.prepend(canvas);
   root.classList.add('home3d');
   // iOS peut retirer la 3D quand on change d'application : l'image fixe réapparaît, puis la scène reprend d'elle-même.
-  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); root.classList.remove('home3d'); });
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); sans3d(); });
   canvas.addEventListener('webglcontextrestored', () => root.classList.add('home3d'));
 
   const mobile = () => innerWidth < 900;
@@ -309,7 +311,8 @@ async function start() {
   });
   const loader = new THREE.TextureLoader();
   const cards = items.map((c, i) => {
-    const tex = loader.load(c.src);
+    // Une carte dont l'image n'est pas arrivée reste invisible, au lieu d'un rectangle noir.
+    const tex = loader.load(c.src, () => { mesh.userData.pret = true; });
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = maxAniso;
     const mesh = new THREE.Mesh(new THREE.PlaneGeometry(CARD_W, CARD_H), cardMat(tex));
@@ -632,7 +635,7 @@ async function start() {
       m.rotation.y = -Math.max(-1, Math.min(1, k)) * 0.72;
       m.scale.setScalar(1 - Math.min(a, 1.4) * 0.05);
       const u = m.material.uniforms;
-      u.uAlpha.value = placements.ring.g.a * (1 - Math.min(1, Math.max(0, (a - 1.3) / 0.9)));
+      u.uAlpha.value = (m.userData.pret ? placements.ring.g.a : 0) * (1 - Math.min(1, Math.max(0, (a - 1.3) / 0.9)));
       u.uDim.value = 1 - 0.5 * Math.min(a, 1);
       u.uShift.value += ((hovered === i && !still ? 0.004 : 0) - u.uShift.value) * 0.15;
       m.renderOrder = 10 - a;

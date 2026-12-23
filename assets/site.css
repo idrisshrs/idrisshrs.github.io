@@ -1863,6 +1863,14 @@ h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem); line-height: 1.06; letter
 /* Points en place : la vraie image prend le relais, au pixel près. */
 .home3d .xstage--cloud .xstage__fallback { transition-duration: 0.12s; }
 .home3d .xstage--cloud.is-net .xstage__fallback { opacity: 1; transition-duration: 0.35s; }
+/* Image de secours du mur : elle reste dans son cadre, et n'apparaît que si la 3D ne vient pas. Montrée pendant le chargement, plus grande que le mur,
+   elle faisait un saut et une double image d'une seconde à l'ouverture. Les !important passent devant la coupure des animations (mouvement réduit). */
+.xstage--ring .xstage__fallback { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.xstage--ring .xstage__fallback img { width: auto; max-width: 100%; }
+.js .xstage--ring .xstage__fallback { animation: secours 0.3s 4s both !important; }
+.js.sans3d .xstage--ring .xstage__fallback { animation: none !important; }
+.home3d .xstage--ring .xstage__fallback { animation: none !important; opacity: 0; transition: none; }
+@keyframes secours { from { opacity: 0; } }
 .xstage__cap { max-width: none; position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 0.9rem; height: 52px; margin: 0; border-top: 1px solid var(--line); font-size: var(--step--1); }
 .xstage__n { color: var(--text-3); font-variant-numeric: tabular-nums; }
 .xstage__cap b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }

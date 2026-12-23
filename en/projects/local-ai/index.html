@@ -122,7 +122,7 @@
     </section><section class="chapter chapter--gallery" id="galerie" aria-labelledby="h-galerie">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">03</span><div><h2 class="chapter__title" id="h-galerie">A real local model in the chat, then the new interface</h2></div></header>
-        <p class="chapter__lead chapter__lead--wide" data-gallery-intro="full">The first piece is a video of 23/11/2026: in LOCAL AI, a request to sort six files into three folders gets an answer generated on the PC by a 9-billion-parameter local model (12 s), matching the result written beforehand. It is a single successful trial, on a simple task; the 1 min 28 s wait is sped up six times, with the notice on screen; the model’s technical name is blurred. The two “Connaissances” and “Experts” captures come from an isolated test instance of the new interface (19/11/2026, production still uses the previous one): a guide is imported there, evaluated on 3 questions then promoted, and a real semantic search brings up the right passage. These pieces show the interface, local generation and the search, not the quality of a model.</p>
+        <p class="chapter__lead chapter__lead--wide" data-gallery-intro="full">The first piece is a video of 23/11/2026: in LOCAL AI, a request to sort six files into three folders gets an answer generated on the PC by a 9-billion-parameter local model (12 s), matching the result written beforehand. It is a single successful trial, on a simple task; the 1 min 28 s wait is sped up six times, with the notice on screen; the model’s technical name is blurred. The two “Connaissances” and “Experts” captures come from an isolated test instance of the new interface (19/11/2026, production still uses the previous one): a guide is imported there, evaluated on 3 questions then promoted, and a real semantic search brings up the right passage. These pieces show the interface, local generation and the search. They do not measure the quality of a model.</p>
         <div class="gal gal--video" data-count="1"><figure class="gfig gfig--video" data-media-kind="video">
     <div class="gfig__slates"><span class="gfig__meta" data-lb-meta><span class="stamp stamp--flat" data-kind="real" title="A recording or capture of a local AI assistant&#39;s interface, really launched, where the answer shown is generated on this PC by an already loaded local language model (9 billion parameters, quantised), with no answer added on screen. The model&#39;s technical name is masked in the image."><span class="stamp__mark" aria-hidden="true"></span>Real interface · local model</span> <span class="gfig__date">23 November 2026</span> </span></div>
     <div class="vid" style="--ar:1280/720">
@@ -228,7 +228,7 @@
     </section></div></details><details class="annex" data-annex><summary><span class="annex__title">The RAG, component by component</span></summary><div class="annex__body"><section class="chapter chapter--problem" id="rag" aria-labelledby="h-rag">
       <div class="container chapter__grid">
         <p class="eyebrow" id="h-rag">The RAG, component by component</p>
-        <p class="statement">The LOCAL AI RAG is not a demo: it is a document search engine plugged into the advisory agents, with rules to use it only when it brings something.</p>
+        <p class="statement">The LOCAL AI RAG is a document search engine plugged into the advisory agents, with rules to use it only when it brings something.</p>
         <div class="chapter__aside"><p>This chapter separates what is in the code, what has been demonstrated and what has not. The corpus is made of third-party sources: its content is not shown.</p></div>
       </div>
     </section></div></details><details class="annex" data-annex><summary><span class="annex__title">The RAG in numbers</span></summary><div class="annex__body"><section class="chapter chapter--facts" id="rag-chiffres" aria-labelledby="h-rag-chiffres">
@@ -272,7 +272,7 @@
     </tr><tr data-state="demonstrated">
       <th scope="row">Smoke retrieval on each collection</th>
       <td><span class="state" data-state="demonstrated" title="A test, a run or a dated result establishes it, within the limits written next to it."><i aria-hidden="true"></i>Demonstrated</span></td>
-      <td><span class="caps__note">“PASS” on the five collections (20/09/2026): a smoke test, not a quality measure.</span><sup class="fn" aria-label="Sources 1">[1]</sup></td>
+      <td><span class="caps__note">“PASS” on the five collections (20/09/2026). It is a quick check, which does not measure quality.</span><sup class="fn" aria-label="Sources 1">[1]</sup></td>
     </tr><tr data-state="code">
       <th scope="row">Reranking, source diversity, near-duplicate removal</th>
       <td><span class="state" data-state="code" title="The code exists and has been read; this site does not establish that it works."><i aria-hidden="true"></i>Code present</span></td>
@@ -282,7 +282,7 @@
       <td><span class="state" data-state="code" title="The code exists and has been read; this site does not establish that it works."><i aria-hidden="true"></i>Code present</span></td>
       <td><sup class="fn" aria-label="Sources 2">[2]</sup></td>
     </tr><tr data-state="code">
-      <th scope="row">Context quality estimate and route choice: without a useful context, no RAG</th>
+      <th scope="row">Context quality estimate and route choice: RAG is used only when the context is useful</th>
       <td><span class="state" data-state="code" title="The code exists and has been read; this site does not establish that it works."><i aria-hidden="true"></i>Code present</span></td>
       <td><sup class="fn" aria-label="Sources 2">[2]</sup></td>
     </tr><tr data-state="code">
@@ -324,7 +324,7 @@
         </li><li class="decision">
           <span class="decision__n" aria-hidden="true">2</span>
           <div class="decision__body">
-            <h3>Govern the sources, not only the vectors.</h3>
+            <h3>Manage the sources too.</h3>
             <p>Each source carries a tier (official, curated, community) that weighs in the ranking; some domains require at least one official-tier chunk for the RAG to be judged reliable, and the code agent only receives official documentation.</p>
             
           </div>
@@ -355,7 +355,7 @@
     </section></div></details><details class="annex" data-annex><summary><span class="annex__title">What the November evaluations showed, failures included</span></summary><div class="annex__body"><section class="chapter chapter--facts" id="evaluations-nov" aria-labelledby="h-evaluations-nov">
       <div class="container">
         <header class="chapter__head"><span class="chapter__n" aria-hidden="true">01</span><div><h2 class="chapter__title" id="h-evaluations-nov">What the November evaluations showed, failures included</h2></div></header>
-        <div class="facts-grid"><ul class="facts" tabindex="0" aria-label="Key figures"><li class="fact"><span class="fact__value">2 / 3</span><span class="fact__label">research, limited trial of 23/11/2026: three questions, two accepted (Destatis among them), one rejected. The verifier checks that the citation appears word for word on the page, not that the claim is true.</span></li><li class="fact"><span class="fact__value">0/5 · 1/5 · 0/5</span><span class="fact__label">security audit (fixing a flaw on a lab copy), three held-out sets. The engine once announced PASS wrongly: no audit of this kind can be PASS any more.</span></li><li class="fact"><span class="fact__value">3/18 · 1/5 · 0/5</span><span class="fact__label">generation of small projects: the “at least 3 out of 5” criterion is not met</span></li><li class="fact"><span class="fact__value">0 / 13</span><span class="fact__label">creating a code project, 13 attempts with 3 models, all rejected (best result: 4 checks out of 6)</span></li><li class="fact"><span class="fact__value">0 / 6</span><span class="fact__label">file-tidying operations, three measurement rounds</span></li><li class="fact"><span class="fact__value">0.894 vs 0.994</span><span class="fact__label">first QLoRA training actually run, on 22/11/2026, and rejected: the F1 score goes from 0.091 to 0.894 on 240 held-out items, but a simple rule-based scanner scores 0.994. The format is learned, not a new skill.</span></li><li class="fact"><span class="fact__value">not operational</span><span class="fact__label">the agent using a computer: one real run in an isolated container, 7 criteria out of 8, status “not operational”</span></li></ul></div>
+        <div class="facts-grid"><ul class="facts" tabindex="0" aria-label="Key figures"><li class="fact"><span class="fact__value">2 / 3</span><span class="fact__label">research, limited trial of 23/11/2026: three questions, two accepted (Destatis among them), one rejected. The verifier checks that the citation appears word for word on the page, not that the claim is true.</span></li><li class="fact"><span class="fact__value">0/5 · 1/5 · 0/5</span><span class="fact__label">security audit (fixing a flaw on a lab copy), three held-out sets. The engine once announced PASS wrongly: no audit of this kind can be PASS any more.</span></li><li class="fact"><span class="fact__value">3/18 · 1/5 · 0/5</span><span class="fact__label">generation of small projects: the “at least 3 out of 5” criterion is not met</span></li><li class="fact"><span class="fact__value">0 / 13</span><span class="fact__label">creating a code project, 13 attempts with 3 models, all rejected (best result: 4 checks out of 6)</span></li><li class="fact"><span class="fact__value">0 / 6</span><span class="fact__label">file-tidying operations, three measurement rounds</span></li><li class="fact"><span class="fact__value">0.894 vs 0.994</span><span class="fact__label">first QLoRA training actually run, on 22/11/2026, and rejected: the F1 score goes from 0.091 to 0.894 on 240 held-out items, but a simple rule-based scanner scores 0.994. The model learned the format and gained no new skill.</span></li><li class="fact"><span class="fact__value">not operational</span><span class="fact__label">the agent using a computer: one real run in an isolated container, 7 criteria out of 8, status “not operational”</span></li></ul></div>
       </div>
     </section></div></details><details class="annex" data-annex><summary><span class="annex__title">A technical check: 53 tests replayed</span></summary><div class="annex__body"><section class="chapter chapter--gallery" id="traces" aria-labelledby="h-traces">
       <div class="container">
@@ -377,7 +377,7 @@ OK</pre>
         <ul class="prov"><li class="prov__row">
           <div class="prov__what">The captures of the missions view on this page<div><span class="stamp stamp--flat" data-kind="simulated" title="A capture of the real interface, produced with on an isolated backend."><span class="stamp__mark" aria-hidden="true"></span>Real interface</span></div></div>
           <div class="prov__status"><b>Real interface, acceptance view</b></div>
-          <div class="prov__meaning">They prove the interface exists, not the quality of a model.</div>
+          <div class="prov__meaning">They show that the interface exists. They say nothing about the quality of a model.</div>
         </li><li class="prov__row">
           <div class="prov__what">The “Connaissances” and “Experts” captures of the gallery<div><span class="stamp stamp--flat" data-kind="fiction" title="A recording or capture of a project&#39;s new interface, launched in a test instance isolated from production, on a demonstration document. The models run on the PC: a local language model generates the chat answer, a local embedding model runs the semantic search. In this test version, the chat is not connected to any knowledge index."><span class="stamp__mark" aria-hidden="true"></span>New interface</span></div></div>
           <div class="prov__status"><b>New interface in an isolated test version, real semantic search</b></div>

@@ -467,6 +467,7 @@ html[data-motion="off"] .step { transition: none; }
 .proof dl > div { display: grid; grid-template-columns: minmax(7.5rem, 0.32fr) minmax(0, 1fr); gap: 4px 14px; }
 .proof dt { font: 500 0.75rem var(--font-mono); letter-spacing: normal; color: var(--ink-3); padding-top: 0.3em; }
 .proof dd { margin: 0; color: var(--ink-2); }
+.proof__line { margin-top: 6px; color: var(--ink-2); }
 .proof code { font-family: var(--font-code); font-size: 0.92em; }
 .proof__no { display: block; margin-top: 2px; color: var(--ink-3); }
 .vid { display: grid; gap: 0; background: #000; border: 1px solid color-mix(in srgb, var(--text) 20%, transparent); }
@@ -1152,6 +1153,8 @@ main > section.block--tight:last-child { padding-bottom: var(--space-8, 5rem); }
 .ai__axis:hover, .ai__axis:target { border-top-color: var(--accent); }
 .ai__n { font: 600 var(--step--1) var(--font-mono); color: var(--accent); }
 .ai__axis h3 { font-size: var(--step-1); }
+.ai__fold { margin-top: var(--space-6); }
+.ai__fold > :not(summary) { margin-inline: clamp(12px, 3vw, 24px); margin-bottom: var(--space-5); }
 .ai__axis p { color: var(--text-2); font-size: var(--step--1); }
 .ai__proofs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--space-1); }
 .ai__proofs a { display: inline-flex; align-items: center; min-height: 32px; padding: 0.2em 0.75em; border: 1px solid var(--line-2); border-radius: var(--radius-pill); font-size: 0.8rem; text-decoration: none; }
@@ -1350,6 +1353,9 @@ main { position: relative; }
 .xpcard { padding-block: 0 clamp(2.5rem, 1.5rem + 4vw, 5rem); }
 .xpcard__link { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; padding: clamp(1.5rem, 1rem + 2vw, 2.75rem) 0; border-block: 1px solid var(--line-2); text-decoration: none; color: inherit; }
 .xpcard__text { display: grid; gap: 0.5rem; }
+.xpcard .lcard { display: block; }
+.catalogue2__first { margin-top: var(--space-4); }
+.catalogue2__first a { font-weight: 600; }
 .xpcard__title { font: 600 clamp(1.5rem, 1.2rem + 1.4vw, 2.3rem)/1.1 var(--font-display); letter-spacing: normal; }
 .xpcard__lead { color: var(--text-2); max-width: 62ch; }
 .xpcard__go { display: inline-flex; gap: 0.5rem; align-items: center; color: var(--accent); font-weight: 600; white-space: nowrap; }
